@@ -32,7 +32,7 @@ public class GasStationIntro : MonoBehaviour
     [TextArea(3, 8)]
     public string introStory =
         "Nobody believed me when I told them what happened that night. " +
-        "It was November 1998, just a few weeks after that girl went missing in Emschurches. " +
+        "It was November 1998, just a few weeks after that girl went missing in Whitlock. " +
         "I was on my way to see Emilia, driving the old country road... and I never should have stopped.";
     public float introTypeSpeed = 0.035f;
     public float introHoldAfterTyping = 3.5f;

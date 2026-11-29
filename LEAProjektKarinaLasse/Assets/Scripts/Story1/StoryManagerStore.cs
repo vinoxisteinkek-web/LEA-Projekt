@@ -528,7 +528,7 @@ public class StoryManagerStore : MonoBehaviour
         // RADIO - WEISS
         yield return StartCoroutine(
             RadioSay(
-                "We are interrupting the music real quick, for some very important information. There is a killer roaming around the area Emschurches."
+                "We are interrupting the music real quick, for some very important information. There is a killer roaming around the Whitlock area."
             )
         );
 

@@ -54,7 +54,7 @@ public class CashierInteractable : WorldInteractable
     {
         new Topic { question = "Quiet night, huh?",
                     answer = new List<string> { "Always is, out here.", "Most people don't stop. Not after dark." } },
-        new Topic { question = "Did you hear about the girl from Emschurches?",
+        new Topic { question = "Did you hear about the girl from Whitlock?",
                     answer = new List<string> { "...", "Everybody heard. Nobody saw anything." } },
     };
 

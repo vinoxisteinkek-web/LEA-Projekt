@@ -292,15 +292,13 @@ MonoBehaviour:
   woodClip: {fileID: 0}
   woodVolume: 1
   grassClip: {fileID: 0}
-  grassVolume: 1
+  grassVolume: 0.2
   grassStepClips:
-  - {fileID: 8300000, guid: a6ab5f6c23129e74683dbc448e79f0a7, type: 3}
-  - {fileID: 8300000, guid: 0027cdb182f4df84ab3ec27ab2240960, type: 3}
-  - {fileID: 8300000, guid: a41a831f7aaaa4f48b4d150b35fac9bd, type: 3}
-  - {fileID: 8300000, guid: 4f69d93360c0d0a41a661643186ab603, type: 3}
-  - {fileID: 8300000, guid: 732f5baceae772b42a15ab68f2ec5dff, type: 3}
-  - {fileID: 8300000, guid: f9a3840dbc83d284fadeb5257308c58c, type: 3}
-  grassStepDistance: 1.7
+  - {fileID: 8300000, guid: 7b72794eab121c54f9847ad315071edc, type: 3}
+  - {fileID: 8300000, guid: 2df49723ad388944d978759ebfd412f8, type: 3}
+  - {fileID: 8300000, guid: af1cd7d2dd8162649824c08ca67944be, type: 3}
+  - {fileID: 8300000, guid: 41003c1369630964a82c6b524b482e65, type: 3}
+  grassStepDistance: 4
   grassStepPitchVariation: 0.08
   woodKeywords:
   - wood

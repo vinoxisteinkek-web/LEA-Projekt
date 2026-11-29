@@ -55,7 +55,7 @@ public class Story2HouseIntro : MonoBehaviour
     public bool playIntroStory = true;
     [TextArea(3, 8)]
     public string introStory =
-        "Nobody believed me when I told them what happened that night. It was November 1998, just a few weeks after that girl went missing in Emschurches. " +
+        "Nobody believed me when I told them what happened that night. It was November 1998, just a few weeks after that girl went missing in Whitlock. " +
         "I was on my way to see Emilia, driving the old country road... and I never should have stopped.";
     public float introTypeSpeed = 0.035f;
     public float introHoldAfterTyping = 3.5f;
@@ -79,7 +79,9 @@ public class Story2HouseIntro : MonoBehaviour
         new ChatLine(ChatLine.Who.Emilia, "Are you already on the way?"),
     };
     public string reply = "leaving right now, sorry! fell asleep on the couch";
-    public string[] emiliaAnswers = { "of course you did", "text me when you're close <3" };
+    [Tooltip("Weitere SMS, die Jacob direkt danach tippt und sendet (jeweils [E] Senden)")]
+    public string[] extraReplies = { "old marrow is closed at greymont. taking the highway through calder falls, so im gonna take longer" };
+    public string[] emiliaAnswers = { "of course you did", "ugh, that's the long way around", "text me when you're close <3" };
 
     [Header("Texte (Jacob)")]
     public string[] linesWakeUp = { "...huh? Did I fall asleep?" };
@@ -227,6 +229,18 @@ public class Story2HouseIntro : MonoBehaviour
         yield return WaitKey();
         chat.SetHint("");
         chat.SendInput();
+
+        // weitere SMS hinterher (z. B. die Umleitung über Calder Falls)
+        foreach (var extra in extraReplies)
+        {
+            if (string.IsNullOrEmpty(extra)) continue;
+            yield return new WaitForSeconds(0.8f);
+            yield return chat.TypeInput(extra);
+            chat.SetHint("[E] Senden");
+            yield return WaitKey();
+            chat.SetHint("");
+            chat.SendInput();
+        }
 
         // Emilia antwortet
         yield return new WaitForSeconds(1.0f);

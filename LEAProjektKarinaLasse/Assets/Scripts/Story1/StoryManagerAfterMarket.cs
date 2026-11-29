@@ -332,7 +332,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PoliceSay(
-                "We will continue the search in the surrounding area Emschurches"
+                "We will continue the search in the surrounding Whitlock area"
             )
         );
 
@@ -439,7 +439,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PoliceSay(
-                "We will continue the search for the Killer in the surrounding area Emschurches"
+                "We will continue the search for the Killer in the surrounding Whitlock area"
             )
         );
 

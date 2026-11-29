@@ -267,7 +267,7 @@ MonoBehaviour:
   - player: 1
     text: Are you okay?
   - player: 0
-    text: Someone's been following me since Emschurches. Same headlights, every turn.
+    text: Someone's been following me since Whitlock. Same headlights, every turn.
   - player: 0
     text: ...They stopped when I pulled in here.
   repeatLine: Please don't tell anyone you saw me.

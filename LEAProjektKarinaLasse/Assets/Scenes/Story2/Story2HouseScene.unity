@@ -16084,7 +16084,7 @@ MonoBehaviour:
   sendSound: {fileID: 0}
   typingSound: {fileID: 8300000, guid: ab66f5041f080f644b2ea3613589461c, type: 3}
   typingVolume: 0.8
-  keypadBeeps: 1
+  keypadBeeps: 0
   beepVolume: 0.3
   bodyColor: {r: 0.12, g: 0.14, b: 0.18, a: 1}
   bezelColor: {r: 0.04, g: 0.045, b: 0.05, a: 1}
@@ -16224,9 +16224,9 @@ MonoBehaviour:
   engineStartSound: {fileID: 0}
   playIntroStory: 1
   introStory: Nobody believed me when I told them what happened that night. It was
-    November 1998, just a few weeks after that girl went missing in Emschurches.
-    I was on my way to see Emilia, driving the old country road... and I never should
-    have stopped.
+    November 1998, just a few weeks after that girl went missing in Whitlock. I was
+    on my way to see Emilia, driving the old country road... and I never should have
+    stopped.
   introTypeSpeed: 0.035
   introHoldAfterTyping: 3.5
   contactName: Emilia
@@ -16258,8 +16258,12 @@ MonoBehaviour:
   - who: 1
     text: Are you already on the way?
   reply: leaving right now, sorry! fell asleep on the couch
+  extraReplies:
+  - old marrow is closed at greymont. taking the highway through calder falls, so
+    im gonna take longer
   emiliaAnswers:
   - of course you did
+  - ugh, that's the long way around
   - text me when you're close <3
   linesWakeUp:
   - ...huh? Did I fall asleep?
