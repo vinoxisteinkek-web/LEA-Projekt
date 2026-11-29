@@ -301,6 +301,32 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &73785702 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2165717270775462919, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+  m_PrefabInstance: {fileID: 263219654}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &73785703
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73785702}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.009392669, y: 0.0006770829, z: 0.025070388}
+  m_Center: {x: 0.004575583, y: 0.000019128765, z: -0.0000000037252903}
 --- !u!1 &196551890
 GameObject:
   m_ObjectHideFlags: 0
@@ -2269,6 +2295,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5406355808763752562, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5436952108109758647, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 18
@@ -3477,6 +3507,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8507213235739473011, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8523954931739548703, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 18
@@ -3770,6 +3804,10 @@ PrefabInstance:
     - {fileID: 9201070395360571779, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
     m_RemovedGameObjects:
     - {fileID: 4759226724034958224, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+    - {fileID: 5092559637923509689, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+    - {fileID: 8850015468756595858, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+    - {fileID: 5596878356191716110, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+    - {fileID: 4256769640853517300, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 134094238901662534, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       insertIndex: 2
@@ -3802,6 +3840,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8801432456687587209, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       insertIndex: -1
       addedObject: {fileID: 738729146}
+    - targetCorrespondingSourceObject: {fileID: 2165717270775462919, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 73785703}
     - targetCorrespondingSourceObject: {fileID: 232862932845219186, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       insertIndex: -1
       addedObject: {fileID: 300079395}
@@ -3831,10 +3872,13 @@ PrefabInstance:
       addedObject: {fileID: 1643174834}
     - targetCorrespondingSourceObject: {fileID: 6742909870583584992, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1643174833}
+      addedObject: {fileID: 1643174835}
     - targetCorrespondingSourceObject: {fileID: 1160106857250959407, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       insertIndex: -1
       addedObject: {fileID: 430373749}
+    - targetCorrespondingSourceObject: {fileID: 1160106857250959407, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 430373750}
     - targetCorrespondingSourceObject: {fileID: 8424965200451833373, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       insertIndex: -1
       addedObject: {fileID: 263219661}
@@ -4275,6 +4319,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2793437031301018802, guid: 64a88b81d978d7841b75d6fb4c196ac1, type: 3}
+--- !u!65 &430373750
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430373745}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.009392669, y: 0.00067708455, z: 0.025070392}
+  m_Center: {x: 0.004575588, y: 0.000019128769, z: 1.1393577e-12}
 --- !u!1 &475380028
 GameObject:
   m_ObjectHideFlags: 0
@@ -4454,7 +4519,7 @@ MonoBehaviour:
   doorSound: {fileID: 8300000, guid: 07ed00bf43896874bbc8a51fb7ae07d8, type: 3}
   closeSound: {fileID: 8300000, guid: 46768c8cc48479e458ea91fd604263ea, type: 3}
   isLocked: 0
-  lockedSound: {fileID: 0}
+  lockedSound: {fileID: 8300000, guid: 46768c8cc48479e458ea91fd604263ea, type: 3}
   isHouseDoor: 0
   houseDoorSound: {fileID: 0}
 --- !u!1 &601366750 stripped
@@ -5219,6 +5284,64 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: babffe0e671814b4aac1e959d1428b4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!1001 &940770080
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.17731144
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463764458244589149, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2782741710634810567, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+      propertyPath: m_Name
+      value: CassyCar
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8388360070278688101, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7770f6fc68739e84dba3ef29e79ae54c, type: 3}
 --- !u!1 &1003999340
 GameObject:
   m_ObjectHideFlags: 0
@@ -5348,6 +5471,98 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1011153267
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1011153270}
+  - component: {fileID: 1011153268}
+  - component: {fileID: 1011153272}
+  - component: {fileID: 1011153271}
+  m_Layer: 0
+  m_Name: BedroomDoorLockTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1011153268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011153267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 894bdebfd67ce5742a8e980efa41720d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BedroomDoorLockTrigger
+  door: {fileID: 572654946}
+  closeSound: {fileID: 8300000, guid: b002a1008ae521a459ffaa72d31d4a72, type: 3}
+  closeDuration: 0
+  delay: 0.4
+--- !u!4 &1011153270
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011153267}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 5.3, z: -16.85}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1011153271
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011153267}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.05, y: 2.4, z: 3.2}
+  m_Center: {x: 0.075, y: 0, z: 0.5}
+--- !u!65 &1011153272
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011153267}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.5, y: 2.4, z: 1}
+  m_Center: {x: -0.15, y: 0, z: -1.6}
 --- !u!1 &1061468227 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3293973901234803891, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
@@ -5680,19 +5895,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6559141041655854659, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 107.687996
+      value: 2.8
       objectReference: {fileID: 0}
     - target: {fileID: 6559141041655854659, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.255
+      value: -0.42554966
       objectReference: {fileID: 0}
     - target: {fileID: 6559141041655854659, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 31.096012
+      value: -4.4
       objectReference: {fileID: 0}
     - target: {fileID: 6559141041655854659, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: -0.3826834
       objectReference: {fileID: 0}
     - target: {fileID: 6559141041655854659, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_LocalRotation.x
@@ -5700,7 +5915,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6559141041655854659, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7071068
+      value: 0.92387956
       objectReference: {fileID: 0}
     - target: {fileID: 6559141041655854659, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_LocalRotation.z
@@ -5924,27 +6139,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6742909870583584992, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
   m_PrefabInstance: {fileID: 263219654}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1643174833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1643174829}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca098d25c4ca7f54aa2dc30f65a334ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DoorInteraction
-  openAngle: 90
-  openSpeed: 3
-  audioSource: {fileID: 2072936970}
-  doorSound: {fileID: 8300000, guid: 07ed00bf43896874bbc8a51fb7ae07d8, type: 3}
-  closeSound: {fileID: 8300000, guid: 46768c8cc48479e458ea91fd604263ea, type: 3}
-  isLocked: 0
-  lockedSound: {fileID: 0}
-  isHouseDoor: 0
-  houseDoorSound: {fileID: 0}
 --- !u!64 &1643174834
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5967,6 +6161,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -6985492195256533065, guid: 64a88b81d978d7841b75d6fb4c196ac1, type: 3}
+--- !u!65 &1643174835
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643174829}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00939267, y: 0.0006770841, z: 0.025070392}
+  m_Center: {x: 0.004575561, y: 0.000019108144, z: -0.000000001726852}
 --- !u!20 &1685057673 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 3745317101660893261, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
@@ -6582,3 +6797,5 @@ SceneRoots:
   - {fileID: 338410649}
   - {fileID: 196551892}
   - {fileID: 300146753}
+  - {fileID: 1011153270}
+  - {fileID: 940770080}

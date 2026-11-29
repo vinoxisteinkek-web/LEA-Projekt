@@ -27,7 +27,9 @@ public class MapInspectItem : InspectItem
     public float zoomSpeed = 0.25f;
     public float panSpeed = 0.5f;
     public AudioClip openSound;   // Papier-Rascheln (optional)
+    [Range(0f, 1f)] public float openVolume = 1f;
     public AudioClip closeSound;
+    [Range(0f, 1f)] public float closeVolume = 1f;
     public string hint = "Mausrad - Zoom      Maus - Umsehen      [E] - Schließen";
 
     [Header("Spieler (leer = automatisch suchen)")]
@@ -69,7 +71,7 @@ public class MapInspectItem : InspectItem
         zoom = 1f; pan = Vector2.zero;
         canvas.gameObject.SetActive(true);
         ApplyView();
-        Play(openSound);
+        Play(openSound, openVolume);
 
         for (float t = 0f; t < 0.2f; t += Time.unscaledDeltaTime)
         {
@@ -102,7 +104,7 @@ public class MapInspectItem : InspectItem
             yield return null;
         }
 
-        Play(closeSound);
+        Play(closeSound, closeVolume);
         for (float t = 0f; t < 0.15f; t += Time.unscaledDeltaTime)
         {
             group.alpha = 1f - t / 0.15f;
@@ -157,11 +159,11 @@ public class MapInspectItem : InspectItem
         }
     }
 
-    private void Play(AudioClip c)
+    private void Play(AudioClip c, float volume = 1f)
     {
         if (c == null) return;
         if (audioSrc == null) { audioSrc = gameObject.AddComponent<AudioSource>(); audioSrc.playOnAwake = false; audioSrc.spatialBlend = 0f; }
-        audioSrc.PlayOneShot(c);
+        audioSrc.PlayOneShot(c, volume);
     }
 
     private static RectTransform Stretch(GameObject g, Transform parent)

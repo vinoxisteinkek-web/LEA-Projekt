@@ -41,6 +41,10 @@ public class GasStationIntro : MonoBehaviour
     public AudioSource playerVoiceAudioSource;
     public AudioClip playerTalking;
 
+    [Header("Sound Auto")]
+    [Tooltip("Autotür fällt zu (beim Aussteigen)")]
+    public AudioClip carDoorShutSound;
+
     [Header("Timing")]
     public float startFadeDuration = 2.5f;
     public float startSpeed = 13f;                  // Auto rollt beim Einblenden schon (m/s)
@@ -265,6 +269,8 @@ public class GasStationIntro : MonoBehaviour
 
         player.transform.SetPositionAndRotation(exitPos, Quaternion.Euler(0f, car.transform.eulerAngles.y, 0f));
         player.SetActive(true);
+        if (carDoorShutSound != null)
+            AudioSource.PlayClipAtPoint(carDoorShutSound, car.transform.position);
 
         playerOutOfCar = true;
 

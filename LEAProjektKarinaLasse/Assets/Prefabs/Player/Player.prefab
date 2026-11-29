@@ -289,9 +289,39 @@ MonoBehaviour:
   walkingClip: {fileID: 8300000, guid: 23e6f65afaa07514aa885802d6402f8e, type: 3}
   walkingVolume: 0.6
   footstepFadeSpeed: 8
+  woodClip: {fileID: 0}
+  woodVolume: 1
+  grassClip: {fileID: 0}
+  grassVolume: 1
+  grassStepClips:
+  - {fileID: 8300000, guid: a6ab5f6c23129e74683dbc448e79f0a7, type: 3}
+  - {fileID: 8300000, guid: 0027cdb182f4df84ab3ec27ab2240960, type: 3}
+  - {fileID: 8300000, guid: a41a831f7aaaa4f48b4d150b35fac9bd, type: 3}
+  - {fileID: 8300000, guid: 4f69d93360c0d0a41a661643186ab603, type: 3}
+  - {fileID: 8300000, guid: 732f5baceae772b42a15ab68f2ec5dff, type: 3}
+  - {fileID: 8300000, guid: f9a3840dbc83d284fadeb5257308c58c, type: 3}
+  grassStepDistance: 1.7
+  grassStepPitchVariation: 0.08
+  woodKeywords:
+  - wood
+  - holz
+  - plank
+  - parkett
+  grassKeywords:
+  - grass
+  - gras
+  - forest
+  - soil
+  - moss
+  - leaf
+  - lawn
+  - wiese
+  surfaceCheckInterval: 0.15
   dirtCount: 0
   puddleCount: 0
   trashCount: 0
+  groundSnapDistance: 0.35
+  groundSnapSpeed: 4
 --- !u!136 &8681692373614237525
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1059,11 +1089,14 @@ MonoBehaviour:
   playerCamera: {fileID: 3745317101660893261}
   holdPoint: {fileID: 8048027920841405352}
   dropPoint: {x: 0, y: 0, z: 0}
-  pickupRange: 20
+  pickupRange: 2.6
+  interactRange: 2
   sweepCooldown: 1
   sweepAudioSource: {fileID: 5884918485975281043}
   broomSweepSound: {fileID: 8300000, guid: d81a670c93ca20c4a9b3ad9de309f467, type: 3}
   mopSweepSound: {fileID: 8300000, guid: d81a670c93ca20c4a9b3ad9de309f467, type: 3}
+  toolBristleDirection: {x: -0.25, y: -0.35, z: 0.9}
+  toolBristleEnd: {x: 0.05, y: -0.75, z: 1.7}
   lockedDoorRange: 1.5
 --- !u!1 &7891131719134493845
 GameObject:

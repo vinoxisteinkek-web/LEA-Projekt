@@ -1,28 +1,44 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // =====================================
-// HAUPTMENUE - STORY AUSWAHL
+// HAUPTMENUE + STORY AUSWAHL
 // =====================================
-// "Play" oeffnet die Story-Auswahl.
-// Story 2 ist gesperrt, bis Story 1 einmal durchgespielt wurde
-// (egal welches Ending).
+// Hauptmenü: Titel, Play, Settings, Quit, Hintergrund (Cassys Haus).
+// "Play" öffnet "Choose Story":
+//  - alle freigeschalteten Storys sind spielbar (Button = Name),
+//  - genau ein ausgegrauter "?"-Button für die nächste Story,
+//  - alles danach bleibt unsichtbar.
+// Fährt man mit der Maus über eine Story, wechselt der Hintergrund.
 public class MainMenuStorySelect : MonoBehaviour
 {
+    [Serializable]
+    public class StoryEntry
+    {
+        public string displayName = "Story";
+        public string sceneName = "";
+        public Texture background;
+    }
+
     [Header("Hauptmenue (wird beim Oeffnen der Auswahl ausgeblendet)")]
     [SerializeField] private GameObject[] mainMenuObjects;
 
     [Header("Story Auswahl")]
     [SerializeField] private GameObject storySelectPanel;
-    [SerializeField] private Button story1Button;
-    [SerializeField] private Button story2Button;
-    [SerializeField] private TextMeshProUGUI story2Label;
-    [SerializeField] private TextMeshProUGUI story2LockedHint;
+    [Tooltip("Reihenfolge = Story 1, Story 2, ...")]
+    [SerializeField] private StoryEntry[] stories;
+    [Tooltip("Plätze für die Story-Buttons (Reihenfolge = Story 1, 2, 3 ...)")]
+    [SerializeField] private Button[] storySlots;
 
-    [Header("Szenen")]
-    [SerializeField] private string story1Scene = "HouseScene";
-    [SerializeField] private string story2Scene = "Story2HouseScene";
+    [Header("Hintergrund")]
+    [SerializeField] private MenuBackground background;
+    [Tooltip("Hintergrund im Hauptmenü")]
+    [SerializeField] private Texture mainBackground;
+    [Tooltip("So dunkel wird es beim gesperrten '?'")]
+    [Range(0f, 1f)][SerializeField] private float lockedDim = 0.65f;
 
     [Header("Farben")]
     [SerializeField] private Color unlockedTextColor = new Color(0.577f, 0.169f, 0.169f, 1f);
@@ -47,7 +63,7 @@ public class MainMenuStorySelect : MonoBehaviour
         if (storySelectPanel != null)
             storySelectPanel.SetActive(true);
 
-        RefreshLockState();
+        RefreshSlots();
     }
 
     public void CloseStorySelect()
@@ -56,37 +72,106 @@ public class MainMenuStorySelect : MonoBehaviour
             storySelectPanel.SetActive(false);
 
         SetMainMenuVisible(true);
+
+        if (background != null)
+            background.Show(mainBackground, 0f);
     }
 
-    public void PlayStory1()
+    public void QuitGame()
     {
-        SceneLoader.Load(story1Scene);
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
-    public void PlayStory2()
+    public void PlayStory(int storyNumber)
     {
-        if (!StoryProgress.IsStory1Completed())
-            return;
+        int i = storyNumber - 1;
+        if (stories == null || i < 0 || i >= stories.Length) return;
+        if (!StoryProgress.IsUnlocked(storyNumber)) return;
+        if (string.IsNullOrEmpty(stories[i].sceneName)) return;
 
-        SceneLoader.Load(story2Scene);
+        SceneLoader.Load(stories[i].sceneName);
     }
+
+    // alte Button-Verknüpfungen funktionieren weiter
+    public void PlayStory1() => PlayStory(1);
+    public void PlayStory2() => PlayStory(2);
 
     // ==================================================
-    // SPERRE
+    // STORY-PLÄTZE AUFBAUEN
     // ==================================================
 
-    private void RefreshLockState()
+    private void RefreshSlots()
     {
-        bool unlocked = StoryProgress.IsStory1Completed();
+        if (storySlots == null) return;
 
-        if (story2Button != null)
-            story2Button.interactable = unlocked;
+        int storyCount = stories != null ? stories.Length : 0;
+        bool lockedShown = false;
 
-        if (story2Label != null)
-            story2Label.color = unlocked ? unlockedTextColor : lockedTextColor;
+        for (int i = 0; i < storySlots.Length; i++)
+        {
+            Button slot = storySlots[i];
+            if (slot == null) continue;
 
-        if (story2LockedHint != null)
-            story2LockedHint.gameObject.SetActive(!unlocked);
+            int storyNumber = i + 1;
+            bool exists = i < storyCount;
+            bool unlocked = exists && StoryProgress.IsUnlocked(storyNumber);
+
+            if (unlocked)
+            {
+                SetupSlot(slot, stories[i].displayName, true, storyNumber);
+            }
+            else if (!lockedShown)
+            {
+                // genau ein "?" für die nächste Story
+                lockedShown = true;
+                SetupSlot(slot, "?", false, storyNumber);
+            }
+            else
+            {
+                slot.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    private void SetupSlot(Button slot, string label, bool playable, int storyNumber)
+    {
+        slot.gameObject.SetActive(true);
+        slot.interactable = playable;
+
+        var text = slot.GetComponentInChildren<TextMeshProUGUI>(true);
+        if (text != null)
+        {
+            text.text = label;
+            text.color = playable ? unlockedTextColor : lockedTextColor;
+        }
+
+        slot.onClick.RemoveAllListeners();
+        if (playable)
+            slot.onClick.AddListener(() => PlayStory(storyNumber));
+
+        // Hover: Hintergrund wechseln (auch beim gesperrten Button)
+        var trigger = slot.GetComponent<EventTrigger>();
+        if (trigger == null) trigger = slot.gameObject.AddComponent<EventTrigger>();
+        trigger.triggers.Clear();
+
+        var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+        enter.callback.AddListener(_ => OnHoverStory(storyNumber, playable));
+        trigger.triggers.Add(enter);
+    }
+
+    private void OnHoverStory(int storyNumber, bool playable)
+    {
+        if (background == null) return;
+
+        int i = storyNumber - 1;
+        if (playable && stories != null && i < stories.Length && stories[i].background != null)
+            background.Show(stories[i].background, 0f);
+        else
+            background.Show(null, lockedDim); // gleiches Bild, nur dunkler
     }
 
     private void SetMainMenuVisible(bool visible)
@@ -109,13 +194,13 @@ public class MainMenuStorySelect : MonoBehaviour
     private void DebugUnlockStory2()
     {
         StoryProgress.CompleteStory1();
-        RefreshLockState();
+        RefreshSlots();
     }
 
     [ContextMenu("Fortschritt zuruecksetzen (Test)")]
     private void DebugResetProgress()
     {
         StoryProgress.ResetProgress();
-        RefreshLockState();
+        RefreshSlots();
     }
 }

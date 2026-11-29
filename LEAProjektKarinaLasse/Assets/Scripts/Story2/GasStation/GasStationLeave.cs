@@ -31,6 +31,10 @@ public class GasStationLeave : MonoBehaviour
     [Tooltip("Optional: Abfahrt-Sequenz. Wenn gesetzt, startet sie nach dem Einsteigen und lädt am Ende die nächste Szene.")]
     public GasStationDeparture departure;
 
+    [Header("Sound")]
+    [Tooltip("Autotür geht auf (beim Einsteigen)")]
+    public AudioClip carDoorOpenSound;
+
     public bool CanEnterCar => readyToLeave && !inCar;
 
     private bool readyToLeave, inCar, loading;
@@ -52,6 +56,8 @@ public class GasStationLeave : MonoBehaviour
     {
         if (!CanEnterCar) return;
         inCar = true;
+        if (carDoorOpenSound != null && car != null)
+            AudioSource.PlayClipAtPoint(carDoorOpenSound, car.transform.position);
         StartCoroutine(EnterRoutine());
     }
 

@@ -19,6 +19,9 @@ public class CouchStartScript : MonoBehaviour
     // Aufgabenfenster oben links
     public HouseTaskUI taskUI;
 
+    // Auto vor dem Haus: erst nach dem Umziehen einsteigbar
+    public CarTravel workCar;
+
     private void SetTask(string task)
     {
         if (taskUI != null)
@@ -527,7 +530,12 @@ public class CouchStartScript : MonoBehaviour
             "Okay... now time to go to work."
         );
 
-        SetTask("Go to work");
+        SetTask("Drive to work");
+
+        if (workCar != null)
+        {
+            workCar.SetUsable(true);
+        }
 
 
 

@@ -43,6 +43,12 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Lauf-Sound auf Gras / Waldboden (leer = Standard-Sound)")]
     public AudioClip grassClip;
     [Range(0f, 2f)] public float grassVolume = 1f;
+    [Tooltip("Einzelne Schritt-Sounds auf Gras. Sind welche eingetragen, wird pro Schritt zufällig einer gespielt (statt grassClip als Schleife).")]
+    public AudioClip[] grassStepClips;
+    [Tooltip("So viele Meter pro Schritt auf Gras")]
+    public float grassStepDistance = 1.7f;
+    [Tooltip("Zufällige Tonhöhe pro Schritt (+/-), damit es nicht gleich klingt")]
+    [Range(0f, 0.3f)] public float grassStepPitchVariation = 0.08f;
     [Tooltip("Boden zählt als Holz, wenn Material- oder Objektname eines dieser Wörter enthält")]
     public string[] woodKeywords = { "wood", "holz", "plank", "parkett" };
     [Tooltip("Boden zählt als Gras, wenn Material- oder Objektname eines dieser Wörter enthält")]
@@ -53,6 +59,12 @@ public class PlayerController : MonoBehaviour
     private AudioSource footstepSource;
     private float surfaceTimer;
     private float surfaceVolume = 1f;
+
+    // Einzelschritte (Gras)
+    private AudioSource stepSource;
+    private bool onGrassSteps;
+    private float stepDistanceLeft;
+    private int lastStepIndex = -1;
 
 
     // =========================
@@ -167,8 +179,18 @@ public class PlayerController : MonoBehaviour
 
     private void SetupFootsteps()
     {
-        if (walkingClip == null && woodClip == null && grassClip == null)
+        bool hasGrassSteps = grassStepClips != null && grassStepClips.Length > 0;
+        if (walkingClip == null && woodClip == null && grassClip == null && !hasGrassSteps)
             return;
+
+        // Zweite Quelle nur für einzelne Schritte (Gras)
+        if (hasGrassSteps)
+        {
+            stepSource = gameObject.AddComponent<AudioSource>();
+            stepSource.loop = false;
+            stepSource.playOnAwake = false;
+            stepSource.spatialBlend = 0f;
+        }
 
         // Eigene AudioSource nur für die Schritte,
         // damit sich nichts mit anderen Sounds (z. B. Stimme) überschneidet
@@ -207,7 +229,26 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        float targetVolume = isWalking ? walkingVolume * surfaceVolume : 0f;
+        // Auf Gras: einzelne Schritte statt Schleife
+        if (onGrassSteps && stepSource != null)
+        {
+            if (isWalking)
+            {
+                stepDistanceLeft -= velocity.magnitude * Time.deltaTime;
+                if (stepDistanceLeft <= 0f)
+                {
+                    stepDistanceLeft = grassStepDistance;
+                    PlayGrassStep();
+                }
+            }
+            else
+            {
+                // nächster Schritt kommt gleich beim Loslaufen
+                stepDistanceLeft = Mathf.Min(stepDistanceLeft, grassStepDistance * 0.25f);
+            }
+        }
+
+        float targetVolume = isWalking && !onGrassSteps ? walkingVolume * surfaceVolume : 0f;
 
         footstepSource.volume = Mathf.MoveTowards(
             footstepSource.volume,
@@ -215,7 +256,7 @@ public class PlayerController : MonoBehaviour
             footstepFadeSpeed * walkingVolume * Time.unscaledDeltaTime
         );
 
-        if (isWalking && !footstepSource.isPlaying)
+        if (isWalking && !onGrassSteps && !footstepSource.isPlaying)
         {
             // UnPause setzt an der gleichen Stelle fort,
             // Play startet beim allerersten Mal von vorne
@@ -242,13 +283,20 @@ public class PlayerController : MonoBehaviour
     {
         AudioClip clip = walkingClip;
         float vol = 1f;
+        bool grass = false;
 
         string surface = GetSurfaceName();
         if (surface != null)
         {
             if (woodClip != null && ContainsAny(surface, woodKeywords)) { clip = woodClip; vol = woodVolume; }
-            else if (grassClip != null && ContainsAny(surface, grassKeywords)) { clip = grassClip; vol = grassVolume; }
+            else if ((grassClip != null || stepSource != null) && ContainsAny(surface, grassKeywords))
+            {
+                vol = grassVolume;
+                if (grassClip != null) clip = grassClip;
+                grass = true;
+            }
         }
+        onGrassSteps = grass && stepSource != null;
         if (clip == null) clip = footstepSource.clip;
         surfaceVolume = vol;
         CurrentSurface = surface ?? "-";
@@ -261,6 +309,22 @@ public class PlayerController : MonoBehaviour
             footstepSource.time = Random.Range(0f, clip.length * 0.5f);
             if (wasPlaying) footstepSource.Play();
         }
+    }
+
+    private void PlayGrassStep()
+    {
+        if (grassStepClips == null || grassStepClips.Length == 0) return;
+
+        // zufälliger Sound, aber nicht zweimal hintereinander derselbe
+        int i = Random.Range(0, grassStepClips.Length);
+        if (grassStepClips.Length > 1 && i == lastStepIndex)
+            i = (i + 1 + Random.Range(0, grassStepClips.Length - 1)) % grassStepClips.Length;
+        lastStepIndex = i;
+
+        AudioClip c = grassStepClips[i];
+        if (c == null) return;
+        stepSource.pitch = 1f + Random.Range(-grassStepPitchVariation, grassStepPitchVariation);
+        stepSource.PlayOneShot(c, walkingVolume * grassVolume);
     }
 
     // Materialname der Fläche direkt unter dem Spieler (sonst Objektname), klein geschrieben

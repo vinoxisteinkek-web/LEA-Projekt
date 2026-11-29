@@ -27,6 +27,10 @@ public class DoorInteraction : MonoBehaviour
     private bool isOpen = false;
     private bool isMoving = false;
 
+    // Eigene Drehgeschwindigkeit (Grad/Sekunde), z. B. wenn die Tuer
+    // langsam von selbst zufaellt. 0 = normale Geschwindigkeit
+    private float customSpeed = 0f;
+
     // Die Story an der Haustür soll nur beim ersten Öffnen starten
     private bool houseDoorTriggered = false;
 
@@ -89,6 +93,7 @@ public class DoorInteraction : MonoBehaviour
         isOpen = !isOpen;
         targetRotation = isOpen ? openRotation : closedRotation;
         isMoving = true;
+        customSpeed = 0f;
 
         if (!isOpen)
         {
@@ -129,6 +134,32 @@ public class DoorInteraction : MonoBehaviour
         }
     }
 
+    // Tuer faellt von selbst zu (z. B. hinter dem Spieler) - mit eigenem
+    // Sound und eigener Dauer. Optional wird sie danach abgeschlossen.
+    public void CloseBySelf(AudioClip sound, float duration, bool lockAfter)
+    {
+        if (isOpen)
+        {
+            isOpen = false;
+            targetRotation = closedRotation;
+            isMoving = true;
+            SetPlayerCollision(false);
+
+            float angle = Quaternion.Angle(transform.localRotation, closedRotation);
+            customSpeed = duration > 0.01f ? angle / duration : 0f;
+        }
+
+        if (audioSource != null && sound != null)
+        {
+            audioSource.PlayOneShot(sound);
+        }
+
+        if (lockAfter)
+        {
+            isLocked = true;
+        }
+    }
+
     private void Update()
     {
         if (!isMoving)
@@ -141,10 +172,12 @@ public class DoorInteraction : MonoBehaviour
             return;
         }
 
+        float speed = customSpeed > 0f ? customSpeed : openSpeed * 90f;
+
         transform.localRotation = Quaternion.RotateTowards(
             transform.localRotation,
             targetRotation,
-            openSpeed * 90f * Time.deltaTime
+            speed * Time.deltaTime
         );
 
         if (Quaternion.Angle(
@@ -154,6 +187,7 @@ public class DoorInteraction : MonoBehaviour
         {
             transform.localRotation = targetRotation;
             isMoving = false;
+            customSpeed = 0f;
         }
     }
 

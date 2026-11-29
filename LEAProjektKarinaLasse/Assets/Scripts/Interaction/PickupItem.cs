@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PickupItem : MonoBehaviour
 {
@@ -9,6 +9,8 @@ public class PickupItem : MonoBehaviour
 
     [Header("Pickup Settings")]
     [SerializeField] private float pickupRange = 3f;
+    [Tooltip("Reichweite für Türen, Lichtschalter, Radio, Aufgabenliste (ab der Kamera, in Metern)")]
+    [SerializeField] private float interactRange = 2.0f;
 
     [Header("Sweep Settings")]
     [SerializeField] private float sweepCooldown = 0.5f;
@@ -17,6 +19,12 @@ public class PickupItem : MonoBehaviour
     [SerializeField] private AudioSource sweepAudioSource;
     [SerializeField] private AudioClip broomSweepSound;
     [SerializeField] private AudioClip mopSweepSound;
+
+    [Header("Besen / Mop in der Hand")]
+    [Tooltip("Richtung, in die die Borsten aus Sicht der Kamera zeigen (x rechts, y oben, z vorne)")]
+    [SerializeField] private Vector3 toolBristleDirection = new Vector3(-0.25f, -0.35f, 0.9f);
+    [Tooltip("Wo das Borsten-Ende im Bild sitzt (relativ zur Kamera)")]
+    [SerializeField] private Vector3 toolBristleEnd = new Vector3(0.05f, -0.75f, 1.7f);
 
     [Header("Door Settings")]
     [SerializeField] private float lockedDoorRange = 1.5f;
@@ -43,6 +51,8 @@ public class PickupItem : MonoBehaviour
             else
             {
                 ThrowTrashAway();
+                // Türen gehen auch mit Besen/Mop/Müll in der Hand auf
+                InteractWithDoor();
             }
         }
 
@@ -118,6 +128,12 @@ public class PickupItem : MonoBehaviour
             heldItem.transform.localPosition = Vector3.zero;
             heldItem.transform.localRotation = Quaternion.identity;
 
+            // Besen und Mop so halten, dass die Borsten vorne unten im Bild sind
+            if (heldItem.name == "brooms" || heldItem.name == "Mop")
+            {
+                PoseTool(heldItem.transform);
+            }
+
             Rigidbody rb = heldItem.GetComponent<Rigidbody>();
 
             if (rb != null)
@@ -132,6 +148,24 @@ public class PickupItem : MonoBehaviour
                 col.enabled = false;
             }
         }
+    }
+
+
+    // Borsten (lokal -Z) zeigen nach vorne unten, Stiel geht zur Hand rechts unten.
+    // Das Werkzeug haengt an der Kamera, damit es beim Hoch-/Runterschauen mitgeht.
+    void PoseTool(Transform tool)
+    {
+        Transform cam = playerCamera.transform;
+        tool.SetParent(cam, true);
+
+        MeshFilter mf = tool.GetComponent<MeshFilter>();
+        float half = mf != null && mf.sharedMesh != null
+            ? mf.sharedMesh.bounds.extents.z * tool.lossyScale.z
+            : 1f;
+
+        Vector3 dir = cam.TransformDirection(toolBristleDirection.normalized);
+        tool.rotation = Quaternion.LookRotation(-dir, cam.up);
+        tool.position = cam.TransformPoint(toolBristleEnd) - dir * half;
     }
 
 
@@ -399,32 +433,52 @@ public class PickupItem : MonoBehaviour
 
     void InteractWithLightSwitch()
     {
-        Ray ray = new Ray(
-            playerCamera.transform.position,
-            playerCamera.transform.forward
-        );
-
-        RaycastHit hit;
-
-        if (Physics.SphereCast(
-            ray,
-            0.25f,
-            out hit,
-            pickupRange,
-            ~0,
-            QueryTriggerInteraction.Collide))
+        // Treffer suchen, der nicht von Trigger-Zonen (z. B. Raum-Audio) verdeckt wird
+        if (FindLookTarget(c => c.CompareTag("LightSwitch"), out RaycastHit hit))
         {
-            if (hit.collider.CompareTag("LightSwitch"))
-            {
-                LightSwitch lightSwitch =
-                    hit.collider.GetComponentInParent<LightSwitch>();
+            LightSwitch lightSwitch =
+                hit.collider.GetComponentInParent<LightSwitch>();
 
-                if (lightSwitch != null)
-                {
-                    lightSwitch.Interact();
-                }
+            if (lightSwitch != null)
+            {
+                lightSwitch.Interact();
             }
         }
+    }
+
+
+    // ==================================================
+    // ZIEL IM BLICK FINDEN
+    // Alte Variante (einzelner SphereCast) blieb an unsichtbaren
+    // Trigger-Zonen und Nachbar-Wänden hängen. Hier zählen alle
+    // Treffer; nur ein fester Collider DIREKT in Blickrichtung,
+    // der näher ist, verdeckt das Ziel.
+    // ==================================================
+    private bool FindLookTarget(System.Func<Collider, bool> isTarget, out RaycastHit result)
+    {
+        result = default;
+        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+        var pc = GetComponentInParent<PlayerController>();
+        Transform self = pc != null ? pc.transform : transform.root;
+
+        // Was blockiert die Sicht genau in der Mitte?
+        float blockDistance = interactRange;
+        foreach (var h in Physics.RaycastAll(ray, interactRange, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (h.collider.transform.IsChildOf(self) || isTarget(h.collider)) continue;
+            if (h.distance < blockDistance) blockDistance = h.distance;
+        }
+
+        // Ziele mit etwas Spielraum um das Fadenkreuz
+        float best = float.MaxValue;
+        bool found = false;
+        foreach (var h in Physics.SphereCastAll(ray, 0.2f, interactRange, ~0, QueryTriggerInteraction.Collide))
+        {
+            if (h.collider.transform.IsChildOf(self) || !isTarget(h.collider)) continue;
+            if (h.distance > blockDistance + 0.15f) continue;
+            if (h.distance < best) { best = h.distance; result = h; found = true; }
+        }
+        return found;
     }
 
 
@@ -445,7 +499,7 @@ public class PickupItem : MonoBehaviour
             ray,
             0.25f,
             out hit,
-            pickupRange,
+            interactRange,
             ~0,
             QueryTriggerInteraction.Collide))
         {
@@ -480,7 +534,7 @@ public class PickupItem : MonoBehaviour
             ray,
             0.25f,
             out hit,
-            pickupRange,
+            interactRange,
             ~0,
             QueryTriggerInteraction.Collide))
         {
@@ -509,7 +563,7 @@ public class PickupItem : MonoBehaviour
             ray,
             0.25f,
             out hit,
-            pickupRange,
+            interactRange,
             ~0,
             QueryTriggerInteraction.Collide))
         {
@@ -525,34 +579,21 @@ public class PickupItem : MonoBehaviour
 
     void InteractWithDoor()
     {
-        Ray ray = new Ray(
-            playerCamera.transform.position,
-            playerCamera.transform.forward
-        );
-
-        RaycastHit hit;
-
-        if (Physics.SphereCast(
-            ray,
-            0.25f,
-            out hit,
-            pickupRange,
-            ~0,
-            QueryTriggerInteraction.Collide))
+        if (FindLookTarget(IsDoor, out RaycastHit hit))
         {
             DoorInteraction door =
                 hit.collider.GetComponentInParent<DoorInteraction>();
 
-            if (door == null)
-                return;
-
-            if (!hit.collider.CompareTag("DoorTrigger") &&
-                !hit.collider.transform.root.CompareTag("DoorTrigger"))
-            {
-                return;
-            }
-
-            door.Interact();
+            if (door != null)
+                door.Interact();
         }
+    }
+
+    private static bool IsDoor(Collider c)
+    {
+        if (c.GetComponentInParent<DoorInteraction>() == null)
+            return false;
+
+        return c.CompareTag("DoorTrigger") || c.transform.root.CompareTag("DoorTrigger");
     }
 }

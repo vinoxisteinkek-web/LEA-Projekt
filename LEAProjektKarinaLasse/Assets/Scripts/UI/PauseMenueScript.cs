@@ -30,6 +30,10 @@ public class PauseMenuScript : MonoBehaviour
     private const string MainMenuButtonName = "MainMenuButton";
     private Button mainMenuButton;
 
+    // Musik-Slider im Pause-Menue-Prefab (per Name gesucht, keine Zuweisung nötig)
+    private const string MusicSliderName = "MusicSlider";
+    private Slider musicSlider;
+
     private void Start()
     {
         if (closeText != null) closeText.text = "Close";
@@ -48,7 +52,27 @@ public class PauseMenuScript : MonoBehaviour
         sensitivitySlider.onValueChanged.AddListener(ChangeSensitivity);
         volumeSlider.onValueChanged.AddListener(ChangeVolume);
 
+        // Musik
+        musicSlider = FindSlider(MusicSliderName);
+        if (musicSlider != null)
+        {
+            musicSlider.minValue = 0f;
+            musicSlider.maxValue = 1f;
+            musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
+            musicSlider.onValueChanged.AddListener(ChangeMusicVolume);
+        }
+
         SetupMainMenuButton();
+    }
+
+    private Slider FindSlider(string sliderName)
+    {
+        foreach (Slider s in pauseMenu.GetComponentsInChildren<Slider>(true))
+        {
+            if (s.name == sliderName)
+                return s;
+        }
+        return null;
     }
 
     private void SetupMainMenuButton()
@@ -120,6 +144,7 @@ public class PauseMenuScript : MonoBehaviour
         // Slider immer mit den aktuellen globalen Werten synchronisieren
         sensitivitySlider.SetValueWithoutNotify(GameSettings.Sensitivity);
         volumeSlider.SetValueWithoutNotify(GameSettings.Volume);
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
 
         previousLockState = Cursor.lockState;
         previousCursorVisible = Cursor.visible;
@@ -156,5 +181,10 @@ public class PauseMenuScript : MonoBehaviour
     private void ChangeVolume(float value)
     {
         GameSettings.Volume = value; // speichert + setzt AudioListener.volume
+    }
+
+    private void ChangeMusicVolume(float value)
+    {
+        GameSettings.MusicVolume = value; // speichert + alle MusicVolume-Quellen passen sich an
     }
 }

@@ -47,6 +47,7 @@ public class Story2HouseIntro : MonoBehaviour
     public AudioSource phoneAudio;          // 3D am Handy
     public AudioClip vibrateSound;
     public AudioClip pickupSound;           // optional (Schlüssel/Jacke)
+    public AudioClip jacketSound;           // optional: Reißverschluss beim Anziehen der Jacke
     public AudioClip carDoorSound;          // optional
     public AudioClip engineStartSound;      // optional
 
@@ -143,7 +144,9 @@ public class Story2HouseIntro : MonoBehaviour
             case HouseStoryItem.Kind.Jacket:
                 item.Used = true;
                 if (item.hideOnPickup) item.gameObject.SetActive(false);
-                if (pickupSound != null && phoneAudio != null) phoneAudio.PlayOneShot(pickupSound);
+                if (item.kind == HouseStoryItem.Kind.Jacket && jacketSound != null)
+                    AudioSource.PlayClipAtPoint(jacketSound, SoundPosNearPlayer());
+                else if (pickupSound != null && phoneAudio != null) phoneAudio.PlayOneShot(pickupSound);
                 itemsTaken++;
                 StartCoroutine(ItemRoutine(item));
                 break;
@@ -266,7 +269,12 @@ public class Story2HouseIntro : MonoBehaviour
         phase = Phase.Done;
         Freeze(true);
         HideTask();
-        if (phoneAudio != null && carDoorSound != null) phoneAudio.PlayOneShot(carDoorSound);
+        // Autotür geht auf (am Auto, nicht am Handy)
+        if (carDoorSound != null)
+        {
+            Vector3 p = carDoor != null ? carDoor.transform.position : (car != null ? car.transform.position : SoundPosNearPlayer());
+            AudioSource.PlayClipAtPoint(carDoorSound, p);
+        }
         yield return Fade(0f, 1f, 1.2f);
         if (engineStartSound != null)
         {
@@ -288,6 +296,14 @@ public class Story2HouseIntro : MonoBehaviour
         continueRequested = false;
         while (!InputBindings.GetDown(GameAction.Interact) && !continueRequested) yield return null;
         continueRequested = false;
+    }
+
+    // Position für Sounds direkt am Spieler (Kamera)
+    private Vector3 SoundPosNearPlayer()
+    {
+        var cam = Camera.main;
+        if (cam != null) return cam.transform.position;
+        return player != null ? player.transform.position + Vector3.up * 1.4f : Vector3.zero;
     }
 
     private void SetPhoneGlow(bool on)

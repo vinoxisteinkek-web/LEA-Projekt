@@ -20,6 +20,8 @@ public class WatchtowerStory : MonoBehaviour
     public GameObject player;
     public Transform redCar;
     public Transform tower;
+    [Tooltip("Ab dieser Höhe über dem Tower-Fuß (Spieler-Pivot) gilt der Spieler als oben auf dem Deck")]
+    public float topHeight = 8.4f;
     public TowerPushSequence push;
 
     [Header("Zaun (Welt-Koordinaten)")]
@@ -35,6 +37,10 @@ public class WatchtowerStory : MonoBehaviour
     [Header("Stimme")]
     public AudioSource playerVoiceAudioSource;
     public AudioClip playerTalking;
+
+    [Header("Sound Auto")]
+    [Tooltip("Autotür fällt zu (beim Aussteigen)")]
+    public AudioClip carDoorShutSound;
 
     [Header("Timing")]
     public float startSpeed = 13f;
@@ -177,7 +183,7 @@ public class WatchtowerStory : MonoBehaviour
         yield return Say(linesInsideFence);
 
         // oben angekommen
-        while (player.transform.position.y < tower.position.y + 8.4f) yield return null;
+        while (player.transform.position.y < tower.position.y + topHeight) yield return null;
         CanInspect = true;
         UpdateExploreTask();
         yield return Say(linesOnTop);
@@ -261,6 +267,8 @@ public class WatchtowerStory : MonoBehaviour
         Vector3 look = redCar.position - exitPos; look.y = 0f;
         player.transform.SetPositionAndRotation(exitPos, look.sqrMagnitude > 0.01f ? Quaternion.LookRotation(look) : Quaternion.Euler(0f, car.transform.eulerAngles.y, 0f));
         player.SetActive(true);
+        if (carDoorShutSound != null)
+            AudioSource.PlayClipAtPoint(carDoorShutSound, car.transform.position);
 
         yield return new WaitForSeconds(0.3f);
         yield return Fade(1f, 0f, 1f);

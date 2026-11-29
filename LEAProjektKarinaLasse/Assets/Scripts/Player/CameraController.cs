@@ -66,6 +66,40 @@ public class CameraController : MonoBehaviour
         // Nach oben/unten begrenzen
         rotation_x_axis = Mathf.Clamp(rotation_x_axis, -90f, 90f);
 
+        ApplyRotation();
+    }
+
+    // =================================
+    // BLICK VON AUSSEN SETZEN
+    // (z. B. Spieler schaut automatisch zum Radio oder zum Jumpscare)
+    // x = hoch/runter, y = links/rechts (relativ zum Spieler-Körper)
+    // =================================
+    public Vector2 GetLookAngles()
+    {
+        return new Vector2(rotation_x_axis, rotation_y_axis);
+    }
+
+    public void SetLookAngles(float pitch, float yaw)
+    {
+        rotation_x_axis = Mathf.Clamp(pitch, -90f, 90f);
+        rotation_y_axis = yaw;
+        ApplyRotation();
+    }
+
+    // Blickwinkel, um von der Kamera aus auf einen Punkt in der Welt zu schauen
+    public Vector2 AnglesTowards(Vector3 worldPoint)
+    {
+        Transform body = transform.parent != null ? transform.parent : transform;
+        Vector3 dir = body.InverseTransformDirection(worldPoint - _camera.position);
+        float yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+        float pitch = -Mathf.Atan2(dir.y, new Vector2(dir.x, dir.z).magnitude) * Mathf.Rad2Deg;
+        // kürzester Weg vom aktuellen Winkel aus
+        yaw = rotation_y_axis + Mathf.DeltaAngle(rotation_y_axis, yaw);
+        return new Vector2(pitch, yaw);
+    }
+
+    private void ApplyRotation()
+    {
         // Kopf drehen (links/rechts)
         transform.localRotation = Quaternion.Euler(0f, rotation_y_axis, 0f);
 

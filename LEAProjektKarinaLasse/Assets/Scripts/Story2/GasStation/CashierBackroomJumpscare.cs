@@ -49,6 +49,8 @@ public class CashierBackroomJumpscare : MonoBehaviour
     [Tooltip("Nach diesem Wegpunkt (Index) schließt er die Tür hinter sich")]
     public int closeDoorAfterPoint = 1;
     public float walkSpeed = 1.3f;
+    [Tooltip("Bei dieser Geschwindigkeit (m/s, Größe 1) passt Jacobs Lauf-Animation genau zu den Schritten")]
+    public float animWalkSpeed = 1.7f;
     [Tooltip("So viel Abstand hält er beim Vorbeigehen zum Spieler")]
     public float passDistance = 0.7f;
 
@@ -245,7 +247,7 @@ public class CashierBackroomJumpscare : MonoBehaviour
     private IEnumerator WalkStraight(Vector3 target)
     {
         float baseY = target.y;
-        float t = 0f;
+        SetWalking(true);
         while (true)
         {
             Vector3 pos = cashier.position; pos.y = baseY;
@@ -253,13 +255,23 @@ public class CashierBackroomJumpscare : MonoBehaviour
             if (d.magnitude < 0.03f) break;
             Vector3 step = d.normalized * Mathf.Min(walkSpeed * Time.deltaTime, d.magnitude);
             pos += step;
-            t += Time.deltaTime;
-            pos.y = baseY + Mathf.Abs(Mathf.Sin(t * 7f)) * 0.03f;   // leichtes Wippen beim Gehen
             cashier.position = pos;
             cashier.rotation = Quaternion.RotateTowards(cashier.rotation, Quaternion.LookRotation(d), 540f * Time.deltaTime);
             yield return null;
         }
         Vector3 end = target; cashier.position = end;
+        SetWalking(false);
+    }
+
+    // Lauf-Animation (Jacobs "Walking") an/aus.
+    // Die Abspielgeschwindigkeit passt sich an walkSpeed und die Größe an,
+    // damit die Füße nicht über den Boden rutschen.
+    private void SetWalking(bool walking)
+    {
+        if (cashierAnimator == null) return;
+        cashierAnimator.SetFloat("Speed", walking ? 1f : 0f);
+        float scale = Mathf.Max(0.01f, cashier.lossyScale.y);
+        cashierAnimator.speed = walking ? Mathf.Clamp(walkSpeed / (animWalkSpeed * scale), 0.5f, 1.5f) : 1f;
     }
 
     private IEnumerator TurnTo(Vector3 dir, float duration)

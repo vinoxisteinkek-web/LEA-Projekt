@@ -23,6 +23,16 @@ public class StoryManagerStore : MonoBehaviour
     [SerializeField] private AudioSource radioVoiceAudioSource;
     [SerializeField] private AudioClip radioManTalking;
 
+    [Header("Radio-Nachrichten: Spieler festhalten")]
+    [Tooltip("Hierhin schaut der Spieler während der Nachrichten (leer = das Radio in der Szene)")]
+    [SerializeField] private Transform radioLookTarget;
+    [SerializeField] private float radioLookTurnTime = 0.8f;
+    [Tooltip("Pause zwischen den einzelnen Sätzen der Radio-Durchsage")]
+    [SerializeField] private float newsLineGap = 0.4f;
+    [Tooltip("So lange bleibt ein Satz der Durchsage nach dem Tippen stehen")]
+    [SerializeField] private float newsLineHold = 1.2f;
+    private PlayerLock radioLock;
+
 
     [Header("Ambient")]
     [SerializeField] private AudioSource ambientHumAudioSource;
@@ -49,6 +59,34 @@ public class StoryManagerStore : MonoBehaviour
     [SerializeField] private CanvasGroup blackScreenCanvas;
     [SerializeField] private float fadeDuration = 2f;
 
+
+    [Header("Laden öffnen / Kunden")]
+    [Tooltip("Kommen nacheinander, nachdem der Laden geöffnet wurde")]
+    [SerializeField] private StoreCustomer[] customers;
+    [SerializeField] private float firstCustomerDelay = 4f;
+    [SerializeField] private float betweenCustomersDelay = 5f;
+    [SerializeField] private float afterCustomersDelay = 3f;
+
+    [Header("Timeskip")]
+    [SerializeField] private TextMeshProUGUI timeskipText;
+    [SerializeField] private string timeskipLine = "A few hours later...";
+    [SerializeField] private float timeskipTypeSpeed = 0.08f;
+    [SerializeField] private float timeskipHold = 2f;
+    [Tooltip("Dreck, Pfützen und Müll – erscheinen erst nach dem Timeskip")]
+    [SerializeField] private GameObject[] cleaningObjects;
+    [SerializeField] private ToiletJumpscare toiletJumpscare;
+
+    [Header("Nach Hause fahren")]
+    [SerializeField] private CarTravel homeCar;
+
+    private bool radioTaskDone = false;
+    private bool openStoreTaskActive = false;
+    private bool storeOpened = false;
+    private bool lockTaskActive = false;
+    private int customersServed = 0;
+
+    public bool CanOpenStore => openStoreTaskActive && !storeOpened;
+    public bool CanLockStore => lockTaskActive;
 
     [Header("Dialogue")]
     [SerializeField] private TextMeshProUGUI dialogueText;
@@ -84,6 +122,18 @@ public class StoryManagerStore : MonoBehaviour
         if (homeTrigger != null)
         {
             homeTrigger.SetActive(false);
+        }
+
+        // Dreck, Pfützen und Müll erst nach dem Timeskip
+        if (cleaningObjects != null)
+        {
+            foreach (var o in cleaningObjects)
+                if (o != null) o.SetActive(false);
+        }
+
+        if (timeskipText != null)
+        {
+            timeskipText.gameObject.SetActive(false);
         }
 
 
@@ -285,7 +335,7 @@ public class StoryManagerStore : MonoBehaviour
             taskUI.CompleteLightOffTask();
         }
 
-        CheckIfGoHome();
+        ShowLockTask();
     }
 
 
@@ -316,13 +366,18 @@ public class StoryManagerStore : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "Hi Cass, Sorry i cant be here today. I've got some task for you. Clean the Floor, Remove the Dust and Take out the Trash. I almost forgot the storage lights are broken"
+                "Hi Cass, sorry I can't be here today. Please open up the store for me. Before you lock up tonight: clean the floor, remove the dust and take out the trash. I almost forgot, the storage lights are broken."
             )
         );
 
         yield return new WaitForSeconds(0.5f);
 
-        if (taskUI != null)
+        if (radioTurnedOn)
+        {
+            radioTaskDone = true;
+            ShowOpenStoreTask();
+        }
+        else if (taskUI != null)
         {
             taskUI.ShowRadioOnTask();
         }
@@ -349,10 +404,18 @@ public class StoryManagerStore : MonoBehaviour
         UpdateAudioEnvironment();
 
 
-        if (taskUI != null)
+        // Nur beim ersten Mal (nach der Notiz) geht es mit "Laden öffnen" weiter.
+        // Nach den Radio-News wird das Radio nur wieder eingeschaltet.
+        if (!radioTaskDone && taskListRead)
         {
-            taskUI.CompleteRadioOnTask();
-            taskUI.ShowMainTasks();
+            radioTaskDone = true;
+
+            if (taskUI != null)
+            {
+                taskUI.CompleteRadioOnTask();
+            }
+
+            ShowOpenStoreTask();
         }
     }
 
@@ -453,6 +516,12 @@ public class StoryManagerStore : MonoBehaviour
 
         StopRadioForNews();
 
+        // Spieler bleibt stehen und schaut zum Radio, solange die Nachrichten laufen
+        radioLock = new PlayerLock();
+        radioLock.Lock();
+        Vector3 radioPoint = GetRadioLookPoint();
+        yield return StartCoroutine(radioLock.TurnTowards(radioPoint, radioLookTurnTime));
+
         yield return new WaitForSeconds(0.5f);
 
 
@@ -464,18 +533,19 @@ public class StoryManagerStore : MonoBehaviour
         );
 
 
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(newsLineGap);
 
 
         // SPIELER - ORANGE
-        yield return StartCoroutine(
-            PlayerSay(
-                "Dang, my area? No way, who is it? I hope his name isnt Michael!"
-            )
-        );
 
 
-        yield return new WaitForSeconds(2f);
+        string playerLine1 = "Dang, my area? No way, who is it? I hope his name isnt Michael!";
+
+
+        yield return StartCoroutine(PlayerSay(playerLine1, NewsHold(playerLine1)));
+
+
+        yield return new WaitForSeconds(newsLineGap);
 
 
         // RADIO - WEISS
@@ -486,7 +556,7 @@ public class StoryManagerStore : MonoBehaviour
         );
 
 
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(newsLineGap);
 
 
         // RADIO - WEISS
@@ -496,22 +566,51 @@ public class StoryManagerStore : MonoBehaviour
             )
         );
 
+        // Nachrichten vorbei -> Spieler darf sich wieder bewegen
+        if (radioLock != null) { radioLock.Unlock(); radioLock = null; }
 
-        yield return new WaitForSeconds(2f);
+
+        yield return new WaitForSeconds(newsLineGap);
 
 
         // SPIELER - ORANGE
-        yield return StartCoroutine(
-            PlayerSay(
-                "Dang, that was scary. I better finish my tasks and go home."
-            )
-        );
 
 
-        yield return new WaitForSeconds(2f);
+        string playerLine2 = "Dang, that was scary. I better finish my tasks and go home.";
+
+
+        yield return StartCoroutine(PlayerSay(playerLine2, NewsHold(playerLine2)));
+
+
+        yield return new WaitForSeconds(newsLineGap);
 
         // Radio wieder einschalten
         TurnOnRadio();
+    }
+
+
+    private float NewsHold(string message)
+    {
+        return newsLineHold + message.Length * 0.012f;
+    }
+
+    private Vector3 GetRadioLookPoint()
+    {
+        Transform t = radioLookTarget;
+        if (t == null)
+        {
+            var radio = FindFirstObjectByType<Radio>();
+            if (radio != null) t = radio.transform;
+        }
+        if (t == null) return transform.position;
+
+        var r = t.GetComponentInChildren<Renderer>();
+        return r != null ? r.bounds.center : t.position;
+    }
+
+    void OnDisable()
+    {
+        if (radioLock != null) { radioLock.Unlock(); radioLock = null; }
     }
 
 
@@ -519,7 +618,7 @@ public class StoryManagerStore : MonoBehaviour
     // PLAYER SPRICHT
     // ==================================================
 
-    private IEnumerator PlayerSay(string message)
+    private IEnumerator PlayerSay(string message, float hold = -1f)
     {
         if (dialogueText != null)
         {
@@ -549,7 +648,7 @@ public class StoryManagerStore : MonoBehaviour
 
         StopPlayerVoice();
 
-        yield return new WaitForSeconds(dialogueEndDelay + (message.Length * 0.025f));
+        yield return new WaitForSeconds(hold >= 0f ? hold : dialogueEndDelay + (message.Length * 0.025f));
 
         if (dialogueText != null)
         {
@@ -592,7 +691,7 @@ public class StoryManagerStore : MonoBehaviour
 
         StopRadioVoice();
 
-        yield return new WaitForSeconds(dialogueEndDelay + (message.Length * 0.025f));
+        yield return new WaitForSeconds(newsLineHold + (message.Length * 0.012f));
 
         if (dialogueText != null)
         {
@@ -697,6 +796,124 @@ public class StoryManagerStore : MonoBehaviour
 
 
     // ==================================================
+    // LADEN ÖFFNEN -> KUNDEN -> TIMESKIP
+    // ==================================================
+
+    private void ShowOpenStoreTask()
+    {
+        if (storeOpened) return;
+        openStoreTaskActive = true;
+        if (taskUI != null) taskUI.ShowExtraTask("Open the store");
+    }
+
+    public void OpenStore()
+    {
+        if (!CanOpenStore) return;
+        storeOpened = true;
+        openStoreTaskActive = false;
+        StartCoroutine(CustomerSequence());
+    }
+
+    private IEnumerator CustomerSequence()
+    {
+        int total = customers != null ? customers.Length : 0;
+        customersServed = 0;
+        if (taskUI != null) taskUI.ShowExtraTask("Serve the customer");
+
+        yield return new WaitForSeconds(firstCustomerDelay);
+
+        for (int i = 0; i < total; i++)
+        {
+            var c = customers[i];
+            if (c == null) continue;
+            c.Begin();
+            while (!c.IsDone) yield return null;
+            customersServed++;
+            if (i < total - 1) yield return new WaitForSeconds(betweenCustomersDelay);
+        }
+
+        yield return new WaitForSeconds(afterCustomersDelay);
+        yield return StartCoroutine(TimeskipSequence());
+    }
+
+    private IEnumerator TimeskipSequence()
+    {
+        if (taskUI != null) taskUI.HideExtraTask();
+
+        // Schwarz werden
+        if (blackScreenCanvas != null)
+        {
+            blackScreenCanvas.gameObject.SetActive(true);
+            float t = 0f;
+            while (t < fadeDuration)
+            {
+                t += Time.deltaTime;
+                blackScreenCanvas.alpha = Mathf.Clamp01(t / fadeDuration);
+                yield return null;
+            }
+            blackScreenCanvas.alpha = 1f;
+        }
+
+        // "A few hours later..." tippen
+        if (timeskipText != null)
+        {
+            timeskipText.text = timeskipLine;
+            timeskipText.maxVisibleCharacters = 0;
+            timeskipText.gameObject.SetActive(true);
+            for (int i = 1; i <= timeskipLine.Length; i++)
+            {
+                timeskipText.maxVisibleCharacters = i;
+                yield return new WaitForSeconds(timeskipTypeSpeed);
+            }
+        }
+
+        // Während es schwarz ist: Dreck, Pfützen, Müll tauchen auf
+        if (cleaningObjects != null)
+            foreach (var o in cleaningObjects) if (o != null) o.SetActive(true);
+        if (toiletJumpscare != null) toiletJumpscare.Arm();
+
+        yield return new WaitForSeconds(timeskipHold);
+
+        if (timeskipText != null) timeskipText.gameObject.SetActive(false);
+
+        if (blackScreenCanvas != null)
+        {
+            float t = 0f;
+            while (t < fadeDuration)
+            {
+                t += Time.deltaTime;
+                blackScreenCanvas.alpha = 1f - Mathf.Clamp01(t / fadeDuration);
+                yield return null;
+            }
+            blackScreenCanvas.alpha = 0f;
+        }
+
+        if (taskUI != null) taskUI.ShowMainTasks();
+
+        yield return StartCoroutine(PlayerSay("Finally, closing time soon. Let's get this place cleaned up."));
+    }
+
+
+    // ==================================================
+    // ABSCHLIESSEN
+    // ==================================================
+
+    private void ShowLockTask()
+    {
+        lockTaskActive = true;
+        if (taskUI != null) taskUI.ShowExtraTask("Lock the front door (from outside)");
+    }
+
+    public void LockStore()
+    {
+        if (!lockTaskActive) return;
+        lockTaskActive = false;
+        if (taskUI != null) taskUI.HideExtraTask();
+        StartGoHomeTask();
+    }
+
+
+    // ==================================================
     // GO HOME
     // ==================================================
 
@@ -722,6 +939,11 @@ public class StoryManagerStore : MonoBehaviour
         if (taskUI != null)
         {
             taskUI.ShowGoHomeTask();
+        }
+
+        if (homeCar != null)
+        {
+            homeCar.SetUsable(true);
         }
 
         if (homeTrigger != null)

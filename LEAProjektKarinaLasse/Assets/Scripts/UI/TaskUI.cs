@@ -21,6 +21,9 @@ public class TaskUI : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI goHomeTaskText;
 
+    [Tooltip("Freie Zeile für zusätzliche Aufgaben (Laden öffnen, Kunden, Abschließen)")]
+    [SerializeField] private TextMeshProUGUI extraTaskText;
+
 
     [Header("Task Amounts")]
     [SerializeField] private int maxDirt = 3;
@@ -72,6 +75,9 @@ public class TaskUI : MonoBehaviour
 
         if (goHomeTaskText != null)
             goHomeTaskText.gameObject.SetActive(false);
+
+        if (extraTaskText != null)
+            extraTaskText.gameObject.SetActive(false);
 
 
         // ---------------------------------
@@ -329,8 +335,28 @@ public class TaskUI : MonoBehaviour
             lightOffTaskText.text = "Turn off the Light";
             lightOffTaskText.gameObject.SetActive(false);
         }
+        // Danach: Tür abschließen (StoryManagerStore), dann "Drive home"
+    }
 
-        ShowGoHomeTask();
+
+    // =====================================
+    // ZUSATZ-AUFGABE (eine Zeile)
+    // =====================================
+
+    public void ShowExtraTask(string text)
+    {
+        if (extraTaskText == null)
+            return;
+
+        extraTaskText.text = text;
+        extraTaskText.gameObject.SetActive(true);
+    }
+
+
+    public void HideExtraTask()
+    {
+        if (extraTaskText != null)
+            extraTaskText.gameObject.SetActive(false);
     }
 
 
@@ -345,7 +371,7 @@ public class TaskUI : MonoBehaviour
         if (goHomeTaskText != null)
         {
             goHomeTaskText.gameObject.SetActive(true);
-            goHomeTaskText.text = "Go back home";
+            goHomeTaskText.text = "Drive home";
         }
     }
 
@@ -359,7 +385,7 @@ public class TaskUI : MonoBehaviour
 
         if (goHomeTaskText != null)
         {
-            goHomeTaskText.text = "Go back home";
+            goHomeTaskText.text = "Drive home";
         }
     }
 }
