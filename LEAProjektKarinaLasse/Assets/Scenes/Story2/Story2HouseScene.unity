@@ -14798,7 +14798,7 @@ MonoBehaviour:
   - Two-day-old pizza.
   - ...Still better than anything I could cook.
   dialogueText: {fileID: 344128355}
-  textSpeed: 0.04
+  textSpeed: 0.03
   lineDelay: 1.4
   maxDistance: 5
   playerVoice: {fileID: 476984551}
@@ -16280,8 +16280,9 @@ MonoBehaviour:
   taskItems: "Autoschl\xFCssel und Jacke holen"
   taskCar: Zum Auto gehen
   nextScene: GasStationScene
-  textSpeed: 0.045
-  dialogueEndDelay: 1.5
+  textSpeed: 0.03
+  dialogueEndDelay: 0.8
+  readTimePerChar: 0.02
 --- !u!4 &476984553
 Transform:
   m_ObjectHideFlags: 0
@@ -24402,7 +24403,7 @@ MonoBehaviour:
   - I really need to do laundry.
   - Maybe tomorrow. Or the day after.
   dialogueText: {fileID: 344128355}
-  textSpeed: 0.04
+  textSpeed: 0.03
   lineDelay: 1.4
   maxDistance: 5
   playerVoice: {fileID: 476984551}
@@ -60672,7 +60673,7 @@ MonoBehaviour:
   - Emilia gave me this for my birthday.
   - She says it looks like the lake out by the old watchtower.
   dialogueText: {fileID: 344128355}
-  textSpeed: 0.04
+  textSpeed: 0.03
   lineDelay: 1.4
   maxDistance: 5
   playerVoice: {fileID: 476984551}

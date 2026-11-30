@@ -51,8 +51,10 @@ public class GasStationIntro : MonoBehaviour
     public float controlsHintDuration = 6f;
     public float lowFuelAfterSeconds = 7f;          // Fahrzeit bis die Lampe angeht
     public float spotStationDistance = 120f;        // ab hier "Da vorne ist eine Tankstelle!"
-    public float textSpeed = 0.045f;
-    public float dialogueEndDelay = 1.5f;
+    public float textSpeed = 0.03f;
+    public float dialogueEndDelay = 0.8f;
+    [Tooltip("Zusätzliche Lesezeit pro Buchstabe")]
+    public float readTimePerChar = 0.02f;
 
     [Header("Danach")]
     public UnityEvent onPlayerExitedCar;
@@ -134,7 +136,7 @@ public class GasStationIntro : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         yield return PlayerSay("Huh? Is that the fuel light?");
         yield return new WaitForSeconds(0.5f);
-        yield return PlayerSay("Great... the tank is almost empty. There has to be a gas station somewhere around here.");
+        yield return PlayerSay("Great... almost empty. I need a gas station.");
         ShowTask("Eine Tankstelle finden");
 
         // Tankstelle in Sicht
@@ -419,7 +421,7 @@ public class GasStationIntro : MonoBehaviour
 
         if (playerVoiceAudioSource != null) playerVoiceAudioSource.Stop();
 
-        yield return new WaitForSeconds(dialogueEndDelay + message.Length * 0.025f);
+        yield return new WaitForSeconds(dialogueEndDelay + message.Length * readTimePerChar);
         dialogueText.gameObject.SetActive(false);
         dialogueText.color = baseColor;
     }

@@ -8,7 +8,8 @@ using UnityEngine;
 //  1. Spieler fährt nachts weiter (Auto rollt beim Einblenden)
 //  2. Er sieht das rote Auto von der Tankstelle am Straßenrand
 //  3. Anhalten -> [E] Aussteigen -> nachsehen, wo der Fahrer ist
-//  4. Zaun (Tor mit Kette) -> Loch im Zaun finden -> durch
+//     (vorbeifahren -> Jacob will zurück; weiter weg -> Abblende, Auto steht wieder dort)
+//  4. Zaun (Tor mit Kette) -> Loch im Zaun finden -> durch -> Blick wandert am Turm hoch
 //  5. Den Tower hinaufsteigen
 //  6. Kabine: 3 Dinge untersuchen
 //  7. "Ich sollte hier weg" -> runtergehen -> TowerPushSequence
@@ -47,17 +48,27 @@ public class WatchtowerStory : MonoBehaviour
     public float startFadeDuration = 2.5f;
     public float spotRedCarDistance = 70f;
     public float stopNearRedCarDistance = 25f;
-    public float textSpeed = 0.045f;
-    public float dialogueEndDelay = 1.5f;
+    [Tooltip("So weit (m) muss man am roten Auto vorbei sein, damit Jacob umkehren will")]
+    public float drivePastDistance = 25f;
+    [Tooltip("Vorbeigefahren und so weit (m) weg: Abblende, Auto steht wieder am roten Auto")]
+    public float returnDistance = 100f;
+    [Tooltip("Dort steht das Auto danach: so viele Meter vor dem roten Auto (entlang der Straße)")]
+    public float returnStopBefore = 6f;
+    public float textSpeed = 0.03f;
+    public float dialogueEndDelay = 0.8f;
+    [Tooltip("Zusätzliche Lesezeit pro Buchstabe")]
+    public float readTimePerChar = 0.02f;
 
     [Header("Texte (Spieler)")]
-    public string[] linesDriving = { "Almost there. Just a few more miles." };
-    public string[] linesSpotRedCar = { "Wait... isn't that the red car from the gas station?", "Why would anyone park out here in the middle of the night?" };
-    public string[] linesAfterExit = { "Hello? Anyone here?", "...The hood is still warm. Where did the driver go?" };
-    public string[] linesAtFence = { "The gate is chained shut.", "There has to be another way in." };
-    public string[] linesInsideFence = { "A watchtower... and there's a light up there.", "Maybe the driver went up." };
-    public string[] linesOnTop = { "Hello? Is anybody up here?", "...Nobody. But someone was here." };
-    public string[] linesDoneExploring = { "I shouldn't be here.", "I need to get out of here. Now." };
+    public string[] linesDriving = { "Almost there." };
+    public string[] linesSpotRedCar = { "Wait... the red car from the gas station?" };
+    public string[] linesAfterExit = { "The hood's still warm... where's the driver?" };
+    public string[] linesAtFence = { "Chained shut. There has to be another way in." };
+    public string[] linesInsideFence = { "A light up there... maybe the driver went up." };
+    public string[] linesOnTop = { "Hello? ...Nobody. But someone was here." };
+    public string[] linesDoneExploring = { "I need to get out of here. Now." };
+    [Tooltip("Satz, wenn man am roten Auto vorbeifährt")]
+    public string[] linesDrivePast = { "I should go investigate the tower. Maybe the driver needs help." };
 
     [Header("Aufgaben")]
     public string taskStopAtCar = "Am roten Auto anhalten";
@@ -68,15 +79,35 @@ public class WatchtowerStory : MonoBehaviour
     public string taskLeave = "Den Tower verlassen";
     public int itemsToInspect = 3;
 
+    [Header("Kamerafahrten")]
+    [Tooltip("Ziel beim Hochschauen, z. B. das Licht der Wandlampe (leer = Turmspitze)")]
+    public Transform towerLight;
+    [Tooltip("Blick zum roten Auto: hinschwenken / halten / zurück (Sekunden)")]
+    public float redCarLookIn = 0.6f;
+    public float redCarLookHold = 1.0f;
+    public float redCarLookOut = 0.6f;
+    [Tooltip("Turm: zum Fuß schwenken / hochfahren / oben halten / wieder senken (Sekunden)")]
+    public float towerPanDuration = 1.0f;
+    public float towerTiltDuration = 2.0f;
+    public float towerHoldDuration = 1.2f;
+    public float towerLowerDuration = 0.8f;
+    [Tooltip("Blick danach (Grad): 0 = geradeaus, negativ = nach oben")]
+    public float towerEndPitch = 0f;
+
     [Header("Test")]
     [Tooltip("Zum Testen: startet direkt vor dem Loch im Zaun (ohne Fahrt)")]
     public bool testStartAtFence = false;
     public Transform fenceHole;
 
     public bool CanInspect { get; private set; }
+    public bool IsTalking => speechRunning;
 
     private int inspected;
-    private bool talking;
+    private readonly Queue<string[]> speechQueue = new Queue<string[]>();
+    private Coroutine speechRoutine;
+    private bool speechRunning;
+    private Vector3 roadOrigin, roadDir = Vector3.right;   // Start + Fahrtrichtung (zum Erkennen von Vorbeifahren)
+    private readonly List<Behaviour> frozenBehaviours = new List<Behaviour>();
     private float playerPivotHeight = 0.54f;
 
     void Start()
@@ -89,6 +120,8 @@ public class WatchtowerStory : MonoBehaviour
         Hide(dialogueText); Hide(taskText); Hide(promptText);
         if (blackScreen != null) { blackScreen.gameObject.SetActive(true); blackScreen.alpha = 1f; }
 
+        roadOrigin = car.transform.position;
+        roadDir = Vector3.ProjectOnPlane(car.transform.forward, Vector3.up).normalized;
         car.controlsEnabled = false;
         car.engineRunning = true;
         car.LowFuelWarning = false;
@@ -132,19 +165,40 @@ public class WatchtowerStory : MonoBehaviour
         car.controlsEnabled = true;
 
         yield return new WaitForSeconds(2f);
-        yield return Say(linesDriving);
+        SayNow(linesDriving);
 
         // rotes Auto entdecken
         while (Flat(car.transform.position, redCar.position) > spotRedCarDistance) yield return null;
         ShowTask(taskStopAtCar);
-        yield return Say(linesSpotRedCar);
+        SayNow(linesSpotRedCar);
+        yield return LookAtRedCar();
 
         // anhalten + aussteigen
-        bool exited = false;
+        bool exited = false, wasNear = false, drovePast = false;
         while (!exited)
         {
+            float dist = Flat(car.transform.position, redCar.position);
             bool stopped = Mathf.Abs(car.CurrentSpeed) < 0.5f;
-            bool near = Flat(car.transform.position, redCar.position) < stopNearRedCarDistance;
+            bool near = dist < stopNearRedCarDistance;
+            if (near) wasNear = true;
+
+            // Vorbeigefahren -> Jacob will zurück; noch weiter weg -> Abblende, Auto steht wieder am roten Auto
+            float along = Vector3.Dot(car.transform.position - redCar.position, roadDir);
+            float alongSpeed = car.CurrentSpeed * Vector3.Dot(car.transform.forward, roadDir);
+            if (wasNear && Mathf.Abs(along) > drivePastDistance && along * alongSpeed > 0f && Mathf.Abs(car.CurrentSpeed) > 2f)
+            {
+                wasNear = false;
+                drovePast = true;
+                SayNow(linesDrivePast);
+            }
+            if (drovePast && dist > returnDistance)
+            {
+                Hide(promptText);
+                yield return ReturnToRedCar();
+                drovePast = false;
+                continue;
+            }
+
             if (stopped && near)
             {
                 ShowPrompt(InputBindings.FormatPrompt("[E] Aussteigen"));
@@ -167,47 +221,155 @@ public class WatchtowerStory : MonoBehaviour
     {
         ShowTask(taskFindDriver);
         yield return new WaitForSeconds(0.6f);
-        yield return Say(linesAfterExit);
+        SayNow(linesAfterExit);
 
         // Zaun erreichen (oder gleich durchs Loch)
         while (!NearFence() && !InsideFence()) yield return null;
         if (!InsideFence())
         {
             ShowTask(taskFindWayIn);
-            yield return Say(linesAtFence);
+            SayNow(linesAtFence);
         }
 
         // durch das Loch
         while (!InsideFence()) yield return null;
         ShowTask(taskClimb);
-        yield return Say(linesInsideFence);
+        yield return LookUpAtTower();   // Kamerafahrt, dabei sagt Jacob linesInsideFence
 
         // oben angekommen
         while (player.transform.position.y < tower.position.y + topHeight) yield return null;
         CanInspect = true;
         UpdateExploreTask();
-        yield return Say(linesOnTop);
+        SayNow(linesOnTop);
+    }
+
+    // =================================
+    // KAMERAFAHRTEN
+    // =================================
+    // Rotes Auto entdeckt: Jacobs Blick schwenkt kurz hin (er geht vom Gas, die Lenkung geht gerade)
+    private IEnumerator LookAtRedCar()
+    {
+        if (car.driverCamera == null || redCar == null) yield break;
+        car.controlsEnabled = false;
+        car.LookOverride = true;
+        Vector2 start = car.LookAngles;
+        Vector3 aim = redCar.position + Vector3.up * 0.8f;
+        float total = redCarLookIn + redCarLookHold + redCarLookOut;
+        for (float t = 0f; t < total; t += Time.deltaTime)
+        {
+            Vector2 target = car.LookAnglesTowards(aim);
+            Vector2 a;
+            if (t < redCarLookIn) a = Vector2.Lerp(start, target, Mathf.SmoothStep(0f, 1f, t / Mathf.Max(0.01f, redCarLookIn)));
+            else if (t < redCarLookIn + redCarLookHold) a = target;
+            else a = Vector2.Lerp(target, Vector2.zero, Mathf.SmoothStep(0f, 1f, (t - redCarLookIn - redCarLookHold) / Mathf.Max(0.01f, redCarLookOut)));
+            car.SetLookAngles(a.x, a.y);
+            yield return null;
+        }
+        car.SetLookAngles(0f, 0f);
+        car.LookOverride = false;
+        car.controlsEnabled = true;
+    }
+
+    // Vorbeigefahren und weit weg: Abblende, danach steht das Auto kurz vor dem roten Auto
+    private IEnumerator ReturnToRedCar()
+    {
+        car.controlsEnabled = false;
+        yield return Fade(0f, 1f, 0.8f);
+        StopSpeech();
+        float along = Vector3.Dot(redCar.position - roadOrigin, roadDir) - returnStopBefore;
+        car.Teleport(roadOrigin + roadDir * along, Quaternion.LookRotation(roadDir, Vector3.up));
+        car.SetLookAngles(0f, 0f);
+        yield return new WaitForSeconds(0.4f);
+        yield return Fade(1f, 0f, 0.8f);
+        car.controlsEnabled = true;
+    }
+
+    // Durch den Zaun: Blick schwenkt zum Fuß des Turms, wandert hoch bis zum Licht, dann wieder runter
+    private IEnumerator LookUpAtTower()
+    {
+        var cc = player != null ? player.GetComponentInChildren<CameraController>() : null;
+        if (cc == null || tower == null) { SayNow(linesInsideFence); yield break; }
+
+        StopSpeech();
+        SetPlayerControl(false);
+        Vector3 basePoint = tower.position + Vector3.up * 0.8f;
+        Vector3 topPoint = towerLight != null ? towerLight.position : tower.position + Vector3.up * (topHeight + 2.5f);
+
+        // 1) zum Fuß des Turms
+        Vector2 start = cc.GetLookAngles();
+        Vector2 atBase = cc.AnglesTowards(basePoint);
+        for (float t = 0f; t < towerPanDuration; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t / Mathf.Max(0.01f, towerPanDuration));
+            cc.SetLookAngles(Mathf.Lerp(start.x, atBase.x, k), Mathf.Lerp(start.y, atBase.y, k));
+            yield return null;
+        }
+
+        // 2) langsam hoch bis zum Licht, kurz vor oben sagt Jacob seinen Satz
+        bool said = false;
+        for (float t = 0f; t < towerTiltDuration; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t / Mathf.Max(0.01f, towerTiltDuration));
+            Vector2 a = cc.AnglesTowards(Vector3.Lerp(basePoint, topPoint, k));
+            cc.SetLookAngles(a.x, a.y);
+            if (!said && k > 0.8f) { said = true; SayNow(linesInsideFence); }
+            yield return null;
+        }
+        Vector2 top = cc.AnglesTowards(topPoint);
+        cc.SetLookAngles(top.x, top.y);
+        if (!said) SayNow(linesInsideFence);
+
+        // 3) oben kurz halten, 4) Blick senkt sich wieder (Richtung Turm)
+        yield return new WaitForSeconds(towerHoldDuration);
+        for (float t = 0f; t < towerLowerDuration; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t / Mathf.Max(0.01f, towerLowerDuration));
+            cc.SetLookAngles(Mathf.Lerp(top.x, towerEndPitch, k), top.y);
+            yield return null;
+        }
+        cc.SetLookAngles(towerEndPitch, top.y);
+        SetPlayerControl(true);
+    }
+
+    // Steuerung für Kamerafahrten aus/an (wieder an geht nur, was vorher an war)
+    private void SetPlayerControl(bool on)
+    {
+        if (player == null) return;
+        if (!on)
+        {
+            frozenBehaviours.Clear();
+            foreach (var b in player.GetComponentsInChildren<Behaviour>())
+                if (b.enabled && (b is PlayerController || b is CameraController || b is PlayerInteractor || b is PickupItem))
+                {
+                    if (b is PlayerInteractor pi && pi.promptText != null) pi.promptText.gameObject.SetActive(false);
+                    b.enabled = false;
+                    frozenBehaviours.Add(b);
+                }
+            var rb = player.GetComponent<Rigidbody>();
+            if (rb != null && !rb.isKinematic) rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+        }
+        else
+        {
+            foreach (var b in frozenBehaviours) if (b != null) b.enabled = true;
+            frozenBehaviours.Clear();
+        }
     }
 
     public void OnInspected(InspectItem item)
     {
-        StartCoroutine(InspectRoutine(item));
-    }
-
-    private IEnumerator InspectRoutine(InspectItem item)
-    {
-        yield return Say(item.lines);
         inspected++;
         if (inspected < itemsToInspect)
         {
             UpdateExploreTask();
-            yield break;
+            SayQueued(item.lines);          // Kommentare laufen immer zu Ende
+            return;
         }
+        // letzter Gegenstand: Jumpscare sofort scharf (er wartet selbst, bis Jacob ausgeredet hat)
         CanInspect = false;
-        yield return new WaitForSeconds(0.5f);
-        yield return Say(linesDoneExploring);
         ShowTask(taskLeave);
         if (push != null) push.Arm();
+        SayQueued(item.lines);
+        SayQueued(linesDoneExploring);
     }
 
     private void UpdateExploreTask() => ShowTask(taskExplore + " (" + inspected + "/" + itemsToInspect + ")");
@@ -277,12 +439,54 @@ public class WatchtowerStory : MonoBehaviour
     // =================================
     // TEXT / UI
     // =================================
+    // SayNow:    neue Situation -> alter Satz wird abgebrochen, der neue kommt sofort
+    // SayQueued: Kommentare (z. B. Gegenstände) -> laufen immer zu Ende, nacheinander
+    public void SayNow(string[] lines)
+    {
+        StopSpeech();
+        SayQueued(lines);
+    }
+
+    public void SayQueued(string[] lines)
+    {
+        if (lines == null) return;
+        bool any = false;
+        foreach (var l in lines) if (!string.IsNullOrEmpty(l)) { any = true; break; }
+        if (!any) return;
+        speechQueue.Enqueue(lines);
+        if (!speechRunning)
+        {
+            speechRunning = true;
+            speechRoutine = StartCoroutine(SpeechLoop());
+        }
+    }
+
+    public void StopSpeech()
+    {
+        speechQueue.Clear();
+        if (speechRoutine != null) StopCoroutine(speechRoutine);
+        speechRoutine = null;
+        speechRunning = false;
+        if (playerVoiceAudioSource != null) playerVoiceAudioSource.Stop();
+        Hide(dialogueText);
+    }
+
+    private IEnumerator SpeechLoop()
+    {
+        while (speechQueue.Count > 0)
+        {
+            var lines = speechQueue.Dequeue();
+            foreach (var l in lines) if (!string.IsNullOrEmpty(l)) yield return SayLine(l);
+        }
+        speechRunning = false;
+        speechRoutine = null;
+    }
+
+    // Sprechen und warten, bis Jacob fertig ist
     public IEnumerator Say(string[] lines)
     {
-        while (talking) yield return null;
-        talking = true;
-        foreach (var l in lines) if (!string.IsNullOrEmpty(l)) yield return SayLine(l);
-        talking = false;
+        SayQueued(lines);
+        while (speechRunning) yield return null;
     }
 
     private IEnumerator SayLine(string message)
@@ -301,7 +505,7 @@ public class WatchtowerStory : MonoBehaviour
         for (int i = 1; i <= message.Length; i++) { dialogueText.maxVisibleCharacters = i; yield return wait; }
         dialogueText.maxVisibleCharacters = int.MaxValue;
         if (playerVoiceAudioSource != null) playerVoiceAudioSource.Stop();
-        yield return new WaitForSeconds(dialogueEndDelay + message.Length * 0.025f);
+        yield return new WaitForSeconds(dialogueEndDelay + message.Length * readTimePerChar);
         dialogueText.gameObject.SetActive(false);
     }
 

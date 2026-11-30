@@ -6,8 +6,8 @@ using UnityEngine;
 // Wird von WatchtowerStory "scharf geschaltet" (Arm), nachdem die
 // Kabine untersucht wurde. Betritt der Spieler dann das obere
 // Treppenpodest (pushZone):
-//   1. Spieler eingefroren, Geräusch hinter ihm
-//   2. Kamera dreht sich um -> der Killer steht direkt hinter ihm
+//   1. Spieler eingefroren (redet Jacob noch, erst ausreden lassen)
+//   2. Jacob dreht sich ruckartig um -> der Killer steht direkt hinter ihm
 //   3. Killer packt zu und stößt ihn übers Geländer
 //   4. Sturz (Kamera fällt rückwärts, Blick auf den Killer oben)
 //   5. Aufprall -> Schwarzbild -> Story 2 abgeschlossen -> Hauptmenü
@@ -32,7 +32,7 @@ public class TowerPushSequence : MonoBehaviour
 
     [Header("Sound")]
     public AudioSource audioSource;
-    [Tooltip("Geräusch hinter dem Spieler (z. B. knarrende Dielen)")]
+    [Tooltip("Geräusch hinter dem Spieler (leer = keins)")]
     public AudioClip creakSound;
     [Tooltip("Schreck-Sound, wenn man den Killer sieht")]
     public AudioClip stingSound;
@@ -44,8 +44,12 @@ public class TowerPushSequence : MonoBehaviour
     public AudioClip impactSound;
 
     [Header("Timing")]
-    public float turnDelay = 0.8f;
-    public float turnDuration = 0.45f;
+    [Tooltip("Kurze Pause, bevor Jacob sich umdreht")]
+    public float turnDelay = 0.15f;
+    [Tooltip("Dauer der Drehung (klein = ruckartig)")]
+    public float turnDuration = 0.18f;
+    [Tooltip("Überschwingen am Ende der Drehung: 0 = keins, 1,5 = ca. 8 %")]
+    [Range(0f, 2.5f)] public float turnOvershoot = 1.5f;
     public float stareDuration = 0.9f;
 
     [Header("Sturz")]
@@ -94,7 +98,10 @@ public class TowerPushSequence : MonoBehaviour
         Freeze();
         story?.HideTask();
 
-        // 1) Geräusch hinter dem Spieler
+        // Redet Jacob noch (z. B. über den letzten Gegenstand)? Erst ausreden lassen
+        while (story != null && story.IsTalking) yield return null;
+
+        // 1) optional: Geräusch hinter dem Spieler (creakSound leer = still)
         Play(creakSound);
         yield return new WaitForSeconds(turnDelay);
 
@@ -113,8 +120,8 @@ public class TowerPushSequence : MonoBehaviour
         bool stung = false;
         for (float t = 0f; t < turnDuration; t += Time.deltaTime)
         {
-            float k = Mathf.SmoothStep(0f, 1f, t / turnDuration);
-            playerCamera.rotation = Quaternion.Slerp(from, to, k);
+            float k = SnapEase(t / turnDuration, turnOvershoot);
+            playerCamera.rotation = Quaternion.SlerpUnclamped(from, to, k);
             if (!stung && k > 0.6f) { stung = true; Play(stingSound); }
             yield return null;
         }
@@ -229,6 +236,15 @@ public class TowerPushSequence : MonoBehaviour
             yield return null;
         }
         // SceneLoader deckt den Wechsel mit Schwarz ab, die Karte verschwindet mit der Szene
+    }
+
+    // schnell los, kurz übers Ziel hinaus, dann einrasten (ruckartiges Umdrehen)
+    private static float SnapEase(float x, float overshoot)
+    {
+        x = Mathf.Clamp01(x);
+        float c3 = overshoot + 1f;
+        float t = x - 1f;
+        return 1f + c3 * t * t * t + overshoot * t * t;
     }
 
     private void Play(AudioClip clip)

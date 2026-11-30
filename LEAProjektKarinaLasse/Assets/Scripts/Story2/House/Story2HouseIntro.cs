@@ -97,8 +97,10 @@ public class Story2HouseIntro : MonoBehaviour
 
     [Header("Danach")]
     public string nextScene = "GasStationScene";
-    public float textSpeed = 0.045f;
-    public float dialogueEndDelay = 1.5f;
+    public float textSpeed = 0.03f;
+    public float dialogueEndDelay = 0.8f;
+    [Tooltip("Zusätzliche Lesezeit pro Buchstabe")]
+    public float readTimePerChar = 0.02f;
 
     private enum Phase { Intro, Phone, Items, Car, Done }
     private Phase phase = Phase.Intro;
@@ -388,7 +390,7 @@ public class Story2HouseIntro : MonoBehaviour
         for (int i = 1; i <= message.Length; i++) { dialogueText.maxVisibleCharacters = i; yield return wait; }
         dialogueText.maxVisibleCharacters = int.MaxValue;
         if (playerVoiceAudioSource != null) playerVoiceAudioSource.Stop();
-        yield return new WaitForSeconds(dialogueEndDelay + message.Length * 0.025f);
+        yield return new WaitForSeconds(dialogueEndDelay + message.Length * readTimePerChar);
         dialogueText.gameObject.SetActive(false);
     }
 

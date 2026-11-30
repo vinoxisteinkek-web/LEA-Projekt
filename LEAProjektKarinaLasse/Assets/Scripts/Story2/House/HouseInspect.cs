@@ -15,7 +15,7 @@ public class HouseInspect : WorldInteractable
 
     [Header("UI")]
     public TextMeshProUGUI dialogueText;
-    public float textSpeed = 0.04f;
+    public float textSpeed = 0.03f;
     public float lineDelay = 1.4f;
     public float maxDistance = 5f;
 

@@ -48,7 +48,7 @@ public class MapInspectItem : InspectItem
     void Reset() { promptText = "[E] Karte ansehen"; }
 
     // die Karte darf man sich mehrmals ansehen
-    public override bool CanInteract(GameObject p) => !IsOpen && story != null && story.CanInspect;
+    public override bool CanInteract(GameObject p) => !IsOpen && story != null && story.CanInspect && PlayerInside(p);
 
     public override void Interact(GameObject p)
     {

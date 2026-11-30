@@ -242,6 +242,7 @@ public class CarController : MonoBehaviour
     {
         if (driverCamera == null || !driverCamera.isActiveAndEnabled || Time.timeScale == 0f)
             return;
+        if (LookOverride) return;   // Kamerafahrt steuert gerade den Blick
 
         float sens = GameSettings.Sensitivity * 0.01f;
         lookYaw = Mathf.Clamp(lookYaw + Input.GetAxisRaw("Mouse X") * sens, -lookYawLimit, lookYawLimit);
@@ -312,6 +313,45 @@ public class CarController : MonoBehaviour
         speed = 0f;
         lastAppliedSpeed = 0f;
         if (rb != null && !rb.isKinematic) rb.linearVelocity = Vector3.zero;
+    }
+
+    // =================================
+    // KAMERAFAHRTEN (Blick der Fahrerkamera von außen steuern)
+    // =================================
+    public bool LookOverride { get; set; }
+    // x = links/rechts, y = hoch/runter (Grad, wie beim Umschauen mit der Maus)
+    public Vector2 LookAngles => new Vector2(lookYaw, lookPitch);
+
+    public void SetLookAngles(float yaw, float pitch)
+    {
+        lookYaw = Mathf.Clamp(yaw, -lookYawLimit, lookYawLimit);
+        lookPitch = Mathf.Clamp(pitch, -lookPitchUp, lookPitchDown);
+        if (driverCamera != null) driverCamera.transform.localRotation = cameraBaseRot * Quaternion.Euler(lookPitch, lookYaw, 0f);
+    }
+
+    // Blickwinkel, um von der Fahrerkamera aus auf einen Punkt in der Welt zu schauen
+    public Vector2 LookAnglesTowards(Vector3 worldPoint)
+    {
+        if (driverCamera == null) return Vector2.zero;
+        Transform cam = driverCamera.transform;
+        Quaternion baseWorld = (cam.parent != null ? cam.parent.rotation : Quaternion.identity) * cameraBaseRot;
+        Vector3 d = Quaternion.Inverse(baseWorld) * (worldPoint - cam.position);
+        float yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+        float pitch = -Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg;
+        return new Vector2(yaw, pitch);
+    }
+
+    // Auto an eine Stelle setzen (z. B. nach einer Abblende), steht danach still
+    public void Teleport(Vector3 position, Quaternion rotation)
+    {
+        StopImmediately();
+        transform.SetPositionAndRotation(position, rotation);
+        if (rb != null)
+        {
+            rb.position = position;
+            rb.rotation = rotation;
+            if (!rb.isKinematic) rb.linearVelocity = Vector3.zero;
+        }
     }
 
     private void ApplyWheel(Part p, float steerAngle)
