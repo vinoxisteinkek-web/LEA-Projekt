@@ -5,6 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class StoryManagerStore : MonoBehaviour
 {
+    [Tooltip("Wird ausgelöst, wenn das Radio am Ende (alle Aufgaben erledigt) ausgeschaltet wird")]
+    public UnityEngine.Events.UnityEvent onRadioTurnedOff = new UnityEngine.Events.UnityEvent();
+
     public static StoryManagerStore Instance;
 
     [Header("Radio Music")]
@@ -441,6 +444,7 @@ public class StoryManagerStore : MonoBehaviour
             if (taskUI.AreAllTasksComplete())
             {
                 taskUI.CompleteRadioOffTask();
+                onRadioTurnedOff.Invoke();   // z. B. Killer-Jumpscare am Fenster
             }
         }
     }
