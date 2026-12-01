@@ -20504,8 +20504,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 12c9a1f3da1e8154daa9abd312f93384, type: 3}
     - target: {fileID: 3180871136461219171, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
+      propertyPath: grassVolume
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180871136461219171, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: walkingVolume
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180871136461219171, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
+      propertyPath: grassStepDistance
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3745317101660893261, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_Enabled
