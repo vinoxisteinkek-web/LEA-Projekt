@@ -72,7 +72,7 @@ public class StoryManagerStore : MonoBehaviour
 
     [Header("Timeskip")]
     [SerializeField] private TextMeshProUGUI timeskipText;
-    [SerializeField] private string timeskipLine = "A few hours later...";
+    [SerializeField, LocKey] private string timeskipLine = "s1.store.timeskip";
     [SerializeField] private float timeskipTypeSpeed = 0.08f;
     [SerializeField] private float timeskipHold = 2f;
     [Tooltip("Dreck, Pfützen und Müll – erscheinen erst nach dem Timeskip")]
@@ -369,7 +369,7 @@ public class StoryManagerStore : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "Hi Cass, sorry I can't be here today. Please open up the store for me. Before you lock up tonight: clean the floor, remove the dust and take out the trash. I almost forgot, the storage lights are broken."
+                "s1.store.boss_note"
             )
         );
 
@@ -532,7 +532,7 @@ public class StoryManagerStore : MonoBehaviour
         // RADIO - WEISS
         yield return StartCoroutine(
             RadioSay(
-                "We are interrupting the music real quick, for some very important information. There is a killer roaming around the Whitlock area."
+                "s1.store.radio_1"
             )
         );
 
@@ -543,10 +543,10 @@ public class StoryManagerStore : MonoBehaviour
         // SPIELER - ORANGE
 
 
-        string playerLine1 = "Dang, my area? No way, who is it? I hope his name isnt Michael!";
+        string playerLine1 = "s1.store.player_1";
 
 
-        yield return StartCoroutine(PlayerSay(playerLine1, NewsHold(playerLine1)));
+        yield return StartCoroutine(PlayerSay(playerLine1, NewsHold(Loc.Get(playerLine1))));
 
 
         yield return new WaitForSeconds(newsLineGap);
@@ -555,7 +555,7 @@ public class StoryManagerStore : MonoBehaviour
         // RADIO - WEISS
         yield return StartCoroutine(
             RadioSay(
-                "Please stay home and lock all doors and windows. If you notice any strange activities report them to the Police."
+                "s1.store.radio_2"
             )
         );
 
@@ -566,7 +566,7 @@ public class StoryManagerStore : MonoBehaviour
         // RADIO - WEISS
         yield return StartCoroutine(
             RadioSay(
-                "We will now continue with the music. Stay safe and have a nice day."
+                "s1.store.radio_3"
             )
         );
 
@@ -580,10 +580,10 @@ public class StoryManagerStore : MonoBehaviour
         // SPIELER - ORANGE
 
 
-        string playerLine2 = "Dang, that was scary. I better finish my tasks and go home.";
+        string playerLine2 = "s1.store.player_2";
 
 
-        yield return StartCoroutine(PlayerSay(playerLine2, NewsHold(playerLine2)));
+        yield return StartCoroutine(PlayerSay(playerLine2, NewsHold(Loc.Get(playerLine2))));
 
 
         yield return new WaitForSeconds(newsLineGap);
@@ -622,33 +622,25 @@ public class StoryManagerStore : MonoBehaviour
     // PLAYER SPRICHT
     // ==================================================
 
-    private IEnumerator PlayerSay(string message, float hold = -1f)
+    // message = Schluessel aus der Texttabelle. Spieler spricht in der Grundfarbe (orange).
+    private IEnumerator PlayerSay(string key, float hold = -1f)
     {
+        string message = Loc.Get(key);
         if (dialogueText != null)
         {
-            // Orange direkt setzen
-            // Der Color-Tag wird NICHT Zeichen für Zeichen geschrieben.
-            dialogueText.text = "<color=orange>";
+            dialogueText.text = message;
+            dialogueText.maxVisibleCharacters = 0;
             dialogueText.gameObject.SetActive(true);
         }
 
         StartPlayerVoice();
 
-        for (int i = 0; i < message.Length; i++)
+        for (int i = 1; i <= message.Length; i++)
         {
-            if (dialogueText != null)
-            {
-                dialogueText.text += message[i];
-            }
-
+            if (dialogueText != null) dialogueText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(textSpeed);
         }
-
-        // Color-Tag erst am Ende schließen
-        if (dialogueText != null)
-        {
-            dialogueText.text += "</color>";
-        }
+        if (dialogueText != null) dialogueText.maxVisibleCharacters = 99999;
 
         StopPlayerVoice();
 
@@ -665,33 +657,25 @@ public class StoryManagerStore : MonoBehaviour
     // RADIO SPRICHT
     // ==================================================
 
-    private IEnumerator RadioSay(string message)
+    // message = Schluessel aus der Texttabelle. Das Radio spricht weiss.
+    private IEnumerator RadioSay(string key)
     {
+        string message = Loc.Get(key);
         if (dialogueText != null)
         {
-            // Weiß direkt setzen
-            // Der Color-Tag wird NICHT Zeichen für Zeichen geschrieben.
-            dialogueText.text = "<color=white>";
+            dialogueText.text = "<color=#FFFFFF>" + message + "</color>";
+            dialogueText.maxVisibleCharacters = 0;
             dialogueText.gameObject.SetActive(true);
         }
 
         StartRadioVoice();
 
-        for (int i = 0; i < message.Length; i++)
+        for (int i = 1; i <= message.Length; i++)
         {
-            if (dialogueText != null)
-            {
-                dialogueText.text += message[i];
-            }
-
+            if (dialogueText != null) dialogueText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(textSpeed);
         }
-
-        // Color-Tag erst am Ende schließen
-        if (dialogueText != null)
-        {
-            dialogueText.text += "</color>";
-        }
+        if (dialogueText != null) dialogueText.maxVisibleCharacters = 99999;
 
         StopRadioVoice();
 
@@ -787,13 +771,13 @@ public class StoryManagerStore : MonoBehaviour
         yield return new WaitForSeconds(4f);
         yield return StartCoroutine(
             PlayerSay(
-                "what was that ?!"
+                "s1.store.what_was_that"
             )
         );
         yield return new WaitForSeconds(2f);
         yield return StartCoroutine(
             PlayerSay(
-                "I'm probably just imagining things."
+                "s1.store.imagining"
             )
         );
     }
@@ -807,7 +791,7 @@ public class StoryManagerStore : MonoBehaviour
     {
         if (storeOpened) return;
         openStoreTaskActive = true;
-        if (taskUI != null) taskUI.ShowExtraTask("Open the store");
+        if (taskUI != null) taskUI.ShowExtraTask("task.s1.open_store");
     }
 
     public void OpenStore()
@@ -822,7 +806,7 @@ public class StoryManagerStore : MonoBehaviour
     {
         int total = customers != null ? customers.Length : 0;
         customersServed = 0;
-        if (taskUI != null) taskUI.ShowExtraTask("Serve the customer");
+        if (taskUI != null) taskUI.ShowExtraTask("task.s1.serve_customer");
 
         yield return new WaitForSeconds(firstCustomerDelay);
 
@@ -861,10 +845,11 @@ public class StoryManagerStore : MonoBehaviour
         // "A few hours later..." tippen
         if (timeskipText != null)
         {
-            timeskipText.text = timeskipLine;
+            string timeskip = Loc.Get(timeskipLine);
+            timeskipText.text = timeskip;
             timeskipText.maxVisibleCharacters = 0;
             timeskipText.gameObject.SetActive(true);
-            for (int i = 1; i <= timeskipLine.Length; i++)
+            for (int i = 1; i <= timeskip.Length; i++)
             {
                 timeskipText.maxVisibleCharacters = i;
                 yield return new WaitForSeconds(timeskipTypeSpeed);
@@ -894,7 +879,7 @@ public class StoryManagerStore : MonoBehaviour
 
         if (taskUI != null) taskUI.ShowMainTasks();
 
-        yield return StartCoroutine(PlayerSay("Finally, closing time soon. Let's get this place cleaned up."));
+        yield return StartCoroutine(PlayerSay("s1.store.closing_time"));
     }
 
 
@@ -905,7 +890,7 @@ public class StoryManagerStore : MonoBehaviour
     private void ShowLockTask()
     {
         lockTaskActive = true;
-        if (taskUI != null) taskUI.ShowExtraTask("Lock the front door (from outside)");
+        if (taskUI != null) taskUI.ShowExtraTask("task.s1.lock_door");
     }
 
     public void LockStore()

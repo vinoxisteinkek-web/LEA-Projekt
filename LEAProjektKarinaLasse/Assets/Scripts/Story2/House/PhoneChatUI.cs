@@ -88,7 +88,7 @@ public class PhoneChatUI : MonoBehaviour
         contact = contactName ?? "";
         headerText.text = "<noparse>" + contact + "</noparse>";
         RefreshEntries();
-        if (!composing) softkeyText.text = "Reply";
+        if (!composing) softkeyText.text = Loc.Get("ui.phone.reply");
         canvas.gameObject.SetActive(true);
         IsOpen = true;
         StopAllCoroutines();
@@ -115,7 +115,7 @@ public class PhoneChatUI : MonoBehaviour
         }
         rows.Clear(); rowSpacing.Clear(); entries.Clear();
         ResetInput();
-        softkeyText.text = "Reply";
+        softkeyText.text = Loc.Get("ui.phone.reply");
         banner.gameObject.SetActive(false);
         Relayout();
     }
@@ -146,12 +146,12 @@ public class PhoneChatUI : MonoBehaviour
         if (mine)
         {
             Play(sendSound);
-            ShowBanner("Message sent");
+            ShowBanner(Loc.Get("ui.phone.sent"));
         }
         else
         {
             Play(receiveSound != null ? receiveSound : MsgBeep());
-            ShowBanner("1 message\nreceived");
+            ShowBanner(Loc.Get("ui.phone.received"));
         }
     }
 
@@ -196,7 +196,7 @@ public class PhoneChatUI : MonoBehaviour
         StopTypingSound();
         keying = false;
         UpdateInput(null);
-        softkeyText.text = "Send";
+        softkeyText.text = Loc.Get("ui.phone.send");
     }
 
     // Eingabe als eigene SMS senden
@@ -206,7 +206,7 @@ public class PhoneChatUI : MonoBehaviour
         string text = pendingInput;
         ResetInput();
         AddMessage(true, text, true);
-        softkeyText.text = "Back";
+        softkeyText.text = Loc.Get("ui.phone.back");
     }
 
     public void SetHint(string text)
@@ -265,7 +265,7 @@ public class PhoneChatUI : MonoBehaviour
 
     private void ApplyEntry(Entry e)
     {
-        string who = e.mine ? "ME" : (string.IsNullOrEmpty(contact) ? "?" : contact.ToUpperInvariant());
+        string who = e.mine ? Loc.Get("ui.phone.me") : (string.IsNullOrEmpty(contact) ? "?" : contact.ToUpperInvariant());
         string full = "<b><noparse>" + who + ":</noparse></b> <noparse>" + e.body + "</noparse>";
         e.text.text = full;
         float h = e.text.GetPreferredValues(full, LcdW - LcdPad * 2f, 0f).y;
@@ -578,7 +578,7 @@ public class PhoneChatUI : MonoBehaviour
         inputText = NewText(inp, "", MsgSize, lcdInk, TextAlignmentOptions.TopLeft, lcdFont);
         inputText.enableWordWrapping = true;
         Stretch(inputText.rectTransform, 0f, MsgSize + 4f, 0f, SmallSize + 6f);
-        softkeyText = NewText(inp, "Reply", MsgSize, lcdInk, TextAlignmentOptions.Bottom, lcdFont);
+        softkeyText = NewText(inp, Loc.Get("ui.phone.reply"), MsgSize, lcdInk, TextAlignmentOptions.Bottom, lcdFont);
         Place(softkeyText, B, B, Vector2.zero, new Vector2(LcdW - LcdPad * 2f, MsgSize + 4f));
 
         // Popup "Message sent" / "1 message received" (invertiert)

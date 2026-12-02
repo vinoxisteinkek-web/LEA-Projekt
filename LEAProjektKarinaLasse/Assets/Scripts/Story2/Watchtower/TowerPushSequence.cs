@@ -63,10 +63,10 @@ public class TowerPushSequence : MonoBehaviour
 
     [Header("Demo-Ende (Text auf Schwarz vor dem Menü)")]
     public bool showDemoEnd = true;
-    public string demoEndTitle = "ENDE DER DEMO";
-    public string demoEndSubtitle = "Danke fürs Spielen!";
+    [LocKey] public string demoEndTitle = "ui.demo.title";
+    [LocKey] public string demoEndSubtitle = "ui.demo.thanks";
     [Tooltip("Rote Zeile darunter, leer = keine")]
-    public string demoEndTeaser = "Er ist noch da draußen.";
+    [LocKey] public string demoEndTeaser = "ui.demo.teaser";
     [Tooltip("So lange bleibt die Karte stehen (oder bis eine Taste gedrückt wird)")]
     public float demoEndSeconds = 9f;
 
@@ -209,7 +209,7 @@ public class TowerPushSequence : MonoBehaviour
             r.anchorMin = new Vector2(0f, 0.5f); r.anchorMax = new Vector2(1f, 0.5f);
             r.anchoredPosition = new Vector2(0f, y); r.sizeDelta = new Vector2(0f, size * 1.6f);
             var tmp = t.GetComponent<TMPro.TextMeshProUGUI>();
-            tmp.text = text; tmp.fontSize = size; tmp.fontStyle = style;
+            tmp.text = Loc.Get(text); tmp.fontSize = size; tmp.fontStyle = style;
             tmp.alignment = TMPro.TextAlignmentOptions.Center;
             tmp.color = new Color(1f, 1f, 1f, alpha);
             tmp.characterSpacing = 8f;
@@ -218,7 +218,7 @@ public class TowerPushSequence : MonoBehaviour
         Line(demoEndTitle, 64, 60f, 1f, TMPro.FontStyles.Bold);
         Line(demoEndSubtitle, 30, -20f, 0.75f, TMPro.FontStyles.Normal);
         var teaser = Line(demoEndTeaser, 24, -110f, 0f, TMPro.FontStyles.Italic);
-        var hint = Line("Taste drücken zum Fortfahren", 18, -440f, 0f, TMPro.FontStyles.Normal);
+        var hint = Line("ui.demo.continue", 18, -440f, 0f, TMPro.FontStyles.Normal);
 
         // einblenden
         for (float t = 0f; t < 1.5f; t += Time.unscaledDeltaTime) { group.alpha = t / 1.5f; yield return null; }

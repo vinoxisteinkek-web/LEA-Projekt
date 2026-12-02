@@ -89,7 +89,7 @@ public class CouchStartScript : MonoBehaviour
 
         interactText.SetActive(false);
 
-        interactTextUI.text = "E - To stand up";
+        interactTextUI.text = InputBindings.FormatPrompt(Loc.Get("prompt.stand_up"));
 
 
         // =====================================
@@ -131,10 +131,7 @@ public class CouchStartScript : MonoBehaviour
         // VORGESCHICHTE
         // =====================================
 
-        string introText =
-     "My name is Cassy. This story happened to me five years ago. " +
-     "I had just turned eighteen and was working at a supermarket at the time. " +
-     "But one evening, something happened that still haunts me to this day.";
+        string introText = "s1.house.intro";
 
         storyMessage.ShowIntroMessage(introText);
 
@@ -190,7 +187,7 @@ public class CouchStartScript : MonoBehaviour
         // =====================================
 
         storyMessage.ShowMessage(
-            "Oh no... i have to go to work!"
+            "s1.house.wake_up"
         );
 
 
@@ -207,10 +204,10 @@ public class CouchStartScript : MonoBehaviour
 
         canStand = true;
 
-        SetTask("Stand up from the couch");
+        SetTask("task.s1.stand_up");
 
 
-        interactTextUI.text = "E - To stand up";
+        interactTextUI.text = InputBindings.FormatPrompt(Loc.Get("prompt.stand_up"));
         interactTextUI.gameObject.SetActive(true);
     }
 
@@ -276,18 +273,18 @@ public class CouchStartScript : MonoBehaviour
         yield return new WaitForSeconds(4f);
 
         storyMessage.ShowMessage(
-            "But first i gotta eat something."
+            "s1.house.eat_first"
         );
 
         yield return new WaitForSeconds(3f);
 
         storyMessage.ShowMessage(
-            "Hmmm... Pizza or cereal?"
+            "s1.house.pizza_or_cereal"
         );
 
         canEat = true;
 
-        SetTask("Eat something (Pizza or Cereal)");
+        SetTask("task.s1.eat");
 
     }
 
@@ -339,7 +336,7 @@ public class CouchStartScript : MonoBehaviour
 
 
         storyMessage.ShowMessage(
-            "Pizza... yummy"
+            "s1.house.pizza"
         );
 
 
@@ -394,7 +391,7 @@ public class CouchStartScript : MonoBehaviour
 
 
         storyMessage.ShowMessage(
-            "Cereal... yummy."
+            "s1.house.cereal"
         );
 
 
@@ -412,14 +409,14 @@ public class CouchStartScript : MonoBehaviour
 
 
         storyMessage.ShowMessage(
-            "Okay... now i have to change into my uniform."
+            "s1.house.change_uniform"
         );
 
 
         // Kleiderschrank aktivieren
         wardrobeTrigger.SetActive(true);
 
-        SetTask("Get your uniform from the wardrobe");
+        SetTask("task.s1.uniform_wardrobe");
 
     }
 
@@ -449,7 +446,7 @@ public class CouchStartScript : MonoBehaviour
 
 
         storyMessage.ShowMessage(
-            "Oh no. The door is stuck"
+            "s1.house.door_stuck"
         );
 
 
@@ -463,7 +460,7 @@ public class CouchStartScript : MonoBehaviour
 
 
         storyMessage.ShowMessage(
-            "Fortunately i got another pair in the dryer downstairs."
+            "s1.house.dryer"
         );
 
 
@@ -473,7 +470,7 @@ public class CouchStartScript : MonoBehaviour
         // Trockner aktivieren
         dryerTrigger.SetActive(true);
 
-        SetTask("Get the uniform from the dryer downstairs");
+        SetTask("task.s1.uniform_dryer");
 
     }
 
@@ -527,10 +524,10 @@ public class CouchStartScript : MonoBehaviour
 
 
         storyMessage.ShowMessage(
-            "Okay... now time to go to work."
+            "s1.house.go_to_work"
         );
 
-        SetTask("Drive to work");
+        SetTask("task.s1.drive_to_work");
 
         if (workCar != null)
         {

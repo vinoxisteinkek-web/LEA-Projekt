@@ -19,13 +19,13 @@ public class NpcTalk : WorldInteractable
     {
         [Tooltip("Haken = der Spieler sagt diesen Satz")]
         public bool player;
-        [TextArea(1, 3)] public string text = "";
+        [LocKey] public string text = "";
     }
 
     [Header("Dialog")]
     public List<Line> lines = new List<Line>();
     [Tooltip("Satz, wenn man den NPC ein weiteres Mal anspricht (leer = ganzer Dialog nochmal)")]
-    [TextArea(1, 3)] public string repeatLine = "";
+    [LocKey] public string repeatLine = "";
 
     [Header("UI")]
     public TextMeshProUGUI dialogueText;
@@ -57,7 +57,7 @@ public class NpcTalk : WorldInteractable
     private Transform playerT;
     private Color baseColor;
 
-    void Reset() { promptText = "[E] Sprechen"; }
+    void Reset() { promptText = "prompt.talk"; }
 
     // nicht ansprechbar, solange schon ein anderer Text (Story) angezeigt wird
     public override bool CanInteract(GameObject p) =>
@@ -90,8 +90,9 @@ public class NpcTalk : WorldInteractable
         foreach (var l in list)
         {
             if (TooFar()) break;
+            string line = Loc.Get(l.text);
             dialogueText.color = l.player ? baseColor : npcColor;
-            dialogueText.text = l.text;
+            dialogueText.text = line;
             dialogueText.maxVisibleCharacters = 0;
             dialogueText.gameObject.SetActive(true);
 
@@ -99,7 +100,7 @@ public class NpcTalk : WorldInteractable
             AudioClip clip = l.player ? playerTalking : npcTalking;
             if (src != null && clip != null) { src.clip = clip; src.loop = true; src.Play(); }
 
-            for (int i = 1; i <= l.text.Length; i++)
+            for (int i = 1; i <= line.Length; i++)
             {
                 dialogueText.maxVisibleCharacters = i;
                 yield return new WaitForSeconds(textSpeed);

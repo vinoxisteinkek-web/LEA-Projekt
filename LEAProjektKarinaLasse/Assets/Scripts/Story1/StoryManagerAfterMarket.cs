@@ -248,7 +248,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "Finally home, i should get some sleep."
+                "s1.home.finally_home"
             )
         );
 
@@ -256,7 +256,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "i need to change my clothes first"
+                "s1.home.change_clothes"
             )
         );
 
@@ -264,7 +264,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "i can't get rid of the feeling that something is wrong."
+                "s1.home.something_wrong"
             )
         );
     }
@@ -311,7 +311,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "Next morning"
+                "s1.home.next_morning"
             )
         );
 
@@ -326,25 +326,25 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PoliceSay(
-                "We're sorry, there are no signs of Cassy inside the House"
+                "s1.home.police_1a"
             )
         );
 
         yield return StartCoroutine(
             PoliceSay(
-                "We will continue the search in the surrounding Whitlock area"
+                "s1.home.police_1b"
             )
         );
 
         yield return StartCoroutine(
             PoliceSay(
-                "We will keep you updated"
+                "s1.home.police_1c"
             )
         );
 
         yield return StartCoroutine(
             PlayerSay(
-                "Ending 1/2"
+                "s1.home.ending_1"
             )
         );
 
@@ -401,7 +401,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "Next Morning"
+                "s1.home.next_morning"
             )
         );
          
@@ -415,7 +415,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PoliceSay(
-                "We found the remains of Cassy inside the House"
+                "s1.home.police_2a"
             )
         );
 
@@ -423,7 +423,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PoliceSay(
-                "It doesn't look like an accident"
+                "s1.home.police_2b"
             )
         );
 
@@ -431,7 +431,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PoliceSay(
-                "We're sorry for your Loss"
+                "s1.home.police_2c"
             )
         );
 
@@ -439,7 +439,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PoliceSay(
-                "We will continue the search for the Killer in the surrounding Whitlock area"
+                "s1.home.police_2d"
             )
         );
 
@@ -447,7 +447,7 @@ public class StoryManagerAfterMarket : MonoBehaviour
 
         yield return StartCoroutine(
             PlayerSay(
-                "Ending 2/2"
+                "s1.home.ending_2"
             )
         );
 
@@ -462,8 +462,10 @@ public class StoryManagerAfterMarket : MonoBehaviour
     // PLAYER SAY
     // ==================================================
 
+    // message = Schluessel aus der Texttabelle
     private IEnumerator PlayerSay(string message)
     {
+        message = Loc.Get(message);
         if (dialogueText != null)
         {
             dialogueText.text = "";
@@ -500,8 +502,10 @@ public class StoryManagerAfterMarket : MonoBehaviour
     // POLICE SAY
     // ==================================================
 
+    // message = Schluessel aus der Texttabelle
     private IEnumerator PoliceSay(string message)
     {
+        message = Loc.Get(message);
         if (dialogueText != null)
         {
             dialogueText.text = "";
@@ -683,6 +687,9 @@ private void ShowEndingScreen()
                 dialogueRect.sizeDelta.x / 2f,
                 dialogueRect.sizeDelta.y / 2f
             );
+
+            // Abspann: Text mittig im Bild statt linksbündig wie im normalen Dialog
+            dialogueText.alignment = TMPro.TextAlignmentOptions.Center;
         }
 
 

@@ -78,6 +78,16 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
 
 
+    void Awake()
+    {
+        // Taschenlampe gleich beim Laden aus – auch wenn der Controller am Anfang
+        // deaktiviert ist (z. B. Couch-Intro) und Start() deshalb erst später läuft
+        if (spotlight != null)
+        {
+            spotlight.enabled = false;
+        }
+    }
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -133,9 +143,61 @@ public class PlayerController : MonoBehaviour
         // TASCHENLAMPE
         // =================================
 
+        // Drinnen (IndoorZone) geht sie nicht: beim Reingehen aus,
+        // beim Rausgehen wieder an, falls sie vorher an war.
+        UpdateIndoorFlashlight();
+
         if (InputBindings.GetDown(GameAction.Flashlight))
         {
-            ToggleFlashlight();
+            if (isIndoor)
+            {
+                if (!indoorThoughtShown && Hud.ShowThought("hint.no_flashlight_inside"))
+                    indoorThoughtShown = true;
+            }
+            else
+            {
+                ToggleFlashlight();
+            }
+        }
+    }
+
+    // einmal pro Szene der Gedanke "Hier drin brauche ich keine Taschenlampe."
+    private bool indoorThoughtShown;
+    private bool flashlightWasOnBeforeIndoor;
+    private bool isIndoor;
+    private Transform indoorProbe;
+
+    // Geprüft wird die Kamera (Augenhöhe), nicht die Füße
+    private Vector3 IndoorProbePoint()
+    {
+        if (indoorProbe == null)
+        {
+            Camera cam = GetComponentInChildren<Camera>();
+            indoorProbe = cam != null ? cam.transform : transform;
+        }
+        return indoorProbe.position;
+    }
+
+    private void UpdateIndoorFlashlight()
+    {
+        // 0.2 m Toleranz beim Rausgehen, damit es an der Tür nicht hin und her klickt
+        isIndoor = IndoorZone.IsInside(IndoorProbePoint(), isIndoor ? 0.2f : 0f);
+
+        if (spotlight == null)
+            return;
+
+        bool inside = isIndoor;
+        if (inside && spotlight.enabled)
+        {
+            spotlight.enabled = false;
+            flashlightWasOnBeforeIndoor = true;
+            if (flashlightSound != null) flashlightSound.Play();
+        }
+        else if (!inside && flashlightWasOnBeforeIndoor)
+        {
+            flashlightWasOnBeforeIndoor = false;
+            spotlight.enabled = true;
+            if (flashlightSound != null) flashlightSound.Play();
         }
     }
 

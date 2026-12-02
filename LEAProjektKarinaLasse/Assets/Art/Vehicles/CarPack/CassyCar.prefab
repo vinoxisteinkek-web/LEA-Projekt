@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dac8099c92f9bc419c21faa05d2aef7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarTravel
-  promptText: '[E] Get in'
+  promptText: prompt.get_in
   holdDuration: 0
   keepHoldProgress: 1
   holdProgress: 0

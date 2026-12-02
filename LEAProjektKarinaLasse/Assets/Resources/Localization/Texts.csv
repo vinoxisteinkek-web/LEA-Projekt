@@ -1,0 +1,267 @@
+﻿Schlüssel;Deutsch;Englisch
+# ===== Allgemein / Menues =====;;
+common.ellipsis;...;...
+ui.loading;Lädt;Loading
+ui.menu.play;Spielen;Play
+ui.menu.settings;Einstellungen;Settings
+ui.menu.quit;Beenden;Quit
+ui.menu.back;Zurück;Back
+ui.menu.choose_story;Story wählen;Choose Story
+ui.menu.locked_hint;Beende Story 1, um sie freizuschalten;Finish Story 1 to unlock
+ui.pause.resume;Weiter;Resume
+# ===== Einstellungen =====;;
+ui.settings.title;Einstellungen;Settings
+ui.settings.tab_sound;Sound;Sound
+ui.settings.tab_keybinds;Tastenbelegung;Keybinds
+ui.settings.tab_mouse;Maus;Mouse
+ui.settings.tab_language;Sprache;Language
+ui.settings.volume;Lautstärke;Volume
+ui.settings.music;Musik;Music
+ui.settings.sensitivity;Mausempfindlichkeit;Mouse Sensitivity
+ui.settings.controls;Steuerung;Controls
+ui.settings.fixed_keys;Feste Tasten;Fixed Keys
+ui.settings.look_around;Umsehen;Look around
+ui.settings.pause;Pause / Einstellungen;Pause / Settings
+ui.settings.dialogue_choice;Antwort wählen;Dialogue choice
+ui.settings.skip_dialogue;Dialog überspringen;Skip dialogue
+ui.settings.movement_alt;Bewegen (alternativ);Movement (alt.)
+ui.settings.key_mouse;Maus;Mouse
+ui.settings.key_space_enter;Leertaste / Enter;Space / Enter
+ui.settings.key_arrows;Pfeiltasten;Arrow Keys
+ui.settings.reset_controls;Steuerung zurücksetzen;Reset Controls
+ui.settings.rebind_hint;Taste anklicken zum Ändern  -  Esc bricht ab;Click a key to change it  -  Esc cancels
+ui.settings.press_key;Taste drücken...;Press a key...
+ui.settings.close;Schließen;Close
+ui.settings.main_menu;Hauptmenü;Main Menu
+# ===== Aktionen (Tastenbelegung) =====;;
+action.move_forward;Vorwärts;Move Forward
+action.move_backward;Rückwärts;Move Backward
+action.move_left;Links;Move Left
+action.move_right;Rechts;Move Right
+action.interact;Interagieren / Aufheben;Interact / Pick Up
+action.drop;Gegenstand fallen lassen;Drop Item
+action.use;Gegenstand benutzen;Use Item
+action.flashlight;Taschenlampe;Flashlight
+action.handbrake;Handbremse (Auto);Handbrake (Car)
+# ===== Tastennamen =====;;
+key.left_mouse;Maus links;Left Mouse
+key.right_mouse;Maus rechts;Right Mouse
+key.middle_mouse;Maus Mitte;Middle Mouse
+key.mouse4;Maus 4;Mouse 4
+key.mouse5;Maus 5;Mouse 5
+key.left_shift;Shift links;Left Shift
+key.right_shift;Shift rechts;Right Shift
+key.left_ctrl;Strg links;Left Ctrl
+key.right_ctrl;Strg rechts;Right Ctrl
+key.left_alt;Alt links;Left Alt
+key.right_alt;Alt Gr;Right Alt
+key.enter;Enter;Enter
+key.space;Leertaste;Space
+key.arrow_up;Pfeil hoch;Arrow Up
+key.arrow_down;Pfeil runter;Arrow Down
+key.arrow_left;Pfeil links;Arrow Left
+key.arrow_right;Pfeil rechts;Arrow Right
+# ===== Aufgaben =====;;
+ui.tasks.header;Aufgaben;Tasks
+task.s1.stand_up;Vom Sofa aufstehen;Get up from the couch
+task.s1.eat;Etwas essen (Pizza oder Müsli);Eat something (pizza or cereal)
+task.s1.uniform_wardrobe;Die Uniform aus dem Kleiderschrank holen;Get your uniform from the wardrobe
+task.s1.uniform_dryer;Die Uniform aus dem Trockner unten holen;Get the uniform from the dryer downstairs
+task.s1.drive_to_work;Zur Arbeit fahren;Drive to work
+task.s1.lights_on;Das Licht einschalten;Turn on the lights
+task.s1.read_note;Die Notiz vom Chef lesen;Read the note from your boss
+task.s1.radio_on;Das Radio einschalten;Turn on the radio
+task.s1.open_store;Den Laden aufschließen;Open the store
+task.s1.serve_customer;Den Kunden bedienen;Serve the customer
+task.s1.dust;Den Staub entfernen;Remove the dust
+task.s1.floor;Den Boden wischen;Clean the floor
+task.s1.trash;Den Müll rausbringen;Take out the trash
+task.s1.radio_off;Das Radio ausschalten;Turn off the radio
+task.s1.lights_off;Das Licht ausschalten;Turn off the lights
+task.s1.lock_door;Die Ladentür von außen abschließen;Lock the front door from outside
+task.s1.drive_home;Nach Hause fahren;Drive home
+task.s2.check_phone;Aufs Handy schauen;Check your phone
+task.s2.keys_jacket;Autoschlüssel und Jacke holen;Grab your car keys and jacket
+task.s2.go_to_car;Zum Auto gehen;Go to the car
+task.s2.find_gas_station;Eine Tankstelle finden;Find a gas station
+task.s2.stop_at_pump;An der Zapfsäule halten;Stop at the pump
+task.s2.refuel;Das Auto volltanken;Fill up the car
+task.s2.pay;Im Shop bezahlen;Pay in the shop
+task.s2.back_to_car;Zum Auto zurückgehen;Go back to the car
+task.s2.drive_on;Weiterfahren;Keep driving
+task.s2.stop_at_red_car;Am roten Auto anhalten;Stop at the red car
+task.s2.find_driver;Nachsehen, wo der Fahrer ist;Find out where the driver is
+task.s2.find_way_in;Einen Weg durch den Zaun finden;Find a way through the fence
+task.s2.climb_tower;Den Tower hinaufsteigen;Climb the tower
+task.s2.explore_cabin;Die Kabine untersuchen;Search the cabin
+task.s2.leave_tower;Den Tower verlassen;Leave the tower
+# ===== Interaktions-Hinweise ([E] wird durch die belegte Taste ersetzt) =====;;
+prompt.interact;[E] Interagieren;[E] Interact
+prompt.talk;[E] Sprechen;[E] Talk
+prompt.inspect;[E] Untersuchen;[E] Inspect
+prompt.get_in;[E] Einsteigen;[E] Get in
+prompt.get_out;[E] Aussteigen;[E] Get out
+prompt.stand_up;[E] Aufstehen;[E] Stand up
+prompt.open_wardrobe;[E] Kleiderschrank öffnen;[E] Open wardrobe
+prompt.take_uniform;[E] Uniform nehmen;[E] Take uniform
+prompt.eat_pizza;[E] Pizza essen;[E] Eat pizza
+prompt.eat_cereal;[E] Müsli essen;[E] Eat cereal
+prompt.drive_to_work;[E] Zur Arbeit fahren;[E] Drive to work
+prompt.drive_home;[E] Nach Hause fahren;[E] Drive home
+prompt.open_store;[E] Laden aufschließen;[E] Open the store
+prompt.lock_door;[E] Tür abschließen;[E] Lock the door
+prompt.refuel;[E] Tanken (halten);[E] Refuel (hold)
+prompt.take_phone;[E] Handy nehmen;[E] Pick up phone
+prompt.take_keys;[E] Autoschlüssel nehmen;[E] Take car keys
+prompt.take_jacket;[E] Jacke nehmen;[E] Take jacket
+prompt.reply;[E] Antworten;[E] Reply
+prompt.send;[E] Senden;[E] Send
+prompt.put_phone_away;[E] Handy weglegen;[E] Put phone away
+prompt.inspect_bed;[E] Bett untersuchen;[E] Inspect bed
+prompt.inspect_radio;[E] Funkgerät untersuchen;[E] Inspect radio
+prompt.view_map;[E] Karte ansehen;[E] Look at map
+prompt.closer_to_pump;Näher an die Zapfsäule fahren;Drive closer to the pump
+prompt.closer_to_red_car;Näher an das rote Auto fahren;Drive closer to the red car
+# ===== Hinweise =====;;
+hint.flashlight;Drücke {Flashlight} für die Taschenlampe;Press {Flashlight} for flashlight
+hint.car_controls;{0} / {1} - Gas / Bremse      {2} / {3} - Lenken      {4} - Handbremse      Maus - Umsehen;{0} / {1} - Accelerate / Brake      {2} / {3} - Steer      {4} - Handbrake      Mouse - Look around
+hint.map_controls;Mausrad - Zoom      Maus - Umsehen      [E] - Schließen;Mouse wheel - Zoom      Mouse - Look around      [E] - Close
+hint.no_flashlight_inside;Hier drin brauche ich keine Taschenlampe.;I don't need a flashlight in here.
+# ===== Handy (Story 2) =====;;
+ui.phone.reply;Antworten;Reply
+ui.phone.send;Senden;Send
+ui.phone.back;Zurück;Back
+ui.phone.sent;SMS gesendet;Message sent
+ui.phone.received;1 SMS\nempfangen;1 message\nreceived
+ui.phone.me;ICH;ME
+# ===== Demo-Ende =====;;
+ui.demo.title;ENDE DER DEMO;END OF DEMO
+ui.demo.thanks;Danke fürs Spielen!;Thanks for playing!
+ui.demo.teaser;Er ist noch da draußen.;He's still out there.
+ui.demo.continue;Taste drücken zum Fortfahren;Press any key to continue
+# ===== Story 1 - Cassys Haus =====;;
+s1.house.intro;Mein Name ist Cassy. Diese Geschichte ist mir vor fünf Jahren passiert. Ich war gerade achtzehn geworden und arbeitete damals in einem Supermarkt. Doch eines Abends passierte etwas, das mich bis heute verfolgt.;My name is Cassy. This story happened to me five years ago. I had just turned eighteen and was working at a supermarket at the time. But one evening, something happened that still haunts me to this day.
+s1.house.wake_up;Oh nein... ich muss zur Arbeit!;Oh no... I have to go to work!
+s1.house.eat_first;Aber erst muss ich was essen.;But first I gotta eat something.
+s1.house.pizza_or_cereal;Hmm... Pizza oder Müsli?;Hmmm... pizza or cereal?
+s1.house.pizza;Pizza... lecker.;Pizza... yummy.
+s1.house.cereal;Müsli... lecker.;Cereal... yummy.
+s1.house.change_uniform;Okay... jetzt muss ich meine Uniform anziehen.;Okay... now I have to change into my uniform.
+s1.house.door_stuck;Oh nein. Die Tür klemmt.;Oh no. The door is stuck.
+s1.house.dryer;Zum Glück hab ich noch eine im Trockner unten.;Fortunately I've got another one in the dryer downstairs.
+s1.house.go_to_work;Okay... jetzt ab zur Arbeit.;Okay... time to go to work.
+# ===== Story 1 - Supermarkt =====;;
+s1.store.timeskip;Ein paar Stunden später...;A few hours later...
+s1.store.boss_note;Hi Cass, sorry, dass ich heute nicht da sein kann. Schließ bitte den Laden für mich auf. Bevor du heute Abend abschließt: Boden wischen, Staub entfernen und den Müll rausbringen. Fast vergessen: Das Licht im Lager ist kaputt.;Hi Cass, sorry I can't be here today. Please open up the store for me. Before you lock up tonight: clean the floor, remove the dust and take out the trash. I almost forgot, the storage lights are broken.
+s1.store.radio_1;Wir unterbrechen kurz die Musik für eine sehr wichtige Meldung. In der Gegend um Whitlock treibt sich ein Mörder herum.;We are interrupting the music real quick, for some very important information. There is a killer roaming around the Whitlock area.
+s1.store.player_1;Mist, meine Gegend? Niemals, wer ist das? Hoffentlich heißt er nicht Michael!;Dang, my area? No way, who is it? I hope his name isn't Michael!
+s1.store.radio_2;Bitte bleiben Sie zu Hause und verschließen Sie alle Türen und Fenster. Wenn Ihnen etwas Ungewöhnliches auffällt, melden Sie es der Polizei.;Please stay home and lock all doors and windows. If you notice any strange activities, report them to the police.
+s1.store.radio_3;Und jetzt geht es weiter mit der Musik. Passen Sie auf sich auf und noch einen schönen Tag.;We will now continue with the music. Stay safe and have a nice day.
+s1.store.player_2;Mann, war das gruselig. Ich mach besser meine Aufgaben fertig und fahr nach Hause.;Dang, that was scary. I better finish my tasks and go home.
+s1.store.what_was_that;Was war das?!;What was that?!
+s1.store.imagining;Ich bilde mir das bestimmt nur ein.;I'm probably just imagining things.
+s1.store.closing_time;Endlich, bald ist Feierabend. Dann mal sauber machen hier.;Finally, closing time soon. Let's get this place cleaned up.
+s1.store.door_locked;Aus irgendeinem Grund ist die Tür abgeschlossen.;For some strange reason the door is locked.
+s1.store.margaret_1;Oh, hallo, Liebes. Nur die hier, bitte.;Oh, hello dear. Only these, please.
+s1.store.margaret_2;Macht 3,20.;That's 3.20.
+s1.store.margaret_3;Hier, bitte. Ich konnte schon wieder nicht schlafen.;There you go. I couldn't sleep again.
+s1.store.margaret_4;Nicht, seit sie dieses Auto am Waldrand gefunden haben.;Not since they found that car by the woods.
+s1.store.margaret_5;Welches Auto?;Which car?
+s1.store.margaret_6;Niemand weiß, wem es gehört. Schließ heute Nacht die Hintertür ab, Liebes.;Nobody knows whose it is. Lock the back door tonight, dear.
+s1.store.walter_1;'n Abend. Nur die hier, bitte.;Evening. Just these, please.
+s1.store.walter_2;Macht 4,75.;That's 4.75.
+s1.store.walter_3;Hier. Stimmt so.;Here. Keep the change.
+s1.store.walter_4;In meiner Straße flackert heute Nacht ständig der Strom. Ich hab auch was vor meinem Fenster gehört.;Power keeps flickering on my street tonight. Heard something outside my window, too.
+s1.store.walter_5;...Wahrscheinlich nur Rehe.;...Probably just deer.
+s1.store.stranger_1;HEY! Schon mal was von Anklopfen gehört?!;HEY! Ever heard of knocking?!
+s1.store.stranger_2;...Guck mich nicht so an.;...Don't look at me like that.
+# ===== Story 1 - Zuhause in der Nacht =====;;
+s1.home.finally_home;Endlich zu Hause. Ich sollte etwas schlafen.;Finally home, I should get some sleep.
+s1.home.change_clothes;Ich muss mich erst noch umziehen.;I need to change my clothes first.
+s1.home.something_wrong;Ich werde das Gefühl nicht los, dass etwas nicht stimmt.;I can't get rid of the feeling that something is wrong.
+s1.home.next_morning;Am nächsten Morgen;Next morning
+s1.home.police_1a;Es tut uns leid, im Haus gibt es keine Spur von Cassy.;We're sorry, there are no signs of Cassy inside the house.
+s1.home.police_1b;Wir setzen die Suche in der Umgebung von Whitlock fort.;We will continue the search in the surrounding Whitlock area.
+s1.home.police_1c;Wir halten Sie auf dem Laufenden.;We will keep you updated.
+s1.home.ending_1;Ende 1/2;Ending 1/2
+s1.home.police_2a;Wir haben Cassys Überreste im Haus gefunden.;We found the remains of Cassy inside the house.
+s1.home.police_2b;Es sieht nicht nach einem Unfall aus.;It doesn't look like an accident.
+s1.home.police_2c;Unser herzliches Beileid.;We're sorry for your loss.
+s1.home.police_2d;Wir setzen die Suche nach dem Mörder in der Umgebung von Whitlock fort.;We will continue the search for the killer in the surrounding Whitlock area.
+s1.home.ending_2;Ende 2/2;Ending 2/2
+# ===== Story 2 - Einfuehrung + Jacobs Haus =====;;
+s2.intro;Niemand hat mir geglaubt, als ich erzählt habe, was in jener Nacht passiert ist. Es war November 1998, nur ein paar Wochen nachdem dieses Mädchen in Whitlock verschwunden war. Ich war auf dem Weg zu Emilia, über die alte Landstraße... und ich hätte niemals anhalten sollen.;Nobody believed me when I told them what happened that night. It was November 1998, just a few weeks after that girl went missing in Whitlock. I was on my way to see Emilia, driving the old country road... and I never should have stopped.
+s2.chat.yesterday;Gestern 22:14;Yesterday 10:14 PM
+s2.chat.e1;bist du noch wach?;are you still up?
+s2.chat.j1;ja, kann nicht schlafen;yeah can't sleep
+s2.chat.e2;ich auch nicht. ich vermiss dich;me neither. i miss you
+s2.chat.j2;ich dich auch;miss you too
+s2.chat.e3;kommst du morgen vorbei? meine eltern sind übers wochenende weg;come over tomorrow? my parents are gone for the weekend
+s2.chat.j3;abgemacht. ich fahr nach der arbeit rüber;deal. i'll drive over after work
+s2.chat.today1;Heute 18:41;Today 06:41 PM
+s2.chat.j4;bin grad heim, leg mich kurz hin;just got home, gonna lie down for a sec
+s2.chat.e4;ok! fahr vorsichtig, die straßen hier draußen sind nachts stockdunkel;ok! drive safe, the roads out here are pitch black at night
+s2.chat.e5;und tank diesmal voll lol;and fill up your tank this time lol
+s2.chat.today2;Heute 20:52;Today 08:52 PM
+s2.chat.e6;Bist du schon unterwegs?;Are you already on the way?
+s2.chat.reply;fahr jetzt los, sorry! bin auf der couch eingeschlafen;leaving right now, sorry! fell asleep on the couch
+s2.chat.reply_route;die old marrow ist bei greymont gesperrt. nehm den highway über calder falls, dauert also länger;old marrow is closed at greymont. taking the highway through calder falls, so im gonna take longer
+s2.chat.answer1;na klar bist du das;of course you did
+s2.chat.answer2;ugh, das ist ja ein riesiger umweg;ugh, that's the long way around
+s2.chat.answer3;schreib mir, wenn du fast da bist <3;text me when you're close <3
+s2.house.wake_up;...hm? Bin ich eingeschlafen?;...huh? Did I fall asleep?
+s2.house.late;Mist, ich bin spät dran.;Crap, I'm late.
+s2.house.keys_jacket;Schlüssel, Jacke, und los.;Keys, jacket, and I'm out.
+s2.house.got_keys;Schlüssel hab ich.;Got the keys.
+s2.house.freezing;Draußen ist es heute Nacht eiskalt.;It's freezing out there tonight.
+s2.house.lets_go;Okay. Los geht's.;Alright. Let's go.
+s2.house.painting_1;Das Bild hat Emilia mir zum Geburtstag geschenkt.;Emilia gave me this for my birthday.
+s2.house.painting_2;Sie sagt, es sieht aus wie der See beim alten Wachturm.;She says it looks like the lake out by the old watchtower.
+s2.house.laundry_1;Ich muss echt mal Wäsche waschen.;I really need to do laundry.
+s2.house.laundry_2;Vielleicht morgen. Oder übermorgen.;Maybe tomorrow. Or the day after.
+s2.house.pizza_1;Zwei Tage alte Pizza.;Two-day-old pizza.
+s2.house.pizza_2;...Immer noch besser als alles, was ich kochen könnte.;...Still better than anything I could cook.
+# ===== Story 2 - Tankstelle =====;;
+s2.gas.fuel_light;Hm? Ist das die Tankanzeige?;Huh? Is that the fuel light?
+s2.gas.almost_empty;Super... fast leer. Ich brauche eine Tankstelle.;Great... almost empty. I need a gas station.
+s2.gas.spotted;Da! Eine Tankstelle. Glück gehabt.;There! A gas station. Lucky me.
+s2.gas.fill_up;Okay. Volltanken und weiter. Emilia wartet.;Okay. Fill it up and keep going. Emilia's waiting.
+s2.gas.full;Voll. Jetzt muss ich drinnen bezahlen.;Full. Now I have to pay inside.
+s2.gas.cashier_before;Erst tanken, dann bezahlen.;Fill up first, then come pay.
+s2.gas.cashier_greeting;'n Abend. Säule eins?;Evening. Pump one?
+s2.gas.pay_question;Ja, Säule eins. Bitte schön.;Yes, pump one. Here you go.
+s2.gas.pay_answer;Macht vierzig. ...Danke.;That's forty. ...Thanks.
+s2.gas.quiet_question;Ruhige Nacht, was?;Quiet night, huh?
+s2.gas.quiet_answer_1;Ist es hier draußen immer.;Always is, out here.
+s2.gas.quiet_answer_2;Die meisten halten gar nicht an. Nicht nach Einbruch der Dunkelheit.;Most people don't stop. Not after dark.
+s2.gas.girl_question;Haben Sie von dem Mädchen aus Whitlock gehört?;Did you hear about the girl from Whitlock?
+s2.gas.girl_answer;Jeder hat davon gehört. Keiner hat was gesehen.;Everybody heard. Nobody saw anything.
+s2.gas.cashier_after;Fahren Sie vorsichtig. Halten Sie für niemanden an.;Drive safe. Don't stop for anyone.
+s2.gas.backroom;Was soll das werden?;What are you trying to do?
+s2.gas.backroom_locked;Abgeschlossen.;It's locked.
+s2.gas.wc_locked;Abgeschlossen. ...Ist da jemand drin?;Locked. ...Is someone in there?
+s2.gas.leave;Endlich. Nichts wie weg hier.;Finally. Let's get out of here.
+s2.gas.overtake;Wow! ...Da hat's aber jemand eilig.;Whoa! ...Somebody's in a hurry.
+s2.gas.trucker_1;Lass dich nicht stören. Ich warte nur, bis sich der Nebel verzieht.;Don't mind me. Just waiting out the fog.
+s2.gas.trucker_2;Lange Fahrt?;Long drive?
+s2.gas.trucker_3;Lang genug. Das rote Auto da draußen stand schon da, als ich angekommen bin.;Long enough. That red car out there was parked when I pulled in.
+s2.gas.trucker_4;Den Fahrer hab ich nicht gesehen. An deiner Stelle würde ich weiterfahren.;Haven't seen the driver. If I were you, I'd keep driving.
+s2.gas.trucker_repeat;Halt deine Türen verschlossen, Junge.;Keep your doors locked, kid.
+s2.gas.woman_1;Entschuldigung, ich... versuche mich nur zu entscheiden.;Sorry, I'm just... trying to decide.
+s2.gas.woman_2;Ist alles okay?;Are you okay?
+s2.gas.woman_3;Seit Whitlock folgt mir jemand. Dieselben Scheinwerfer, an jeder Abzweigung.;Someone's been following me since Whitlock. Same headlights, every turn.
+s2.gas.woman_4;...Sie haben angehalten, als ich hier reingefahren bin.;...They stopped when I pulled in here.
+s2.gas.woman_repeat;Bitte erzähl niemandem, dass du mich gesehen hast.;Please don't tell anyone you saw me.
+# ===== Story 2 - Wachturm =====;;
+s2.tower.almost_there;Fast da.;Almost there.
+s2.tower.red_car;Moment... das rote Auto von der Tankstelle?;Wait... the red car from the gas station?
+s2.tower.hood_warm;Die Motorhaube ist noch warm... wo ist der Fahrer?;The hood's still warm... where's the driver?
+s2.tower.chained;Mit einer Kette verschlossen. Es muss noch einen anderen Weg rein geben.;Chained shut. There has to be another way in.
+s2.tower.light_up;Da oben brennt Licht... vielleicht ist der Fahrer hochgegangen.;A light up there... maybe the driver went up.
+s2.tower.hello;Hallo? ...Niemand. Aber hier war jemand.;Hello? ...Nobody. But someone was here.
+s2.tower.get_out;Ich muss hier raus. Sofort.;I need to get out of here. Now.
+s2.tower.drive_past;Ich sollte mir den Tower ansehen. Vielleicht braucht der Fahrer Hilfe.;I should go investigate the tower. Maybe the driver needs help.
+s2.tower.bed;Ein Foto unter dem Kissen... das Mädchen aus Whitlock.;A photo under the pillow... the girl from Whitlock.
+s2.tower.radio;Nur Rauschen... und der Stuhl ist noch warm.;Just static... and the chair is still warm.
+s2.tower.map_1;Jemand hat Brackenridge rot eingekreist.;Someone circled Brackenridge in red.
+s2.tower.map_2;...Da wohnt Emilia.;...That's where Emilia lives.

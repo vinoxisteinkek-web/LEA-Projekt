@@ -273,20 +273,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9325f9da170484f982ed618fe92e13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
-  promptText: '[E] Sprechen'
+  promptText: prompt.talk
   holdDuration: 0
   keepHoldProgress: 1
   holdProgress: 0
   lines:
   - player: 0
-    text: Don't mind me. Just waiting out the fog.
+    text: s2.gas.trucker_1
   - player: 1
-    text: Long drive?
+    text: s2.gas.trucker_2
   - player: 0
-    text: Long enough. That red car out there was parked when I pulled in.
+    text: s2.gas.trucker_3
   - player: 0
-    text: Haven't seen the driver. If I were you, I'd keep driving.
-  repeatLine: Keep your doors locked, kid.
+    text: s2.gas.trucker_4
+  repeatLine: s2.gas.trucker_repeat
   dialogueText: {fileID: 0}
   npcColor: {r: 1, g: 1, b: 1, a: 1}
   textSpeed: 0.04

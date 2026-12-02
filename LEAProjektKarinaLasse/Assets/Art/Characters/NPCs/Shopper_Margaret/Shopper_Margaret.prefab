@@ -260,23 +260,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9325f9da170484f982ed618fe92e13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
-  promptText: '[E] Sprechen'
+  promptText: prompt.talk
   holdDuration: 0
   keepHoldProgress: 1
   holdProgress: 0
   lines:
   - player: 0
-    text: Oh, hello dear. Only these, please.
+    text: s1.store.margaret_1
   - player: 1
-    text: That's 3.20.
+    text: s1.store.margaret_2
   - player: 0
-    text: There you go. I couldn't sleep again.
+    text: s1.store.margaret_3
   - player: 0
-    text: Not since they found that car by the woods.
+    text: s1.store.margaret_4
   - player: 1
-    text: Which car?
+    text: s1.store.margaret_5
   - player: 0
-    text: Nobody knows whose it is. Lock the back door tonight, dear.
+    text: s1.store.margaret_6
   repeatLine: 
   dialogueText: {fileID: 0}
   npcColor: {r: 1, g: 1, b: 1, a: 1}
@@ -305,6 +305,7 @@ MonoBehaviour:
   pauseAt: []
   pathOut: []
   counterItems: []
+  itemPlaceDelay: 0.45
   entranceDoor: {fileID: 0}
   entrancePoint: {fileID: 0}
   doorRange: 3.5

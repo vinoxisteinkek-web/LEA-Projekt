@@ -8,13 +8,13 @@ using UnityEngine;
 public class InspectItem : WorldInteractable
 {
     public WatchtowerStory story;
-    [TextArea(1, 3)] public string[] lines = { "..." };
+    [LocKey] public string[] lines = { "common.ellipsis" };
     [Tooltip("Nur von innen benutzbar: Spieler muss in diesem Bereich stehen (Trigger-BoxCollider, leer = überall)")]
     public Collider insideArea;
 
     public bool Inspected { get; protected set; }
 
-    void Reset() { promptText = "[E] Untersuchen"; }
+    void Reset() { promptText = "prompt.inspect"; }
 
     public override bool CanInteract(GameObject player) => !Inspected && story != null && story.CanInspect && PlayerInside(player);
 

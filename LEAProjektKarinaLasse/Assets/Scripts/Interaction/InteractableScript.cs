@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 public class InteractableScript : MonoBehaviour
 {
-    public string interactionText = "E - Interagieren";
+    [LocKey] public string interactionText = "prompt.interact";
 
     public int requiredStoryStep = 0;
     public int nextStoryStep = -1;

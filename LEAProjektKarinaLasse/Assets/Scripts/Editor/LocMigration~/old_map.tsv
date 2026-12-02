@@ -1,0 +1,125 @@
+[E] Sprechen	prompt.talk
+[E] Interagieren	prompt.interact
+E - Interagieren	prompt.interact
+[E] Untersuchen	prompt.inspect
+[E] Einsteigen	prompt.get_in
+[E] Get in	prompt.get_in
+[E] Aussteigen	prompt.get_out
+E - To stand up	prompt.stand_up
+E - Open wardrobe	prompt.open_wardrobe
+E - Take Uniform	prompt.take_uniform
+E - Eat Pizza	prompt.eat_pizza
+E - Eat Cereal	prompt.eat_cereal
+[E] Drive to work	prompt.drive_to_work
+[E] Drive home	prompt.drive_home
+[E] Open the store	prompt.open_store
+[E] Lock the door	prompt.lock_door
+[E halten] Tanken	prompt.refuel
+[E] Handy nehmen	prompt.take_phone
+[E] Autoschlüssel nehmen	prompt.take_keys
+[E] Jacke nehmen	prompt.take_jacket
+[E] Bett untersuchen	prompt.inspect_bed
+[E] Funkgerät untersuchen	prompt.inspect_radio
+[E] Karte ansehen	prompt.view_map
+Press {Flashlight} for flashlight	hint.flashlight
+Mausrad - Zoom      Maus - Umsehen      [E] - Schließen	hint.map_controls
+...	common.ellipsis
+A few hours later...	s1.store.timeskip
+Oh, hello dear. Only these, please.	s1.store.margaret_1
+That's 3.20.	s1.store.margaret_2
+There you go. I couldn't sleep again.	s1.store.margaret_3
+Not since they found that car by the woods.	s1.store.margaret_4
+Which car?	s1.store.margaret_5
+Nobody knows whose it is. Lock the back door tonight, dear.	s1.store.margaret_6
+Evening. Just these, please.	s1.store.walter_1
+That's 4.75.	s1.store.walter_2
+Here. Keep the change.	s1.store.walter_3
+Power keeps flickering on my street tonight. Heard something outside my window, too.	s1.store.walter_4
+...Probably just deer.	s1.store.walter_5
+HEY! Ever heard of knocking?!	s1.store.stranger_1
+...Don't look at me like that.	s1.store.stranger_2
+Nobody believed me when I told them what happened that night. It was November 1998, just a few weeks after that girl went missing in Whitlock. I was on my way to see Emilia, driving the old country road... and I never should have stopped.	s2.intro
+Yesterday 10:14 PM	s2.chat.yesterday
+are you still up?	s2.chat.e1
+yeah can't sleep	s2.chat.j1
+me neither. i miss you	s2.chat.e2
+miss you too	s2.chat.j2
+come over tomorrow? my parents are gone for the weekend	s2.chat.e3
+deal. i'll drive over after work	s2.chat.j3
+Today 06:41 PM	s2.chat.today1
+just got home, gonna lie down for a sec	s2.chat.j4
+ok! drive safe, the roads out here are pitch black at night	s2.chat.e4
+and fill up your tank this time lol	s2.chat.e5
+Today 08:52 PM	s2.chat.today2
+Are you already on the way?	s2.chat.e6
+leaving right now, sorry! fell asleep on the couch	s2.chat.reply
+old marrow is closed at greymont. taking the highway through calder falls, so im gonna take longer	s2.chat.reply_route
+of course you did	s2.chat.answer1
+ugh, that's the long way around	s2.chat.answer2
+text me when you're close <3	s2.chat.answer3
+...huh? Did I fall asleep?	s2.house.wake_up
+Crap, I'm late.	s2.house.late
+Keys, jacket, and I'm out.	s2.house.keys_jacket
+Got the keys.	s2.house.got_keys
+It's freezing out there tonight.	s2.house.freezing
+Alright. Let's go.	s2.house.lets_go
+Aufs Handy schauen	task.s2.check_phone
+Autoschlüssel und Jacke holen	task.s2.keys_jacket
+Zum Auto gehen	task.s2.go_to_car
+Emilia gave me this for my birthday.	s2.house.painting_1
+She says it looks like the lake out by the old watchtower.	s2.house.painting_2
+I really need to do laundry.	s2.house.laundry_1
+Maybe tomorrow. Or the day after.	s2.house.laundry_2
+Two-day-old pizza.	s2.house.pizza_1
+...Still better than anything I could cook.	s2.house.pizza_2
+Das Auto volltanken	task.s2.refuel
+Im Shop bezahlen	task.s2.pay
+Full. Now I have to pay inside.	s2.gas.full
+Fill up first, then come pay.	s2.gas.cashier_before
+Evening. Pump one?	s2.gas.cashier_greeting
+Yes, pump one. Here you go.	s2.gas.pay_question
+That's forty. ...Thanks.	s2.gas.pay_answer
+Quiet night, huh?	s2.gas.quiet_question
+Always is, out here.	s2.gas.quiet_answer_1
+Most people don't stop. Not after dark.	s2.gas.quiet_answer_2
+Did you hear about the girl from Whitlock?	s2.gas.girl_question
+Everybody heard. Nobody saw anything.	s2.gas.girl_answer
+Drive safe. Don't stop for anyone.	s2.gas.cashier_after
+What are you trying to do?	s2.gas.backroom
+It's locked.	s2.gas.backroom_locked
+Locked. ...Is someone in there?	s2.gas.wc_locked
+Zurück zum Auto	task.s2.back_to_car
+Weiterfahren	task.s2.drive_on
+Finally. Let's get out of here.	s2.gas.leave
+Whoa! ...Somebody's in a hurry.	s2.gas.overtake
+Don't mind me. Just waiting out the fog.	s2.gas.trucker_1
+Long drive?	s2.gas.trucker_2
+Long enough. That red car out there was parked when I pulled in.	s2.gas.trucker_3
+Haven't seen the driver. If I were you, I'd keep driving.	s2.gas.trucker_4
+Keep your doors locked, kid.	s2.gas.trucker_repeat
+Sorry, I'm just... trying to decide.	s2.gas.woman_1
+Are you okay?	s2.gas.woman_2
+Someone's been following me since Whitlock. Same headlights, every turn.	s2.gas.woman_3
+...They stopped when I pulled in here.	s2.gas.woman_4
+Please don't tell anyone you saw me.	s2.gas.woman_repeat
+A photo under the pillow... the girl from Whitlock.	s2.tower.bed
+Just static... and the chair is still warm.	s2.tower.radio
+Someone circled Brackenridge in red.	s2.tower.map_1
+...That's where Emilia lives.	s2.tower.map_2
+Almost there.	s2.tower.almost_there
+Wait... the red car from the gas station?	s2.tower.red_car
+The hood's still warm... where's the driver?	s2.tower.hood_warm
+Chained shut. There has to be another way in.	s2.tower.chained
+A light up there... maybe the driver went up.	s2.tower.light_up
+Hello? ...Nobody. But someone was here.	s2.tower.hello
+I need to get out of here. Now.	s2.tower.get_out
+I should go investigate the tower. Maybe the driver needs help.	s2.tower.drive_past
+Am roten Auto anhalten	task.s2.stop_at_red_car
+Nachsehen, wo der Fahrer ist	task.s2.find_driver
+Einen Weg durch den Zaun finden	task.s2.find_way_in
+Den Tower hinaufsteigen	task.s2.climb_tower
+Die Kabine untersuchen	task.s2.explore_cabin
+Den Tower verlassen	task.s2.leave_tower
+ENDE DER DEMO	ui.demo.title
+Danke fürs Spielen!	ui.demo.thanks
+Er ist noch da draußen.	ui.demo.teaser

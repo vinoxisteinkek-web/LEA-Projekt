@@ -19,7 +19,7 @@ public class Story2HouseIntro : MonoBehaviour
     {
         public enum Who { Timestamp, Emilia, Jacob }
         public Who who;
-        [TextArea(1, 3)] public string text;
+        [LocKey] public string text;
         public ChatLine(Who w, string t) { who = w; text = t; }
     }
 
@@ -37,7 +37,6 @@ public class Story2HouseIntro : MonoBehaviour
     [Header("UI")]
     public TextMeshProUGUI introText;
     public TextMeshProUGUI dialogueText;
-    public TextMeshProUGUI taskText;
     public TextMeshProUGUI promptText;
     public CanvasGroup blackScreen;
 
@@ -53,10 +52,7 @@ public class Story2HouseIntro : MonoBehaviour
 
     [Header("Einführung")]
     public bool playIntroStory = true;
-    [TextArea(3, 8)]
-    public string introStory =
-        "Nobody believed me when I told them what happened that night. It was November 1998, just a few weeks after that girl went missing in Whitlock. " +
-        "I was on my way to see Emilia, driving the old country road... and I never should have stopped.";
+    [LocKey] public string introStory = "s2.intro";
     public float introTypeSpeed = 0.035f;
     public float introHoldAfterTyping = 3.5f;
 
@@ -64,36 +60,36 @@ public class Story2HouseIntro : MonoBehaviour
     public string contactName = "Emilia";
     public List<ChatLine> chatHistory = new List<ChatLine>
     {
-        new ChatLine(ChatLine.Who.Timestamp, "Yesterday 10:14 PM"),
-        new ChatLine(ChatLine.Who.Emilia, "are you still up?"),
-        new ChatLine(ChatLine.Who.Jacob, "yeah can't sleep"),
-        new ChatLine(ChatLine.Who.Emilia, "me neither. i miss you"),
-        new ChatLine(ChatLine.Who.Jacob, "miss you too"),
-        new ChatLine(ChatLine.Who.Emilia, "come over tomorrow? my parents are gone for the weekend"),
-        new ChatLine(ChatLine.Who.Jacob, "deal. i'll drive over after work"),
-        new ChatLine(ChatLine.Who.Timestamp, "Today 06:41 PM"),
-        new ChatLine(ChatLine.Who.Jacob, "just got home, gonna lie down for a sec"),
-        new ChatLine(ChatLine.Who.Emilia, "ok! drive safe, the roads out here are pitch black at night"),
-        new ChatLine(ChatLine.Who.Emilia, "and fill up your tank this time lol"),
-        new ChatLine(ChatLine.Who.Timestamp, "Today 08:52 PM"),
-        new ChatLine(ChatLine.Who.Emilia, "Are you already on the way?"),
+        new ChatLine(ChatLine.Who.Timestamp, "s2.chat.yesterday"),
+        new ChatLine(ChatLine.Who.Emilia, "s2.chat.e1"),
+        new ChatLine(ChatLine.Who.Jacob, "s2.chat.j1"),
+        new ChatLine(ChatLine.Who.Emilia, "s2.chat.e2"),
+        new ChatLine(ChatLine.Who.Jacob, "s2.chat.j2"),
+        new ChatLine(ChatLine.Who.Emilia, "s2.chat.e3"),
+        new ChatLine(ChatLine.Who.Jacob, "s2.chat.j3"),
+        new ChatLine(ChatLine.Who.Timestamp, "s2.chat.today1"),
+        new ChatLine(ChatLine.Who.Jacob, "s2.chat.j4"),
+        new ChatLine(ChatLine.Who.Emilia, "s2.chat.e4"),
+        new ChatLine(ChatLine.Who.Emilia, "s2.chat.e5"),
+        new ChatLine(ChatLine.Who.Timestamp, "s2.chat.today2"),
+        new ChatLine(ChatLine.Who.Emilia, "s2.chat.e6"),
     };
-    public string reply = "leaving right now, sorry! fell asleep on the couch";
+    [LocKey] public string reply = "s2.chat.reply";
     [Tooltip("Weitere SMS, die Jacob direkt danach tippt und sendet (jeweils [E] Senden)")]
-    public string[] extraReplies = { "old marrow is closed at greymont. taking the highway through calder falls, so im gonna take longer" };
-    public string[] emiliaAnswers = { "of course you did", "ugh, that's the long way around", "text me when you're close <3" };
+    [LocKey] public string[] extraReplies = { "s2.chat.reply_route" };
+    [LocKey] public string[] emiliaAnswers = { "s2.chat.answer1", "s2.chat.answer2", "s2.chat.answer3" };
 
     [Header("Texte (Jacob)")]
-    public string[] linesWakeUp = { "...huh? Did I fall asleep?" };
-    public string[] linesAfterPhone = { "Crap, I'm late.", "Keys, jacket, and I'm out." };
-    public string[] linesKeys = { "Got the keys." };
-    public string[] linesJacket = { "It's freezing out there tonight." };
-    public string[] linesReady = { "Alright. Let's go." };
+    [LocKey] public string[] linesWakeUp = { "s2.house.wake_up" };
+    [LocKey] public string[] linesAfterPhone = { "s2.house.late", "s2.house.keys_jacket" };
+    [LocKey] public string[] linesKeys = { "s2.house.got_keys" };
+    [LocKey] public string[] linesJacket = { "s2.house.freezing" };
+    [LocKey] public string[] linesReady = { "s2.house.lets_go" };
 
     [Header("Aufgaben")]
-    public string taskPhone = "Aufs Handy schauen";
-    public string taskItems = "Autoschlüssel und Jacke holen";
-    public string taskCar = "Zum Auto gehen";
+    [LocKey] public string taskPhone = "task.s2.check_phone";
+    [LocKey] public string taskItems = "task.s2.keys_jacket";
+    [LocKey] public string taskCar = "task.s2.go_to_car";
 
     [Header("Danach")]
     public string nextScene = "GasStationScene";
@@ -111,7 +107,7 @@ public class Story2HouseIntro : MonoBehaviour
     // ------------------------------------------------------------
     void Start()
     {
-        Hide(dialogueText); Hide(taskText); Hide(promptText); Hide(introText);
+        Hide(dialogueText); TaskHud.Clear(); Hide(promptText); Hide(introText);
         if (blackScreen != null) { blackScreen.gameObject.SetActive(true); blackScreen.alpha = 1f; }
         if (car != null)
         {
@@ -215,19 +211,19 @@ public class Story2HouseIntro : MonoBehaviour
         chat.Clear();
         foreach (var l in chatHistory)
         {
-            if (l.who == ChatLine.Who.Timestamp) chat.AddTimestamp(l.text);
-            else chat.AddMessage(l.who == ChatLine.Who.Jacob, l.text);
+            if (l.who == ChatLine.Who.Timestamp) chat.AddTimestamp(Loc.Get(l.text));
+            else chat.AddMessage(l.who == ChatLine.Who.Jacob, Loc.Get(l.text));
         }
         chat.SetHint("");
         chat.Show(contactName);
         yield return new WaitForSeconds(1.2f);
 
         // antworten
-        chat.SetHint("[E] Antworten");
+        chat.SetHint(Loc.Get("prompt.reply"));
         yield return WaitKey();
         chat.SetHint("");
-        yield return chat.TypeInput(reply);
-        chat.SetHint("[E] Senden");
+        yield return chat.TypeInput(Loc.Get(reply));
+        chat.SetHint(Loc.Get("prompt.send"));
         yield return WaitKey();
         chat.SetHint("");
         chat.SendInput();
@@ -237,8 +233,8 @@ public class Story2HouseIntro : MonoBehaviour
         {
             if (string.IsNullOrEmpty(extra)) continue;
             yield return new WaitForSeconds(0.8f);
-            yield return chat.TypeInput(extra);
-            chat.SetHint("[E] Senden");
+            yield return chat.TypeInput(Loc.Get(extra));
+            chat.SetHint(Loc.Get("prompt.send"));
             yield return WaitKey();
             chat.SetHint("");
             chat.SendInput();
@@ -250,11 +246,11 @@ public class Story2HouseIntro : MonoBehaviour
         {
             chat.SetTyping(true);
             yield return new WaitForSeconds(1.2f + a.Length * 0.03f);
-            chat.AddMessage(false, a, true);
+            chat.AddMessage(false, Loc.Get(a), true);
             yield return new WaitForSeconds(0.6f);
         }
         yield return new WaitForSeconds(0.6f);
-        chat.SetHint("[E] Handy weglegen");
+        chat.SetHint(Loc.Get("prompt.put_phone_away"));
         yield return WaitKey();
         chat.SetHint("");
         chat.Hide();
@@ -278,7 +274,7 @@ public class Story2HouseIntro : MonoBehaviour
         }
     }
 
-    private void ShowItemsTask() => ShowTask(taskItems + " (" + itemsTaken + "/2)");
+    private void ShowItemsTask() => TaskHud.Show(taskItems, itemsTaken, 2);
 
     private IEnumerator EnterCar()
     {
@@ -355,6 +351,7 @@ public class Story2HouseIntro : MonoBehaviour
     // ---------- Text (wie Watchtower / Tankstelle) ----------
     private IEnumerator TypeIntro(string message)
     {
+        message = Loc.Get(message);
         introText.text = message;
         introText.maxVisibleCharacters = 0;
         introText.gameObject.SetActive(true);
@@ -376,8 +373,10 @@ public class Story2HouseIntro : MonoBehaviour
         talking = false;
     }
 
+    // message = Schluessel aus der Texttabelle
     private IEnumerator SayLine(string message)
     {
+        message = Loc.Get(message);
         if (dialogueText == null) yield break;
         dialogueText.text = message;
         dialogueText.maxVisibleCharacters = 0;
@@ -394,14 +393,10 @@ public class Story2HouseIntro : MonoBehaviour
         dialogueText.gameObject.SetActive(false);
     }
 
-    public void ShowTask(string text)
-    {
-        if (taskText == null) return;
-        taskText.text = "Aufgabe:\n<size=80%>" + text + "</size>";
-        taskText.gameObject.SetActive(true);
-    }
+    // text = Schluessel aus der Texttabelle -> einheitliche Aufgaben-Anzeige
+    public void ShowTask(string text) => TaskHud.Show(text);
 
-    public void HideTask() => Hide(taskText);
+    public void HideTask() => TaskHud.Clear();
 
     private static void Hide(TextMeshProUGUI t) { if (t != null) t.gameObject.SetActive(false); }
 

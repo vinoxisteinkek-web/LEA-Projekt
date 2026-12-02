@@ -257,20 +257,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9325f9da170484f982ed618fe92e13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
-  promptText: '[E] Sprechen'
+  promptText: prompt.talk
   holdDuration: 0
   keepHoldProgress: 1
   holdProgress: 0
   lines:
   - player: 0
-    text: Sorry, I'm just... trying to decide.
+    text: s2.gas.woman_1
   - player: 1
-    text: Are you okay?
+    text: s2.gas.woman_2
   - player: 0
-    text: Someone's been following me since Whitlock. Same headlights, every turn.
+    text: s2.gas.woman_3
   - player: 0
-    text: ...They stopped when I pulled in here.
-  repeatLine: Please don't tell anyone you saw me.
+    text: s2.gas.woman_4
+  repeatLine: s2.gas.woman_repeat
   dialogueText: {fileID: 0}
   npcColor: {r: 1, g: 1, b: 1, a: 1}
   textSpeed: 0.04

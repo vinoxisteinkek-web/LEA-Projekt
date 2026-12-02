@@ -84,7 +84,7 @@ public class SceneLoaderRunner : MonoBehaviour
         GameObject textGO = new GameObject("LoadingText");
         textGO.transform.SetParent(transform, false);
         loadingText = textGO.AddComponent<TextMeshProUGUI>();
-        loadingText.text = "Loading";
+        loadingText.text = Loc.Get("ui.loading");
         loadingText.fontSize = 28;
         loadingText.color = new Color(1f, 1f, 1f, 0.7f);
         loadingText.alignment = TextAlignmentOptions.BottomRight;
@@ -115,7 +115,7 @@ public class SceneLoaderRunner : MonoBehaviour
             {
                 dotTimer = 0f;
                 dots = (dots + 1) % 4;
-                loadingText.text = "Loading" + new string('.', dots);
+                loadingText.text = Loc.Get("ui.loading") + new string('.', dots);
             }
 
             yield return null;

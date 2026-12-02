@@ -33,7 +33,7 @@ public class PlayerInteractionScript : MonoBehaviour
             {
                 currentInteractable = interactable;
 
-                interactText.text = interactable.interactionText;
+                interactText.text = InputBindings.FormatPrompt(Loc.Get(interactable.interactionText));
                 interactText.gameObject.SetActive(true);
             }
         }

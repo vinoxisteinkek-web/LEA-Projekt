@@ -56,11 +56,11 @@ public class CashierBackroomJumpscare : MonoBehaviour
 
     [Header("Text")]
     [Tooltip("Was er sagt, wenn man von AUSSEN rein will")]
-    public string[] linesOutside = { "What are you trying to do?" };
+    [LocKey] public string[] linesOutside = { "s2.gas.backroom" };
     [Tooltip("Was er sagt, wenn man vom SHOP aus rein will")]
-    public string[] linesInside = { "What are you trying to do?" };
+    [LocKey] public string[] linesInside = { "s2.gas.backroom" };
     [Tooltip("Satz des Spielers an den Türen, wenn sie danach abgeschlossen sind (leer = nichts)")]
-    public string lockedLine = "It's locked.";
+    [LocKey] public string lockedLine = "s2.gas.backroom_locked";
     public float lockedLineCooldown = 3f;
 
     [Header("Sound")]

@@ -18,7 +18,7 @@ public class CarTravel : WorldInteractable
     [Tooltip("Aus = man kann (noch) nicht einsteigen")]
     public bool usable = true;
     [Tooltip("Text, wenn man noch nicht einsteigen kann (leer = kein Hinweis)")]
-    public string notReadyPrompt = "";
+    [LocKey] public string notReadyPrompt = "";
 
     [Header("Abblenden")]
     public float fadeDuration = 1.5f;
@@ -31,13 +31,13 @@ public class CarTravel : WorldInteractable
 
     private bool busy;
 
-    void Reset() { promptText = "[E] Get in"; }
+    void Reset() { promptText = "prompt.get_in"; }
 
     public void SetUsable(bool u) { usable = u; }
 
     public override bool CanInteract(GameObject p) => !busy && (usable || !string.IsNullOrEmpty(notReadyPrompt));
 
-    public override string GetPrompt() => usable ? promptText : notReadyPrompt;
+    public override string GetPrompt() => Loc.Get(usable ? promptText : notReadyPrompt);
 
     public override void Interact(GameObject p)
     {

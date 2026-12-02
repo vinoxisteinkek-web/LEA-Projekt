@@ -672,6 +672,7 @@ GameObject:
   - component: {fileID: 131548869}
   - component: {fileID: 131548871}
   - component: {fileID: 131548870}
+  - component: {fileID: 131548872}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -718,7 +719,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Back
+  m_text: "Zur\xFCck"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
   m_sharedMaterial: {fileID: 1270647048667100321, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
@@ -798,6 +799,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 131548868}
   m_CullTransparentMesh: 1
+--- !u!114 &131548872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 131548868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3854743b23f634587c3ad3edba94d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: ui.menu.back
+  upperCase: 0
 --- !u!1001 &167958241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -930,14 +945,6 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4291282897
       objectReference: {fileID: 0}
-    - target: {fileID: 2753893885191518244, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3192327206189272829, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3533618218501054150, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4282400985
@@ -1038,10 +1045,6 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
-    - target: {fileID: 4703148204235163035, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4751243323804935861, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4282400985
@@ -1117,10 +1120,6 @@ PrefabInstance:
     - target: {fileID: 7500301216446861200, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 7639925377793366328, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8759069589350228005, guid: a0b774f14d47f664a80ec701a5a5fe66, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -1232,6 +1231,7 @@ GameObject:
   - component: {fileID: 226371664}
   - component: {fileID: 226371666}
   - component: {fileID: 226371665}
+  - component: {fileID: 226371667}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1278,7 +1278,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Play
+  m_text: Spielen
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
   m_sharedMaterial: {fileID: 1270647048667100321, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
@@ -1358,6 +1358,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226371663}
   m_CullTransparentMesh: 1
+--- !u!114 &226371667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226371663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3854743b23f634587c3ad3edba94d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: ui.menu.play
+  upperCase: 0
 --- !u!1 &438437969
 GameObject:
   m_ObjectHideFlags: 0
@@ -2166,6 +2180,7 @@ GameObject:
   - component: {fileID: 973760524}
   - component: {fileID: 973760526}
   - component: {fileID: 973760525}
+  - component: {fileID: 973760527}
   m_Layer: 5
   m_Name: ChooseStoryText
   m_TagString: Untagged
@@ -2212,7 +2227,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Choose Story
+  m_text: "Story w\xE4hlen"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
   m_sharedMaterial: {fileID: 1270647048667100321, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
@@ -2292,6 +2307,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 973760523}
   m_CullTransparentMesh: 1
+--- !u!114 &973760527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973760523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3854743b23f634587c3ad3edba94d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: ui.menu.choose_story
+  upperCase: 0
 --- !u!1 &1033769750
 GameObject:
   m_ObjectHideFlags: 0
@@ -2303,6 +2332,7 @@ GameObject:
   - component: {fileID: 1033769753}
   - component: {fileID: 1033769752}
   - component: {fileID: 1033769751}
+  - component: {fileID: 1033769754}
   m_Layer: 5
   m_Name: LockedHint
   m_TagString: Untagged
@@ -2330,7 +2360,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Finish Story 1 to unlock
+  m_text: Beende Story 1, um sie freizuschalten
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
   m_sharedMaterial: {fileID: 1270647048667100321, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
@@ -2429,6 +2459,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -95}
   m_SizeDelta: {x: 700, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1033769754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033769750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3854743b23f634587c3ad3edba94d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: ui.menu.locked_hint
+  upperCase: 0
 --- !u!1 &1068255148
 GameObject:
   m_ObjectHideFlags: 0
@@ -4229,6 +4273,7 @@ GameObject:
   - component: {fileID: 1780073757}
   - component: {fileID: 1780073759}
   - component: {fileID: 1780073758}
+  - component: {fileID: 1780073760}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4275,7 +4320,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Settings
+  m_text: Einstellungen
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
   m_sharedMaterial: {fileID: 1270647048667100321, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
@@ -4355,6 +4400,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1780073756}
   m_CullTransparentMesh: 1
+--- !u!114 &1780073760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780073756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3854743b23f634587c3ad3edba94d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: ui.menu.settings
+  upperCase: 0
 --- !u!1 &1860337726
 GameObject:
   m_ObjectHideFlags: 0
@@ -4366,6 +4425,7 @@ GameObject:
   - component: {fileID: 1860337727}
   - component: {fileID: 1860337729}
   - component: {fileID: 1860337728}
+  - component: {fileID: 1860337730}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4412,7 +4472,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Quit
+  m_text: Beenden
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
   m_sharedMaterial: {fileID: 1270647048667100321, guid: 2f14ff5ceda39fc4e88a9b1593e0e5d9, type: 2}
@@ -4492,6 +4552,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1860337726}
   m_CullTransparentMesh: 1
+--- !u!114 &1860337730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860337726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3854743b23f634587c3ad3edba94d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: ui.menu.quit
+  upperCase: 0
 --- !u!1 &1868465970
 GameObject:
   m_ObjectHideFlags: 0

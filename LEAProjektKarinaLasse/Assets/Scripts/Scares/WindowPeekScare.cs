@@ -71,6 +71,8 @@ public class WindowPeekScare : MonoBehaviour
     [Header("Kamera-Ruckler (wie beim Kassierer)")]
     public bool shakeCamera = true;
     public float shakeDuration = 0.6f;
+    [Tooltip("So lange (s) bleibt der Ruckler voll stark, erst danach klingt er ab (0 = klingt sofort ab)")]
+    public float shakeHold = 0f;
     public float shakePosition = 0.12f;
     public float shakeRotation = 6f;
     public float shakeFrequency = 30f;
@@ -310,9 +312,12 @@ public class WindowPeekScare : MonoBehaviour
         if (shakeTime < 0f || shakeCam == null) return;
 
         shakeTime += Time.deltaTime;
-        float t = shakeTime / Mathf.Max(0.01f, shakeDuration);
-        if (t >= 1f) { shakeTime = -1f; return; }
+        float total = Mathf.Max(0.01f, shakeDuration);
+        if (shakeTime >= total) { shakeTime = -1f; return; }
 
+        // erst 'shakeHold' Sekunden volle Stärke, danach klingt er ab
+        float hold = Mathf.Clamp(shakeHold, 0f, total * 0.95f);
+        float t = Mathf.Max(0f, shakeTime - hold) / (total - hold);
         float strength = (1f - t) * (1f - t);
         float s = Time.time * shakeFrequency;
         appliedPos = new Vector3(

@@ -56,12 +56,14 @@ public class ControlsMenu : MonoBehaviour
     private void OnEnable()
     {
         InputBindings.OnBindingsChanged += RefreshAll;
+        Loc.OnLanguageChanged += RefreshAll;
         RefreshAll();
     }
 
     private void OnDisable()
     {
         InputBindings.OnBindingsChanged -= RefreshAll;
+        Loc.OnLanguageChanged -= RefreshAll;
         StopListening();
     }
 
@@ -79,7 +81,7 @@ public class ControlsMenu : MonoBehaviour
 
         if (row.keyText != null)
         {
-            row.keyText.text = "Press a key...";
+            row.keyText.text = Loc.Get("ui.settings.press_key");
             row.keyText.color = listeningKeyColor;
         }
     }

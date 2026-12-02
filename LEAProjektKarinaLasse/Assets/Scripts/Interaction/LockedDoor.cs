@@ -24,7 +24,8 @@ public class LockedDoor : MonoBehaviour
 
     private IEnumerator ShowMessage()
     {
-        messageText.text = "for some strange reason the door was locked";
+        messageText.text = Loc.Get("s1.store.door_locked");
+        messageText.maxVisibleCharacters = 99999;
         messageText.gameObject.SetActive(true);
 
         yield return new WaitForSeconds(messageDuration);

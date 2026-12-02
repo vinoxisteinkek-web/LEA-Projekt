@@ -1,0 +1,34 @@
+PauseMenue/Canvas/PauseTitle	ui.settings.title
+PauseMenue/Canvas/SensitivityText	ui.settings.sensitivity
+PauseMenue/Canvas/VolumeText	ui.settings.volume
+PauseMenue/Canvas/MusicText	ui.settings.music
+PauseMenue/Canvas/ControlsHeader	ui.settings.controls
+PauseMenue/Canvas/FixedHeader	ui.settings.fixed_keys
+PauseMenue/Canvas/Info_Look around	ui.settings.look_around
+PauseMenue/Canvas/InfoKey_Look around	ui.settings.key_mouse
+PauseMenue/Canvas/Info_Pause / Settings	ui.settings.pause
+PauseMenue/Canvas/Info_Dialogue choice	ui.settings.dialogue_choice
+PauseMenue/Canvas/Info_Skip dialogue	ui.settings.skip_dialogue
+PauseMenue/Canvas/InfoKey_Skip dialogue	ui.settings.key_space_enter
+PauseMenue/Canvas/Info_Movement (alt.)	ui.settings.movement_alt
+PauseMenue/Canvas/InfoKey_Movement (alt.)	ui.settings.key_arrows
+PauseMenue/Canvas/ControlsList/Row_MoveForward/Label	action.move_forward
+PauseMenue/Canvas/ControlsList/Row_MoveBackward/Label	action.move_backward
+PauseMenue/Canvas/ControlsList/Row_MoveLeft/Label	action.move_left
+PauseMenue/Canvas/ControlsList/Row_MoveRight/Label	action.move_right
+PauseMenue/Canvas/ControlsList/Row_Interact/Label	action.interact
+PauseMenue/Canvas/ControlsList/Row_Drop/Label	action.drop
+PauseMenue/Canvas/ControlsList/Row_Use/Label	action.use
+PauseMenue/Canvas/ControlsList/Row_Flashlight/Label	action.flashlight
+PauseMenue/Canvas/ControlsList/Row_Handbrake/Label	action.handbrake
+PauseMenue/Canvas/ResetControlsButton/Text (TMP)	ui.settings.reset_controls
+PauseMenue/Canvas/RebindHint	ui.settings.rebind_hint
+PauseMenue/Canvas/Button/BtnCloseText	ui.settings.close
+PauseMenue/Canvas/MainMenuButton/BtnMainMenuText	ui.settings.main_menu
+Canvas/PlayButton/Text (TMP)	ui.menu.play
+Canvas/SettingsBtn/Text (TMP)	ui.menu.settings
+Canvas/QuitBtn/Text (TMP)	ui.menu.quit
+Canvas/StorySelectPanel/StorySlot2/LockedHint	ui.menu.locked_hint
+Canvas/StorySelectPanel/BackBtn/Text (TMP)	ui.menu.back
+Canvas/StorySelectPanel/ChooseStoryBox/ChooseStoryText	ui.menu.choose_story
+Canvas/PauseMenue/ResumeButton/Text (TMP)	ui.pause.resume

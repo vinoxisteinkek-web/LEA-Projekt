@@ -21,9 +21,9 @@ public class CashierInteractable : WorldInteractable
     public class Topic
     {
         [Tooltip("Was der Spieler auswaehlt / sagt")]
-        public string question = "";
+        [LocKey] public string question = "";
         [Tooltip("Antwort des Kassierers (mehrere Zeilen = mehrere Saetze nacheinander)")]
-        [TextArea(1, 4)] public List<string> answer = new List<string>();
+        [LocKey] public List<string> answer = new List<string>();
     }
 
     public GasStationPayFlow flow;
@@ -39,27 +39,27 @@ public class CashierInteractable : WorldInteractable
     public AudioClip cashierTalking;
 
     [Header("Vor dem Tanken")]
-    public string lineBeforeRefuel = "Fill up first, then come pay.";
+    [LocKey] public string lineBeforeRefuel = "s2.gas.cashier_before";
 
     [Header("Bezahlen")]
-    public string greeting = "Evening. Pump one?";
+    [LocKey] public string greeting = "s2.gas.cashier_greeting";
     public Topic payTopic = new Topic
     {
-        question = "Yes, pump one. Here you go.",
-        answer = new List<string> { "That's forty. ...Thanks." }
+        question = "s2.gas.pay_question",
+        answer = new List<string> { "s2.gas.pay_answer" }
     };
 
     [Header("Weitere Antwortmoeglichkeiten")]
     public List<Topic> topics = new List<Topic>
     {
-        new Topic { question = "Quiet night, huh?",
-                    answer = new List<string> { "Always is, out here.", "Most people don't stop. Not after dark." } },
-        new Topic { question = "Did you hear about the girl from Whitlock?",
-                    answer = new List<string> { "...", "Everybody heard. Nobody saw anything." } },
+        new Topic { question = "s2.gas.quiet_question",
+                    answer = new List<string> { "s2.gas.quiet_answer_1", "s2.gas.quiet_answer_2" } },
+        new Topic { question = "s2.gas.girl_question",
+                    answer = new List<string> { "common.ellipsis", "s2.gas.girl_answer" } },
     };
 
     [Header("Nach dem Bezahlen")]
-    public string lineAfterPaid = "Drive safe. Don't stop for anyone.";
+    [LocKey] public string lineAfterPaid = "s2.gas.cashier_after";
 
     [Header("Optional: Kassierer schaut den Spieler an")]
     public Transform lookAtRoot;
@@ -69,7 +69,7 @@ public class CashierInteractable : WorldInteractable
     private bool talking;
     private readonly List<Behaviour> frozen = new List<Behaviour>();
 
-    void Reset() { promptText = "[E] Sprechen"; }
+    void Reset() { promptText = "prompt.talk"; }
 
     void Awake()
     {
@@ -184,7 +184,7 @@ public class CashierInteractable : WorldInteractable
             Color c = i == hover ? choiceHoverColor : choiceColor;
             if (i > 0) sb.Append('\n');
             sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGBA(c)).Append('>')
-              .Append(i + 1).Append(".  ").Append(options[i].question).Append("</color>");
+              .Append(i + 1).Append(".  ").Append(Loc.Get(options[i].question)).Append("</color>");
         }
         choiceText.text = sb.ToString();
         choiceText.ForceMeshUpdate();

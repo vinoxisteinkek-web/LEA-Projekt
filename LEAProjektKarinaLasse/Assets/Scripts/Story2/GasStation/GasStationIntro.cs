@@ -21,7 +21,6 @@ public class GasStationIntro : MonoBehaviour
 
     [Header("UI")]
     public TextMeshProUGUI dialogueText;
-    public TextMeshProUGUI taskText;
     public TextMeshProUGUI promptText;
     public TextMeshProUGUI hintText;
     public CanvasGroup blackScreen;
@@ -29,11 +28,7 @@ public class GasStationIntro : MonoBehaviour
     [Header("Einfuehrung (wie bei Story 1)")]
     public bool playIntroStory = true;
     public TextMeshProUGUI introText;                // weisser Text mittig auf Schwarz
-    [TextArea(3, 8)]
-    public string introStory =
-        "Nobody believed me when I told them what happened that night. " +
-        "It was November 1998, just a few weeks after that girl went missing in Whitlock. " +
-        "I was on my way to see Emilia, driving the old country road... and I never should have stopped.";
+    [LocKey] public string introStory = "s2.intro";
     public float introTypeSpeed = 0.035f;
     public float introHoldAfterTyping = 3.5f;
 
@@ -76,7 +71,7 @@ public class GasStationIntro : MonoBehaviour
         HideText(dialogueText);
         HideText(promptText);
         HideText(hintText);
-        HideText(taskText);
+        TaskHud.Clear();
         HideText(introText);
 
         // Von Anfang an schwarz, damit man vor der Einfuehrung nichts sieht
@@ -118,9 +113,10 @@ public class GasStationIntro : MonoBehaviour
 
         car.controlsEnabled = true;
         StartCoroutine(ShowHint(
-            InputBindings.GetKeyName(GameAction.MoveForward) + " / " + InputBindings.GetKeyName(GameAction.MoveBackward) + " - Gas / Bremse      " +
-            InputBindings.GetKeyName(GameAction.MoveLeft) + " / " + InputBindings.GetKeyName(GameAction.MoveRight) + " - Lenken      " +
-            InputBindings.GetKeyName(GameAction.Handbrake) + " - Handbremse      Maus - Umschauen",
+            Loc.Get("hint.car_controls",
+                InputBindings.GetKeyName(GameAction.MoveForward), InputBindings.GetKeyName(GameAction.MoveBackward),
+                InputBindings.GetKeyName(GameAction.MoveLeft), InputBindings.GetKeyName(GameAction.MoveRight),
+                InputBindings.GetKeyName(GameAction.Handbrake)),
             controlsHintDuration));
 
         // Eine Weile fahren lassen
@@ -134,17 +130,17 @@ public class GasStationIntro : MonoBehaviour
         // Tankwarnleuchte
         car.LowFuelWarning = true;
         yield return new WaitForSeconds(1.5f);
-        yield return PlayerSay("Huh? Is that the fuel light?");
+        yield return PlayerSay("s2.gas.fuel_light");
         yield return new WaitForSeconds(0.5f);
-        yield return PlayerSay("Great... almost empty. I need a gas station.");
-        ShowTask("Eine Tankstelle finden");
+        yield return PlayerSay("s2.gas.almost_empty");
+        ShowTask("task.s2.find_gas_station");
 
         // Tankstelle in Sicht
         while (gasStation != null && Vector3.Distance(car.transform.position, gasStation.position) > spotStationDistance)
             yield return null;
 
-        yield return PlayerSay("There! A gas station. Lucky me.");
-        ShowTask("An der Zapfsäule halten");
+        yield return PlayerSay("s2.gas.spotted");
+        ShowTask("task.s2.stop_at_pump");
 
         // An der Zapfsäule anhalten und aussteigen
         while (!playerOutOfCar)
@@ -161,11 +157,11 @@ public class GasStationIntro : MonoBehaviour
 
             if (stopped && atStation && !nearPump)
             {
-                ShowPrompt("Näher an die Zapfsäule fahren");
+                ShowPrompt(Loc.Get("prompt.closer_to_pump"));
             }
             else if (canExit)
             {
-                ShowPrompt(InputBindings.FormatPrompt("[E] Aussteigen"));
+                ShowPrompt(InputBindings.FormatPrompt(Loc.Get("prompt.get_out")));
                 if (InputBindings.GetDown(GameAction.Interact))
                 {
                     HideText(promptText);
@@ -179,9 +175,9 @@ public class GasStationIntro : MonoBehaviour
             yield return null;
         }
 
-        ShowTask("Das Auto volltanken");
+        ShowTask("task.s2.refuel");
         yield return new WaitForSeconds(0.8f);
-        yield return PlayerSay("Okay. Fill it up and keep going. Emilia's waiting.");
+        yield return PlayerSay("s2.gas.fill_up");
 
         onPlayerExitedCar?.Invoke();
     }
@@ -309,17 +305,10 @@ public class GasStationIntro : MonoBehaviour
         hintText.gameObject.SetActive(false);
     }
 
-    public void HideTask()
-    {
-        HideText(taskText);
-    }
+    public void HideTask() => TaskHud.Clear();
 
-    public void ShowTask(string text)
-    {
-        if (taskText == null) return;
-        taskText.text = "Aufgabe:\n<size=80%>" + text + "</size>";
-        taskText.gameObject.SetActive(true);
-    }
+    // text = Schluessel aus der Texttabelle -> einheitliche Aufgaben-Anzeige
+    public void ShowTask(string text) => TaskHud.Show(text);
 
     private void ShowPrompt(string text)
     {
@@ -359,6 +348,7 @@ public class GasStationIntro : MonoBehaviour
     // Einfuehrungstext: Buchstabe fuer Buchstabe mit Stimme (wie StoryMessageScript in Story 1)
     private IEnumerator TypeIntro(string message)
     {
+        message = Loc.Get(message);
         introText.text = message;
         introText.maxVisibleCharacters = 0;
         introText.gameObject.SetActive(true);
@@ -393,8 +383,10 @@ public class GasStationIntro : MonoBehaviour
         yield return SayLine(message, Color.white, talking);
     }
 
+    // message = Schluessel aus der Texttabelle
     private IEnumerator SayLine(string message, Color? color, AudioClip talking)
     {
+        message = Loc.Get(message);
         if (dialogueText == null) yield break;
 
         Color baseColor = dialogueText.color;

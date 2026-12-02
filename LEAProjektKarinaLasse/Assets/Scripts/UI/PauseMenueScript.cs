@@ -36,7 +36,7 @@ public class PauseMenuScript : MonoBehaviour
 
     private void Start()
     {
-        if (closeText != null) closeText.text = "Close";
+        if (closeText != null) closeText.text = Loc.Get("ui.settings.close");
         pauseMenu.SetActive(false);
 
         // Maus-Sensitivität

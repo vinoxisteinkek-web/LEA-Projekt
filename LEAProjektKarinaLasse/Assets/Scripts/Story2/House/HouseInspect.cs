@@ -11,7 +11,7 @@ using UnityEngine;
 public class HouseInspect : WorldInteractable
 {
     [Header("Gedanken von Jacob")]
-    [TextArea(1, 3)] public string[] lines = { "..." };
+    [LocKey] public string[] lines = { "common.ellipsis" };
 
     [Header("UI")]
     public TextMeshProUGUI dialogueText;
@@ -26,7 +26,7 @@ public class HouseInspect : WorldInteractable
     public bool IsTalking { get; private set; }
     private Transform playerT;
 
-    void Reset() { promptText = "[E] Untersuchen"; }
+    void Reset() { promptText = "prompt.inspect"; }
 
     public override bool CanInteract(GameObject p) =>
         !IsTalking && dialogueText != null && !dialogueText.gameObject.activeSelf;
@@ -41,8 +41,9 @@ public class HouseInspect : WorldInteractable
     private IEnumerator Say()
     {
         IsTalking = true;
-        foreach (var line in lines)
+        foreach (var key in lines)
         {
+            string line = Loc.Get(key);
             if (TooFar()) break;
             dialogueText.text = line;
             dialogueText.maxVisibleCharacters = 0;

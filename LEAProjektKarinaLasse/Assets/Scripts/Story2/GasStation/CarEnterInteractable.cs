@@ -9,7 +9,7 @@ public class CarEnterInteractable : WorldInteractable
 {
     public GasStationLeave leave;
 
-    void Reset() { promptText = "[E] Einsteigen"; }
+    void Reset() { promptText = "prompt.get_in"; }
 
     public override bool CanInteract(GameObject player) => leave != null && leave.CanEnterCar;
 

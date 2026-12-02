@@ -9,7 +9,8 @@ using UnityEngine;
 public abstract class WorldInteractable : MonoBehaviour
 {
     [Header("Interaktion")]
-    public string promptText = "[E] Interagieren";
+    [Tooltip("Schluessel aus der Texttabelle, z. B. prompt.talk")]
+    [LocKey] public string promptText = "prompt.interact";
     [Tooltip("0 = einmal drücken, sonst Sekunden, die E gehalten werden muss")]
     public float holdDuration = 0f;
     [Tooltip("Fortschritt bleibt erhalten, wenn man loslässt")]
@@ -18,7 +19,7 @@ public abstract class WorldInteractable : MonoBehaviour
     [HideInInspector] public float holdProgress; // 0..1
 
     public virtual bool CanInteract(GameObject player) => true;
-    public virtual string GetPrompt() => promptText;
+    public virtual string GetPrompt() => Loc.Get(promptText);
 
     // Wird jeden Frame aufgerufen, solange E gehalten wird (t = 0..1)
     public virtual void OnHold(float t) { }

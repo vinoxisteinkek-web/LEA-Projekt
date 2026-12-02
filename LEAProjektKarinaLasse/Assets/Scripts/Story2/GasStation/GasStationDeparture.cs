@@ -57,7 +57,7 @@ public class GasStationDeparture : MonoBehaviour
     public float driveAwaySeconds = 4f;
 
     [Header("Text / Ende")]
-    public string lineOvertake = "Whoa! ...Somebody's in a hurry.";
+    [LocKey] public string lineOvertake = "s2.gas.overtake";
     public float endDelay = 1.2f;
     public float fadeDuration = 1.6f;
     public string nextScene = "WatchtowerScene";

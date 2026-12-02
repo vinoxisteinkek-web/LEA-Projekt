@@ -1,92 +1,61 @@
-﻿using UnityEngine;
-using TMPro;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
+// =====================================================
+// AUFGABEN IM SUPERMARKT (Story 1)
+// Merkt sich, welche Aufgaben gerade offen sind, und zeigt sie
+// ueber die einheitliche Aufgaben-Anzeige (TaskHud) an.
+// Die Texte stehen in der Texttabelle (task.s1.*).
+// =====================================================
 public class TaskUI : MonoBehaviour
 {
     [Header("Player")]
     [SerializeField] private PlayerController player;
-
-    [Header("Task Texts")]
-    [SerializeField] private TextMeshProUGUI lightTaskText;
-    [SerializeField] private TextMeshProUGUI taskListText;
-
-    [SerializeField] private TextMeshProUGUI radioOnTaskText;
-
-    [SerializeField] private TextMeshProUGUI dirtTaskText;
-    [SerializeField] private TextMeshProUGUI puddleTaskText;
-    [SerializeField] private TextMeshProUGUI trashTaskText;
-
-    [SerializeField] private TextMeshProUGUI radioOffTaskText;
-    [SerializeField] private TextMeshProUGUI lightOffTaskText;
-
-    [SerializeField] private TextMeshProUGUI goHomeTaskText;
-
-    [Tooltip("Freie Zeile für zusätzliche Aufgaben (Laden öffnen, Kunden, Abschließen)")]
-    [SerializeField] private TextMeshProUGUI extraTaskText;
-
 
     [Header("Task Amounts")]
     [SerializeField] private int maxDirt = 3;
     [SerializeField] private int maxPuddles = 3;
     [SerializeField] private int maxTrash = 3;
 
+    private bool lightTaskActive;
+    private bool taskListActive;
+    private bool radioOnTaskActive;
+    private bool mainTasksActive;
+    private bool radioOffTaskActive;
+    private bool lightOffTaskActive;
+    private bool goHomeTaskActive;
+    private string extraTaskKey;
 
-    private bool lightTaskActive = true;
-    private bool taskListActive = false;
-
-    private bool radioOnTaskActive = false;
-    private bool mainTasksActive = false;
-
-    private bool radioOffTaskActive = false;
-    private bool lightOffTaskActive = false;
-
-    private bool goHomeTaskActive = false;
-
+    private readonly List<TaskHud.Task> list = new List<TaskHud.Task>();
 
     private void Start()
     {
-        // ---------------------------------
-        // ALLES ZUERST AUSBLENDEN
-        // ---------------------------------
-
-        if (lightTaskText != null)
-            lightTaskText.gameObject.SetActive(false);
-
-        if (taskListText != null)
-            taskListText.gameObject.SetActive(false);
-
-        if (radioOnTaskText != null)
-            radioOnTaskText.gameObject.SetActive(false);
-
-        if (dirtTaskText != null)
-            dirtTaskText.gameObject.SetActive(false);
-
-        if (puddleTaskText != null)
-            puddleTaskText.gameObject.SetActive(false);
-
-        if (trashTaskText != null)
-            trashTaskText.gameObject.SetActive(false);
-
-        if (radioOffTaskText != null)
-            radioOffTaskText.gameObject.SetActive(false);
-
-        if (lightOffTaskText != null)
-            lightOffTaskText.gameObject.SetActive(false);
-
-        if (goHomeTaskText != null)
-            goHomeTaskText.gameObject.SetActive(false);
-
-        if (extraTaskText != null)
-            extraTaskText.gameObject.SetActive(false);
-
-
-        // ---------------------------------
-        // ERSTE AUFGABE
-        // ---------------------------------
-
+        // Erste Aufgabe
         ShowLightTask();
     }
 
+    // =====================================
+    // ANZEIGE
+    // =====================================
+
+    private void Refresh()
+    {
+        list.Clear();
+        if (lightTaskActive) list.Add(new TaskHud.Task("task.s1.lights_on"));
+        if (taskListActive) list.Add(new TaskHud.Task("task.s1.read_note"));
+        if (radioOnTaskActive) list.Add(new TaskHud.Task("task.s1.radio_on"));
+        if (!string.IsNullOrEmpty(extraTaskKey)) list.Add(new TaskHud.Task(extraTaskKey));
+        if (mainTasksActive && player != null)
+        {
+            list.Add(new TaskHud.Task("task.s1.dust", player.dirtCount, maxDirt));
+            list.Add(new TaskHud.Task("task.s1.floor", player.puddleCount, maxPuddles));
+            list.Add(new TaskHud.Task("task.s1.trash", player.trashCount, maxTrash));
+        }
+        if (radioOffTaskActive) list.Add(new TaskHud.Task("task.s1.radio_off"));
+        if (lightOffTaskActive) list.Add(new TaskHud.Task("task.s1.lights_off"));
+        if (goHomeTaskActive) list.Add(new TaskHud.Task("task.s1.drive_home"));
+        TaskHud.ShowList(list);
+    }
 
     // =====================================
     // LICHT AN
@@ -95,28 +64,14 @@ public class TaskUI : MonoBehaviour
     public void ShowLightTask()
     {
         lightTaskActive = true;
-
-        if (lightTaskText != null)
-        {
-            lightTaskText.gameObject.SetActive(true);
-            lightTaskText.text = "Turn on the Lights";
-        }
+        Refresh();
     }
-
 
     public void CompleteLightTask()
     {
         lightTaskActive = false;
-
-        if (lightTaskText != null)
-        {
-            lightTaskText.text = "Turn on the Lights";
-            lightTaskText.gameObject.SetActive(false);
-        }
-
         ShowTaskListTask();
     }
-
 
     // =====================================
     // BOSS-NOTIZ
@@ -125,26 +80,14 @@ public class TaskUI : MonoBehaviour
     private void ShowTaskListTask()
     {
         taskListActive = true;
-
-        if (taskListText != null)
-        {
-            taskListText.gameObject.SetActive(true);
-            taskListText.text = "Read the note from your boss";
-        }
+        Refresh();
     }
-
 
     public void CompleteTaskListTask()
     {
         taskListActive = false;
-
-        if (taskListText != null)
-        {
-            taskListText.text = "Read the note from your boss";
-            taskListText.gameObject.SetActive(false);
-        }
+        Refresh();
     }
-
 
     // =====================================
     // RADIO AN
@@ -153,112 +96,37 @@ public class TaskUI : MonoBehaviour
     public void ShowRadioOnTask()
     {
         radioOnTaskActive = true;
-
-        if (radioOnTaskText != null)
-        {
-            radioOnTaskText.gameObject.SetActive(true);
-            radioOnTaskText.text = "Turn on the Radio";
-        }
+        Refresh();
     }
-
 
     public void CompleteRadioOnTask()
     {
         radioOnTaskActive = false;
-
-        if (radioOnTaskText != null)
-        {
-            radioOnTaskText.text = "Turn on the Radio";
-            radioOnTaskText.gameObject.SetActive(false);
-        }
+        Refresh();
     }
 
-
     // =====================================
-    // HAUPTAUFGABEN
+    // HAUPTAUFGABEN (Staub, Boden, Muell)
     // =====================================
 
     public void ShowMainTasks()
     {
         mainTasksActive = true;
-
-        if (dirtTaskText != null)
-            dirtTaskText.gameObject.SetActive(true);
-
-        if (puddleTaskText != null)
-            puddleTaskText.gameObject.SetActive(true);
-
-        if (trashTaskText != null)
-            trashTaskText.gameObject.SetActive(true);
-
         UpdateTasks();
     }
 
-
     public void UpdateTasks()
     {
-        if (player == null)
+        if (player == null || !mainTasksActive)
             return;
-
-        if (!mainTasksActive)
-            return;
-
-        UpdateDirtTask();
-        UpdatePuddleTask();
-        UpdateTrashTask();
 
         if (AreAllTasksComplete())
         {
-            dirtTaskText.gameObject.SetActive(false);
-            puddleTaskText.gameObject.SetActive(false);
-            trashTaskText.gameObject.SetActive(false);
+            mainTasksActive = false;
             ShowRadioOffTask();
         }
+        Refresh();
     }
-
-
-    private void UpdateDirtTask()
-    {
-        int current = player.dirtCount;
-
-        if (dirtTaskText == null)
-            return;
-
-        dirtTaskText.text =
-            "Remove the Dust       " +
-            Mathf.Min(current, maxDirt) + "/" + maxDirt;
-    }
-
-
-    private void UpdatePuddleTask()
-    {
-        int current = player.puddleCount;
-
-        if (puddleTaskText == null)
-            return;
-
-        puddleTaskText.text =
-            "Clean the Floor       " +
-            Mathf.Min(current, maxPuddles) + "/" + maxPuddles;
-    }
-
-
-    private void UpdateTrashTask()
-    {
-        int current = player.trashCount;
-
-        if (trashTaskText == null)
-            return;
-
-        trashTaskText.text =
-            "Take out the Trash    " +
-            Mathf.Min(current, maxTrash) + "/" + maxTrash;
-    }
-
-
-    // =====================================
-    // SIND HAUPTAUFGABEN FERTIG?
-    // =====================================
 
     public bool AreAllTasksComplete()
     {
@@ -270,42 +138,24 @@ public class TaskUI : MonoBehaviour
                player.trashCount >= maxTrash;
     }
 
-
     // =====================================
     // RADIO AUS
     // =====================================
 
     public void ShowRadioOffTask()
     {
-        if (!AreAllTasksComplete())
-            return;
-
-        if (radioOffTaskActive)
+        if (!AreAllTasksComplete() || radioOffTaskActive)
             return;
 
         radioOffTaskActive = true;
-
-        if (radioOffTaskText != null)
-        {
-            radioOffTaskText.gameObject.SetActive(true);
-            radioOffTaskText.text = "Turn off the Radio";
-        }
+        Refresh();
     }
-
 
     public void CompleteRadioOffTask()
     {
         radioOffTaskActive = false;
-
-        if (radioOffTaskText != null)
-        {
-            radioOffTaskText.text = "Turn off the Radio";
-            radioOffTaskText.gameObject.SetActive(false);
-        }
-
         ShowLightOffTask();
     }
-
 
     // =====================================
     // LICHT AUS
@@ -317,48 +167,31 @@ public class TaskUI : MonoBehaviour
             return;
 
         lightOffTaskActive = true;
-
-        if (lightOffTaskText != null)
-        {
-            lightOffTaskText.gameObject.SetActive(true);
-            lightOffTaskText.text = "Turn off the Light";
-        }
+        Refresh();
     }
-
 
     public void CompleteLightOffTask()
     {
         lightOffTaskActive = false;
-
-        if (lightOffTaskText != null)
-        {
-            lightOffTaskText.text = "Turn off the Light";
-            lightOffTaskText.gameObject.SetActive(false);
-        }
-        // Danach: Tür abschließen (StoryManagerStore), dann "Drive home"
+        Refresh();
+        // Danach: Tür abschließen (StoryManagerStore), dann "Nach Hause fahren"
     }
 
-
     // =====================================
-    // ZUSATZ-AUFGABE (eine Zeile)
+    // ZUSATZ-AUFGABE (eine Zeile, Schluessel aus der Texttabelle)
     // =====================================
 
-    public void ShowExtraTask(string text)
+    public void ShowExtraTask(string key)
     {
-        if (extraTaskText == null)
-            return;
-
-        extraTaskText.text = text;
-        extraTaskText.gameObject.SetActive(true);
+        extraTaskKey = key;
+        Refresh();
     }
-
 
     public void HideExtraTask()
     {
-        if (extraTaskText != null)
-            extraTaskText.gameObject.SetActive(false);
+        extraTaskKey = null;
+        Refresh();
     }
-
 
     // =====================================
     // NACH HAUSE
@@ -367,14 +200,8 @@ public class TaskUI : MonoBehaviour
     public void ShowGoHomeTask()
     {
         goHomeTaskActive = true;
-
-        if (goHomeTaskText != null)
-        {
-            goHomeTaskText.gameObject.SetActive(true);
-            goHomeTaskText.text = "Drive home";
-        }
+        Refresh();
     }
-
 
     public void CompleteGoHomeTask()
     {
@@ -382,10 +209,6 @@ public class TaskUI : MonoBehaviour
             return;
 
         goHomeTaskActive = false;
-
-        if (goHomeTaskText != null)
-        {
-            goHomeTaskText.text = "Drive home";
-        }
+        Refresh();
     }
 }

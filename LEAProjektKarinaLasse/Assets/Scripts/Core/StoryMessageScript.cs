@@ -36,6 +36,7 @@ public class StoryMessageScript : MonoBehaviour
     // NORMALE DIALOGE
     // =========================
 
+    // message = Schluessel aus der Texttabelle (Texts.csv)
     public void ShowMessage(string message)
     {
         if (typingCoroutine != null)
@@ -45,7 +46,7 @@ public class StoryMessageScript : MonoBehaviour
 
         StopPlayerVoice();
 
-        typingCoroutine = StartCoroutine(TypeMessage(dialogueText, message));
+        typingCoroutine = StartCoroutine(TypeMessage(dialogueText, Loc.Get(message)));
     }
 
     // =========================
@@ -61,7 +62,7 @@ public class StoryMessageScript : MonoBehaviour
 
         StopPlayerVoice();
 
-        typingCoroutine = StartCoroutine(TypeMessage(introText, message));
+        typingCoroutine = StartCoroutine(TypeMessage(introText, Loc.Get(message)));
     }
 
     // =========================

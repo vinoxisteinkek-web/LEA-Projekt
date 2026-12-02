@@ -26,7 +26,7 @@ public class BreathingBehindDoor : MonoBehaviour
     [Header("Abgeschlossen")]
     public bool lockDoor = true;
     [Tooltip("Satz des Spielers, wenn er an der Tür rüttelt (leer = nichts)")]
-    public string lockedLine = "Locked. ...Is someone in there?";
+    [LocKey] public string lockedLine = "s2.gas.wc_locked";
     public float lockedLineCooldown = 4f;
     [Tooltip("Atmen hört kurz auf, wenn man an der Tür rüttelt")]
     public bool holdBreathOnHandle = true;

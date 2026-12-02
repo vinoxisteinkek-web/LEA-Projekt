@@ -40,7 +40,7 @@ public class FuelPumpInteractable : WorldInteractable
 
     void Reset()
     {
-        promptText = "[E halten] Tanken";
+        promptText = "prompt.refuel";
         holdDuration = 5f;
     }
 

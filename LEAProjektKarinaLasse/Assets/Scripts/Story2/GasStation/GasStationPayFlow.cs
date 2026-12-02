@@ -21,13 +21,13 @@ public class GasStationPayFlow : MonoBehaviour
     public Stage stage = Stage.Waiting;
 
     [Header("Aufgaben-Texte")]
-    public string refuelTask = "Das Auto volltanken";
-    public string payTask = "Im Shop bezahlen";
-    public string doneTask = "";            // leer = Aufgabe ausblenden
+    [LocKey] public string refuelTask = "task.s2.refuel";
+    [LocKey] public string payTask = "task.s2.pay";
+    [LocKey] public string doneTask = "";            // leer = Aufgabe ausblenden
 
     [Header("Spieler-Sätze (leer = nichts sagen)")]
-    public string lineAfterRefuel = "Full. Now I have to pay inside.";
-    public string lineAfterPaid = "";
+    [LocKey] public string lineAfterRefuel = "s2.gas.full";
+    [LocKey] public string lineAfterPaid = "";
 
     [Header("Danach")]
     public UnityEvent onRefueled;

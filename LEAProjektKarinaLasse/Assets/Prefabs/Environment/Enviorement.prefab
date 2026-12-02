@@ -7586,6 +7586,8 @@ MonoBehaviour:
   interactText: {fileID: 0}
   interactTextUI: {fileID: 0}
   storyMessage: {fileID: 0}
+  taskUI: {fileID: 0}
+  workCar: {fileID: 0}
   pizza: {fileID: 8850015468756595858}
   cereal: {fileID: 5596878356191716110}
   wardrobeTrigger: {fileID: 0}
@@ -13404,7 +13406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1db5485fc22ea9458b3c10ef5dcd77f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableScript
-  interactionText: E - Eat Cereal
+  interactionText: prompt.eat_cereal
   requiredStoryStep: 0
   nextStoryStep: -1
   onInteract:
@@ -15410,7 +15412,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1db5485fc22ea9458b3c10ef5dcd77f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableScript
-  interactionText: E - Eat Pizza
+  interactionText: prompt.eat_pizza
   requiredStoryStep: 0
   nextStoryStep: -1
   onInteract:

@@ -44,18 +44,18 @@ public static class InputBindings
         { GameAction.Handbrake,    KeyCode.Space },
     };
 
-    // Anzeigenamen im Menue
+    // Anzeigenamen im Menue (Schluessel aus der Texttabelle)
     private static readonly Dictionary<GameAction, string> Names = new Dictionary<GameAction, string>
     {
-        { GameAction.MoveForward,  "Move Forward" },
-        { GameAction.MoveBackward, "Move Backward" },
-        { GameAction.MoveLeft,     "Move Left" },
-        { GameAction.MoveRight,    "Move Right" },
-        { GameAction.Interact,     "Interact / Pick Up" },
-        { GameAction.Drop,         "Drop Item" },
-        { GameAction.Use,          "Use Item" },
-        { GameAction.Flashlight,   "Flashlight" },
-        { GameAction.Handbrake,    "Handbrake (Car)" },
+        { GameAction.MoveForward,  "action.move_forward" },
+        { GameAction.MoveBackward, "action.move_backward" },
+        { GameAction.MoveLeft,     "action.move_left" },
+        { GameAction.MoveRight,    "action.move_right" },
+        { GameAction.Interact,     "action.interact" },
+        { GameAction.Drop,         "action.drop" },
+        { GameAction.Use,          "action.use" },
+        { GameAction.Flashlight,   "action.flashlight" },
+        { GameAction.Handbrake,    "action.handbrake" },
     };
 
     private static readonly Dictionary<GameAction, KeyCode> current = new Dictionary<GameAction, KeyCode>();
@@ -158,7 +158,7 @@ public static class InputBindings
     // ANZEIGE
     // ==================================================
 
-    public static string GetActionName(GameAction action) => Names[action];
+    public static string GetActionName(GameAction action) => Loc.Get(Names[action]);
 
     public static string GetKeyName(GameAction action) => KeyToString(GetKeyFor(action));
 
@@ -166,22 +166,23 @@ public static class InputBindings
     {
         switch (key)
         {
-            case KeyCode.Mouse0: return "Left Mouse";
-            case KeyCode.Mouse1: return "Right Mouse";
-            case KeyCode.Mouse2: return "Middle Mouse";
-            case KeyCode.Mouse3: return "Mouse 4";
-            case KeyCode.Mouse4: return "Mouse 5";
-            case KeyCode.LeftShift: return "Left Shift";
-            case KeyCode.RightShift: return "Right Shift";
-            case KeyCode.LeftControl: return "Left Ctrl";
-            case KeyCode.RightControl: return "Right Ctrl";
-            case KeyCode.LeftAlt: return "Left Alt";
-            case KeyCode.RightAlt: return "Right Alt";
-            case KeyCode.Return: return "Enter";
-            case KeyCode.UpArrow: return "Arrow Up";
-            case KeyCode.DownArrow: return "Arrow Down";
-            case KeyCode.LeftArrow: return "Arrow Left";
-            case KeyCode.RightArrow: return "Arrow Right";
+            case KeyCode.Mouse0: return Loc.Get("key.left_mouse");
+            case KeyCode.Mouse1: return Loc.Get("key.right_mouse");
+            case KeyCode.Mouse2: return Loc.Get("key.middle_mouse");
+            case KeyCode.Mouse3: return Loc.Get("key.mouse4");
+            case KeyCode.Mouse4: return Loc.Get("key.mouse5");
+            case KeyCode.LeftShift: return Loc.Get("key.left_shift");
+            case KeyCode.RightShift: return Loc.Get("key.right_shift");
+            case KeyCode.LeftControl: return Loc.Get("key.left_ctrl");
+            case KeyCode.RightControl: return Loc.Get("key.right_ctrl");
+            case KeyCode.LeftAlt: return Loc.Get("key.left_alt");
+            case KeyCode.RightAlt: return Loc.Get("key.right_alt");
+            case KeyCode.Return: return Loc.Get("key.enter");
+            case KeyCode.Space: return Loc.Get("key.space");
+            case KeyCode.UpArrow: return Loc.Get("key.arrow_up");
+            case KeyCode.DownArrow: return Loc.Get("key.arrow_down");
+            case KeyCode.LeftArrow: return Loc.Get("key.arrow_left");
+            case KeyCode.RightArrow: return Loc.Get("key.arrow_right");
         }
 
         if (key >= KeyCode.Alpha0 && key <= KeyCode.Alpha9)

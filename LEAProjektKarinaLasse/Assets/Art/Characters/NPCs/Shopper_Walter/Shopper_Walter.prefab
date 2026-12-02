@@ -276,22 +276,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9325f9da170484f982ed618fe92e13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
-  promptText: '[E] Sprechen'
+  promptText: prompt.talk
   holdDuration: 0
   keepHoldProgress: 1
   holdProgress: 0
   lines:
   - player: 0
-    text: Evening. Just these, please.
+    text: s1.store.walter_1
   - player: 1
-    text: That's 4.75.
+    text: s1.store.walter_2
   - player: 0
-    text: Here. Keep the change.
+    text: s1.store.walter_3
   - player: 0
-    text: Power keeps flickering on my street tonight. Heard something outside my
-      window, too.
+    text: s1.store.walter_4
   - player: 0
-    text: ...Probably just deer.
+    text: s1.store.walter_5
   repeatLine: 
   dialogueText: {fileID: 0}
   npcColor: {r: 1, g: 1, b: 1, a: 1}
@@ -320,6 +319,7 @@ MonoBehaviour:
   pauseAt: []
   pathOut: []
   counterItems: []
+  itemPlaceDelay: 0.45
   entranceDoor: {fileID: 0}
   entrancePoint: {fileID: 0}
   doorRange: 3.5

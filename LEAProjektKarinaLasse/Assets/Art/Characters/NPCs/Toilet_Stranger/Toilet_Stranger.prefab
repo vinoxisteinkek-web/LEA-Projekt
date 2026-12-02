@@ -264,15 +264,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9325f9da170484f982ed618fe92e13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcTalk
-  promptText: '[E] Sprechen'
+  promptText: prompt.talk
   holdDuration: 0
   keepHoldProgress: 1
   holdProgress: 0
   lines:
   - player: 0
-    text: HEY! Ever heard of knocking?!
+    text: s1.store.stranger_1
   - player: 0
-    text: ...Don't look at me like that.
+    text: s1.store.stranger_2
   repeatLine: 
   dialogueText: {fileID: 0}
   npcColor: {r: 1, g: 1, b: 1, a: 1}
@@ -301,6 +301,7 @@ MonoBehaviour:
   pauseAt: []
   pathOut: []
   counterItems: []
+  itemPlaceDelay: 0.45
   entranceDoor: {fileID: 0}
   entrancePoint: {fileID: 0}
   doorRange: 3.5

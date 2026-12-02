@@ -30,7 +30,7 @@ public class MapInspectItem : InspectItem
     [Range(0f, 1f)] public float openVolume = 1f;
     public AudioClip closeSound;
     [Range(0f, 1f)] public float closeVolume = 1f;
-    public string hint = "Mausrad - Zoom      Maus - Umsehen      [E] - Schließen";
+    [LocKey] public string hint = "hint.map_controls";
 
     [Header("Spieler (leer = automatisch suchen)")]
     public GameObject player;
@@ -45,7 +45,7 @@ public class MapInspectItem : InspectItem
     private readonly List<Behaviour> frozen = new List<Behaviour>();
     private AudioSource audioSrc;
 
-    void Reset() { promptText = "[E] Karte ansehen"; }
+    void Reset() { promptText = "prompt.view_map"; }
 
     // die Karte darf man sich mehrmals ansehen
     public override bool CanInteract(GameObject p) => !IsOpen && story != null && story.CanInspect && PlayerInside(p);
@@ -218,7 +218,7 @@ public class MapInspectItem : InspectItem
         hr.pivot = new Vector2(0.5f, 0f);
         hr.anchoredPosition = new Vector2(0f, 10f); hr.sizeDelta = new Vector2(0f, 36f);
         var tmp = hintGo.GetComponent<TextMeshProUGUI>();
-        tmp.text = InputBindings.FormatPrompt(hint);
+        tmp.text = InputBindings.FormatPrompt(Loc.Get(hint));
         tmp.fontSize = 22; tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = new Color(1f, 1f, 1f, 0.75f);
         tmp.raycastTarget = false;

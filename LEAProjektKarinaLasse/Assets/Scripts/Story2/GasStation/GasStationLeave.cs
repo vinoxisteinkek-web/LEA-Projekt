@@ -18,9 +18,9 @@ public class GasStationLeave : MonoBehaviour
     public GameObject player;
 
     [Header("Texte")]
-    public string taskBackToCar = "Zurück zum Auto";
-    public string taskDrive = "Weiterfahren";
-    public string lineInCar = "Finally. Let's get out of here.";
+    [LocKey] public string taskBackToCar = "task.s2.back_to_car";
+    [LocKey] public string taskDrive = "task.s2.drive_on";
+    [LocKey] public string lineInCar = "s2.gas.leave";
 
     [Header("Weiter")]
     [Tooltip("So weit (Meter) muss man von der Tankstelle wegfahren")]

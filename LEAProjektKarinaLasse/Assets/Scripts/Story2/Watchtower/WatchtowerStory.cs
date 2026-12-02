@@ -31,7 +31,6 @@ public class WatchtowerStory : MonoBehaviour
 
     [Header("UI")]
     public TextMeshProUGUI dialogueText;
-    public TextMeshProUGUI taskText;
     public TextMeshProUGUI promptText;
     public CanvasGroup blackScreen;
 
@@ -60,23 +59,23 @@ public class WatchtowerStory : MonoBehaviour
     public float readTimePerChar = 0.02f;
 
     [Header("Texte (Spieler)")]
-    public string[] linesDriving = { "Almost there." };
-    public string[] linesSpotRedCar = { "Wait... the red car from the gas station?" };
-    public string[] linesAfterExit = { "The hood's still warm... where's the driver?" };
-    public string[] linesAtFence = { "Chained shut. There has to be another way in." };
-    public string[] linesInsideFence = { "A light up there... maybe the driver went up." };
-    public string[] linesOnTop = { "Hello? ...Nobody. But someone was here." };
-    public string[] linesDoneExploring = { "I need to get out of here. Now." };
+    [LocKey] public string[] linesDriving = { "s2.tower.almost_there" };
+    [LocKey] public string[] linesSpotRedCar = { "s2.tower.red_car" };
+    [LocKey] public string[] linesAfterExit = { "s2.tower.hood_warm" };
+    [LocKey] public string[] linesAtFence = { "s2.tower.chained" };
+    [LocKey] public string[] linesInsideFence = { "s2.tower.light_up" };
+    [LocKey] public string[] linesOnTop = { "s2.tower.hello" };
+    [LocKey] public string[] linesDoneExploring = { "s2.tower.get_out" };
     [Tooltip("Satz, wenn man am roten Auto vorbeifährt")]
-    public string[] linesDrivePast = { "I should go investigate the tower. Maybe the driver needs help." };
+    [LocKey] public string[] linesDrivePast = { "s2.tower.drive_past" };
 
     [Header("Aufgaben")]
-    public string taskStopAtCar = "Am roten Auto anhalten";
-    public string taskFindDriver = "Nachsehen, wo der Fahrer ist";
-    public string taskFindWayIn = "Einen Weg durch den Zaun finden";
-    public string taskClimb = "Den Tower hinaufsteigen";
-    public string taskExplore = "Die Kabine untersuchen";
-    public string taskLeave = "Den Tower verlassen";
+    [LocKey] public string taskStopAtCar = "task.s2.stop_at_red_car";
+    [LocKey] public string taskFindDriver = "task.s2.find_driver";
+    [LocKey] public string taskFindWayIn = "task.s2.find_way_in";
+    [LocKey] public string taskClimb = "task.s2.climb_tower";
+    [LocKey] public string taskExplore = "task.s2.explore_cabin";
+    [LocKey] public string taskLeave = "task.s2.leave_tower";
     public int itemsToInspect = 3;
 
     [Header("Kamerafahrten")]
@@ -117,7 +116,7 @@ public class WatchtowerStory : MonoBehaviour
             if (GroundY(player.transform.position, out float gy)) playerPivotHeight = player.transform.position.y - gy;
             player.SetActive(false);
         }
-        Hide(dialogueText); Hide(taskText); Hide(promptText);
+        Hide(dialogueText); TaskHud.Clear(); Hide(promptText);
         if (blackScreen != null) { blackScreen.gameObject.SetActive(true); blackScreen.alpha = 1f; }
 
         roadOrigin = car.transform.position;
@@ -201,7 +200,7 @@ public class WatchtowerStory : MonoBehaviour
 
             if (stopped && near)
             {
-                ShowPrompt(InputBindings.FormatPrompt("[E] Aussteigen"));
+                ShowPrompt(InputBindings.FormatPrompt(Loc.Get("prompt.get_out")));
                 if (InputBindings.GetDown(GameAction.Interact))
                 {
                     Hide(promptText);
@@ -210,7 +209,7 @@ public class WatchtowerStory : MonoBehaviour
                 }
             }
             else if (stopped && Flat(car.transform.position, redCar.position) < stopNearRedCarDistance * 2.5f)
-                ShowPrompt("Näher an das rote Auto fahren");
+                ShowPrompt(Loc.Get("prompt.closer_to_red_car"));
             else Hide(promptText);
             yield return null;
         }
@@ -372,7 +371,7 @@ public class WatchtowerStory : MonoBehaviour
         SayQueued(linesDoneExploring);
     }
 
-    private void UpdateExploreTask() => ShowTask(taskExplore + " (" + inspected + "/" + itemsToInspect + ")");
+    private void UpdateExploreTask() => TaskHud.Show(taskExplore, inspected, itemsToInspect);
 
     private bool InsideFence()
     {
@@ -489,8 +488,10 @@ public class WatchtowerStory : MonoBehaviour
         while (speechRunning) yield return null;
     }
 
+    // message = Schluessel aus der Texttabelle
     private IEnumerator SayLine(string message)
     {
+        message = Loc.Get(message);
         if (dialogueText == null) yield break;
         dialogueText.text = message;
         dialogueText.maxVisibleCharacters = 0;
@@ -509,14 +510,10 @@ public class WatchtowerStory : MonoBehaviour
         dialogueText.gameObject.SetActive(false);
     }
 
-    public void ShowTask(string text)
-    {
-        if (taskText == null) return;
-        taskText.text = "Aufgabe:\n<size=80%>" + text + "</size>";
-        taskText.gameObject.SetActive(true);
-    }
+    // text = Schluessel aus der Texttabelle -> einheitliche Aufgaben-Anzeige
+    public void ShowTask(string text) => TaskHud.Show(text);
 
-    public void HideTask() => Hide(taskText);
+    public void HideTask() => TaskHud.Clear();
 
     private void ShowPrompt(string text)
     {

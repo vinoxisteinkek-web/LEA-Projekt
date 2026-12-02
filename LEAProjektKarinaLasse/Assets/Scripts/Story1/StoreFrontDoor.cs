@@ -37,7 +37,7 @@ public class StoreFrontDoor : WorldInteractable
     public AudioClip openSound;
     public AudioClip lockSound;
 
-    void Reset() { promptText = "[E] Open the store"; }
+    void Reset() { promptText = "prompt.open_store"; }
 
     void Start() { SetSign(false); }
 
@@ -50,7 +50,7 @@ public class StoreFrontDoor : WorldInteractable
 
     public override string GetPrompt()
     {
-        return store != null && store.CanLockStore ? "[E] Lock the door" : "[E] Open the store";
+        return Loc.Get(store != null && store.CanLockStore ? "prompt.lock_door" : "prompt.open_store");
     }
 
     public override void Interact(GameObject p)
