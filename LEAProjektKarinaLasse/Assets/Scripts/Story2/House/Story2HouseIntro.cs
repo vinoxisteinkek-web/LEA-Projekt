@@ -51,7 +51,8 @@ public class Story2HouseIntro : MonoBehaviour
     public AudioClip engineStartSound;      // optional
 
     [Header("Einführung")]
-    public bool playIntroStory = true;
+    [Tooltip("Rückblick-Text auf Schwarz am Anfang. Aus: passt nicht, wenn die Figur am Ende stirbt.")]
+    public bool playIntroStory = false;
     [LocKey] public string introStory = "s2.intro";
     public float introTypeSpeed = 0.035f;
     public float introHoldAfterTyping = 3.5f;

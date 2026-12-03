@@ -26,7 +26,8 @@ public class GasStationIntro : MonoBehaviour
     public CanvasGroup blackScreen;
 
     [Header("Einfuehrung (wie bei Story 1)")]
-    public bool playIntroStory = true;
+    [Tooltip("Rückblick-Text auf Schwarz am Anfang. Aus: passt nicht, wenn die Figur am Ende stirbt.")]
+    public bool playIntroStory = false;
     public TextMeshProUGUI introText;                // weisser Text mittig auf Schwarz
     [LocKey] public string introStory = "s2.intro";
     public float introTypeSpeed = 0.035f;

@@ -16,6 +16,12 @@ public class CouchStartScript : MonoBehaviour
 
     public StoryMessageScript storyMessage;
 
+    // Einfuehrungstext auf Schwarz am Anfang ("Mein Name ist Cassy ...").
+    // Aus, weil die Figur ihre Geschichte rueckblickend erzaehlt -
+    // das passt nicht, wenn sie am Ende stirbt.
+    [Header("Einfuehrung")]
+    public bool playIntroStory = false;
+
     // Aufgabenfenster oben links
     public HouseTaskUI taskUI;
 
@@ -128,27 +134,18 @@ public class CouchStartScript : MonoBehaviour
 
 
         // =====================================
-        // VORGESCHICHTE
+        // VORGESCHICHTE (nur wenn playIntroStory an ist)
         // =====================================
 
-        string introText = "s1.house.intro";
+        if (playIntroStory)
+        {
+            storyMessage.ShowIntroMessage("s1.house.intro");
 
-        storyMessage.ShowIntroMessage(introText);
+            // Zeit fuer das Tippen + kurze Pause danach
+            yield return new WaitForSeconds(15f);
 
-
-        // =====================================
-        // WARTEN, BIS DIE VORGESCHICHTE FERTIG IST
-        // =====================================
-
-        // Zeit f�r das Tippen + kurze Pause danach
-        yield return new WaitForSeconds(15f);
-
-
-        // =====================================
-        // TEXT AUSBLENDEN
-        // =====================================
-
-        storyMessage.HideMessage();
+            storyMessage.HideMessage();
+        }
 
 
         // Kleine Pause

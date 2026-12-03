@@ -255,6 +255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IndoorZone
   center: {x: 0, y: 0, z: 0}
   size: {x: 10.9, y: 7.8, z: 9}
+  roomLight: {fileID: 0}
 --- !u!1001 &1120577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16112,7 +16113,7 @@ MonoBehaviour:
   jacketSound: {fileID: 8300000, guid: a1f4276e87b3fbe4cae1c9aadbd1072f, type: 3}
   carDoorSound: {fileID: 8300000, guid: 1297b5cd265a7c84084c7c6de5cbd689, type: 3}
   engineStartSound: {fileID: 0}
-  playIntroStory: 1
+  playIntroStory: 0
   introStory: s2.intro
   introTypeSpeed: 0.035
   introHoldAfterTyping: 3.5

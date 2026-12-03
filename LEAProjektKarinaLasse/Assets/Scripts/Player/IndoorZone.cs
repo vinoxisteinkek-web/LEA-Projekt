@@ -5,6 +5,8 @@ using UnityEngine;
 // INNENRAUM
 // Solange der Spieler (seine Kamera) in so einem Bereich ist,
 // kann er die Taschenlampe nicht benutzen (siehe PlayerController).
+// Mit "Room Light" gilt das nur, solange dort das Licht an ist
+// (z. B. Supermarkt: Licht aus -> Taschenlampe geht).
 //
 // Der Bereich ist eine einfache Box (Mitte + Größe, lokal zum Objekt).
 // Absichtlich OHNE Collider: so blockiert die Box keine Raycasts
@@ -18,6 +20,12 @@ public class IndoorZone : MonoBehaviour
 
     [Tooltip("Größe der Box (lokal zum Objekt)")]
     public Vector3 size = new Vector3(5f, 3f, 5f);
+
+    [Tooltip("Optional: Lichtschalter dieses Raums. Solange sein Licht aus ist, zählt der Bereich nicht als Innenraum und die Taschenlampe geht. Leer = zählt immer.")]
+    public LightSwitch roomLight;
+
+    /// <summary>Zählt der Bereich gerade als Innenraum? (ohne Lichtschalter immer, sonst nur bei Licht an)</summary>
+    public bool Counts => roomLight == null || roomLight.LightsOn;
 
     private static readonly List<IndoorZone> zones = new List<IndoorZone>();
 
@@ -45,6 +53,7 @@ public class IndoorZone : MonoBehaviour
         for (int i = zones.Count - 1; i >= 0; i--)
         {
             if (zones[i] == null) { zones.RemoveAt(i); continue; }
+            if (!zones[i].Counts) continue;
             if (zones[i].Contains(worldPoint, margin)) return true;
         }
         return false;

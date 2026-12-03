@@ -90,6 +90,14 @@ public class KillerDoorStalkerSequence : MonoBehaviour
 
         FindMissingReferences();
 
+        // Das gebackene Occlusion Culling kennt die Tür nur geschlossen und blendet
+        // alles dahinter aus (Stalker + Kleiderschrank). Für das Ending abschalten,
+        // sonst sieht man beim Öffnen nur einen leeren Raum.
+        if (playerCamera != null)
+        {
+            playerCamera.useOcclusionCulling = false;
+        }
+
         Transform cam = playerCamera != null ? playerCamera.transform : null;
 
         // Spieler kann sich nicht mehr bewegen oder umsehen

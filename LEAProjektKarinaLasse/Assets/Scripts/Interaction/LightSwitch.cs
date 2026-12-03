@@ -14,6 +14,18 @@ public class LightSwitch : MonoBehaviour
 
     private bool lightsOn = false;
 
+    /// <summary>Ist das Licht dieses Schalters gerade an? (z. B. für IndoorZone / Taschenlampe)</summary>
+    public bool LightsOn => lightsOn;
+
+
+    private void Awake()
+    {
+        // Neuer Durchlauf: Licht ist wieder schaltbar. Sonst bliebe lightsTurnedOff
+        // nach einmal Story 1 bis zum Neustart des Spiels true und das Licht
+        // im Supermarkt ließe sich nicht mehr einschalten.
+        lightsTurnedOff = false;
+    }
+
 
     public void Interact()
     {

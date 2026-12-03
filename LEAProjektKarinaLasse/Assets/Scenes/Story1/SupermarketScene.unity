@@ -4594,6 +4594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IndoorZone
   center: {x: 0, y: 0, z: 0}
   size: {x: 22.2, y: 4.5, z: 18.5}
+  roomLight: {fileID: 9048576362458910111}
 --- !u!1 &66277040
 GameObject:
   m_ObjectHideFlags: 0
@@ -25487,6 +25488,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4348837815183633701, guid: 5acf572752fc2734c94473c27a59f94d, type: 3}
   m_PrefabInstance: {fileID: 9048576362458910109}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9048576362458910111 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2308747508655084581, guid: 5acf572752fc2734c94473c27a59f94d, type: 3}
+  m_PrefabInstance: {fileID: 9048576362458910109}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a58e4e60df720479a0e83c2daafb96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightSwitch
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

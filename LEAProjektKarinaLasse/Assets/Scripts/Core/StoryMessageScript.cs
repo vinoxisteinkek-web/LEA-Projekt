@@ -13,6 +13,14 @@ public class StoryMessageScript : MonoBehaviour
     [Header("Text Einstellungen")]
     public float textSpeed = 0.035f;
 
+    // Normale Dialogzeilen verschwinden wie in den anderen Szenen von selbst:
+    // nach dem Tippen bleiben sie dialogueEndDelay + readTimePerChar * Buchstaben stehen.
+    [Tooltip("So lange bleibt eine Dialogzeile nach dem Tippen stehen (Sekunden)")]
+    public float dialogueEndDelay = 1.5f;
+
+    [Tooltip("Zusaetzliche Lesezeit pro Buchstabe (Sekunden)")]
+    public float readTimePerChar = 0.025f;
+
     [Header("Player Voice")]
     public AudioSource playerVoiceAudioSource;
     public AudioClip playerTalking;
@@ -46,7 +54,7 @@ public class StoryMessageScript : MonoBehaviour
 
         StopPlayerVoice();
 
-        typingCoroutine = StartCoroutine(TypeMessage(dialogueText, Loc.Get(message)));
+        typingCoroutine = StartCoroutine(TypeMessage(dialogueText, Loc.Get(message), true));
     }
 
     // =========================
@@ -62,7 +70,7 @@ public class StoryMessageScript : MonoBehaviour
 
         StopPlayerVoice();
 
-        typingCoroutine = StartCoroutine(TypeMessage(introText, Loc.Get(message)));
+        typingCoroutine = StartCoroutine(TypeMessage(introText, Loc.Get(message), false));
     }
 
     // =========================
@@ -73,7 +81,8 @@ public class StoryMessageScript : MonoBehaviour
     // komplette Text neu aufgebaut -> unnoetiger Muell fuer den GC.
     // =========================
 
-    private IEnumerator TypeMessage(TextMeshProUGUI target, string message)
+    // autoHide = true: Zeile nach der Lesezeit wieder ausblenden (normale Dialoge)
+    private IEnumerator TypeMessage(TextMeshProUGUI target, string message, bool autoHide)
     {
         if (target == null)
             yield break;
@@ -96,6 +105,18 @@ public class StoryMessageScript : MonoBehaviour
         target.maxVisibleCharacters = int.MaxValue;
 
         StopPlayerVoice();
+
+        if (autoHide)
+        {
+            // typingCoroutine zeigt waehrend der Lesezeit noch auf diese Coroutine:
+            // kommt vorher eine neue Zeile, wird sie gestoppt und blendet nichts aus.
+            yield return new WaitForSeconds(dialogueEndDelay + message.Length * readTimePerChar);
+
+            if (target != null && target.text == message)
+            {
+                target.gameObject.SetActive(false);
+            }
+        }
 
         typingCoroutine = null;
     }

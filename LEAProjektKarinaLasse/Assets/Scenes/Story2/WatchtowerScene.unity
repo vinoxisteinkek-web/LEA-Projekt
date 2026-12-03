@@ -255,6 +255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IndoorZone
   center: {x: 0, y: 0, z: 0}
   size: {x: 6.5, y: 3.2999992, z: 6.5}
+  roomLight: {fileID: 0}
 --- !u!1001 &1120577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5453,6 +5454,8 @@ MonoBehaviour:
   - s2.tower.map_1
   - s2.tower.map_2
   insideArea: {fileID: 1044145917}
+  inspectSound: {fileID: 0}
+  inspectSoundDuration: 3
   mapTexture: {fileID: 2800000, guid: 192622485b5b73a4aa8bceb7c288f04b, type: 3}
   mapAspect: 1.3333334
   screenHeight: 0.9
@@ -26021,6 +26024,8 @@ MonoBehaviour:
   lines:
   - s2.tower.radio
   insideArea: {fileID: 1044145917}
+  inspectSound: {fileID: 883878367}
+  inspectSoundDuration: 3
 --- !u!65 &883878364
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26116,7 +26121,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e78539715333ab74695d9ff744f290a4, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.3
   m_Pitch: 1
   Loop: 1
@@ -29595,6 +29600,8 @@ MonoBehaviour:
   lines:
   - s2.tower.bed
   insideArea: {fileID: 1044145917}
+  inspectSound: {fileID: 0}
+  inspectSoundDuration: 3
 --- !u!65 &993414215
 BoxCollider:
   m_ObjectHideFlags: 0
