@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
@@ -389,6 +390,19 @@ public class PlayerController : MonoBehaviour
         stepSource.PlayOneShot(c, walkingVolume * grassVolume);
     }
 
+    // Untergrund pro Collider merken. Vorher entstanden alle 0,15 s beim Laufen
+    // ein neues Raycast-Array, eine Kopie von sharedMaterials und neue Strings.
+    private class SurfaceInfo
+    {
+        public string name;        // Name, wenn nicht nach getroffener Fläche unterschieden wird
+        public string objectName;  // Objektname (Notlösung für leere Material-Slots)
+        public Material[] mats;    // nur bei MeshCollider mit mehreren Materialien
+        public Mesh mesh;
+    }
+    private readonly Dictionary<Collider, SurfaceInfo> surfaceCache = new Dictionary<Collider, SurfaceInfo>();
+    private readonly Dictionary<Material, string> materialNames = new Dictionary<Material, string>();
+    private readonly RaycastHit[] surfaceHits = new RaycastHit[16];
+
     // Materialname der Fläche direkt unter dem Spieler (sonst Objektname), klein geschrieben
     private string GetSurfaceName()
     {
@@ -399,46 +413,74 @@ public class PlayerController : MonoBehaviour
 
         RaycastHit best = default;
         float bestDist = float.MaxValue;
-        foreach (var h in Physics.RaycastAll(origin, Vector3.down, dist, ~0, QueryTriggerInteraction.Ignore))
+        int count = Physics.RaycastNonAlloc(origin, Vector3.down, surfaceHits, dist, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
         {
+            var h = surfaceHits[i];
             if (h.collider.transform.IsChildOf(transform)) continue;
             if (h.distance < bestDist) { bestDist = h.distance; best = h; }
         }
         if (best.collider == null) return null;
 
+        if (!surfaceCache.TryGetValue(best.collider, out var info))
+        {
+            info = BuildSurfaceInfo(best.collider);
+            surfaceCache[best.collider] = info;
+        }
+
+        // Mesh mit mehreren Materialien: das Material der getroffenen Fläche nehmen
+        if (info.mats != null && best.triangleIndex >= 0)
+        {
+            int index = best.triangleIndex * 3;
+            for (int i = 0; i < info.mesh.subMeshCount && i < info.mats.Length; i++)
+            {
+                var sm = info.mesh.GetSubMesh(i);
+                if (sm.topology == MeshTopology.Triangles && index >= sm.indexStart && index < sm.indexStart + sm.indexCount)
+                    return info.mats[i] != null ? MaterialName(info.mats[i]) : info.objectName;
+            }
+        }
+        return info.name;
+    }
+
+    private SurfaceInfo BuildSurfaceInfo(Collider col)
+    {
+        var info = new SurfaceInfo();
+
         // eigene Markierung hat Vorrang
-        var marker = best.collider.GetComponentInParent<FootstepSurface>();
-        if (marker != null) return marker.surface.ToString().ToLowerInvariant();
+        var marker = col.GetComponentInParent<FootstepSurface>();
+        if (marker != null) { info.name = marker.surface.ToString().ToLowerInvariant(); return info; }
 
-        if (best.collider is TerrainCollider) return "grass terrain";
+        if (col is TerrainCollider) { info.name = "grass terrain"; return info; }
 
-        string name = best.collider.name;
-        var r = best.collider.GetComponent<Renderer>();
+        info.objectName = col.name.ToLowerInvariant();
+        info.name = info.objectName;
+        var r = col.GetComponent<Renderer>();
         if (r != null)
         {
-            Material m = r.sharedMaterial;
-            // Mesh mit mehreren Materialien: das Material der getroffenen Fläche nehmen
-            var mc = best.collider as MeshCollider;
-            var mats = r.sharedMaterials;
-            if (mc != null && mc.sharedMesh != null && mats.Length > 1 && best.triangleIndex >= 0)
-            {
-                Mesh mesh = mc.sharedMesh;
-                int index = best.triangleIndex * 3;
-                for (int i = 0; i < mesh.subMeshCount && i < mats.Length; i++)
-                {
-                    var sm = mesh.GetSubMesh(i);
-                    if (sm.topology == MeshTopology.Triangles && index >= sm.indexStart && index < sm.indexStart + sm.indexCount)
-                    {
-                        m = mats[i];
-                        break;
-                    }
-                }
-            }
             // Das Material entscheidet (ein Objekt "grass_soil" kann auch einen Betonweg enthalten),
             // der Objektname zählt nur, wenn es kein Material gibt
-            if (m != null) name = m.name;
+            Material m = r.sharedMaterial;
+            if (m != null) info.name = MaterialName(m);
+
+            var mc = col as MeshCollider;
+            var mats = r.sharedMaterials;
+            if (mc != null && mc.sharedMesh != null && mats.Length > 1)
+            {
+                info.mats = mats;
+                info.mesh = mc.sharedMesh;
+            }
         }
-        return name.ToLowerInvariant();
+        return info;
+    }
+
+    private string MaterialName(Material m)
+    {
+        if (!materialNames.TryGetValue(m, out var n))
+        {
+            n = m.name.ToLowerInvariant();
+            materialNames[m] = n;
+        }
+        return n;
     }
 
     private static bool ContainsAny(string text, string[] words)

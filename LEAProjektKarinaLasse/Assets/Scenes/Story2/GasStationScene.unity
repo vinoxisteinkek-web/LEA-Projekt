@@ -5,11 +5,11 @@ OcclusionCullingSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_OcclusionBakeSettings:
-    smallestOccluder: 5
+    smallestOccluder: 1.5
     smallestHole: 0.25
     backfaceThreshold: 100
-  m_SceneGUID: 00000000000000000000000000000000
-  m_OcclusionCullingData: {fileID: 0}
+  m_SceneGUID: 95379103f1d7ed545889494f4ea2842d
+  m_OcclusionCullingData: {fileID: 36300000, guid: 14a337f26314acd409380279ea96e421, type: 2}
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
@@ -255,6 +255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IndoorZone
   center: {x: 0, y: 0, z: 0}
   size: {x: 4.199999, y: 4.5, z: 7.3}
+  roomLight: {fileID: 0}
 --- !u!1001 &1120577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1640,6 +1641,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IndoorZone
   center: {x: 0, y: 0, z: 0}
   size: {x: 13.1, y: 6, z: 14.5}
+  roomLight: {fileID: 0}
 --- !u!1001 &61905699
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19885,7 +19887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3745317101660893261, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: far clip plane
-      value: 1000
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 3745317101660893261, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_CullingMask.m_Bits
@@ -49160,7 +49162,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.03
-  far clip plane: 600
+  far clip plane: 300
   field of view: 68
   orthographic: 0
   orthographic size: 5
@@ -60816,6 +60818,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 2045300187966470489, guid: 259c34dd6fa7c2a46b521ca0b2775b84, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483645
+      objectReference: {fileID: 0}
     - target: {fileID: 2711622408276766392, guid: 259c34dd6fa7c2a46b521ca0b2775b84, type: 3}
       propertyPath: closeSound
       value: 
@@ -61017,10 +61023,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 649024269476037009, guid: 73185bfb28f4e534693378faf442da58, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483645
+      objectReference: {fileID: 0}
     - target: {fileID: 1756716160562356286, guid: 73185bfb28f4e534693378faf442da58, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: bceb5c89c04fdf34284e3774a2cbe9e4, type: 2}
+    - target: {fileID: 1874510612690643278, guid: 73185bfb28f4e534693378faf442da58, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483645
+      objectReference: {fileID: 0}
     - target: {fileID: 2143316117219922186, guid: 73185bfb28f4e534693378faf442da58, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -61061,9 +61075,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2944080748586356651, guid: 73185bfb28f4e534693378faf442da58, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483645
+      objectReference: {fileID: 0}
+    - target: {fileID: 4132540834312045161, guid: 73185bfb28f4e534693378faf442da58, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483645
+      objectReference: {fileID: 0}
     - target: {fileID: 5383193414579080079, guid: 73185bfb28f4e534693378faf442da58, type: 3}
       propertyPath: m_Name
       value: GasStation_New
+      objectReference: {fileID: 0}
+    - target: {fileID: 6167843431015107243, guid: 73185bfb28f4e534693378faf442da58, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483645
+      objectReference: {fileID: 0}
+    - target: {fileID: 7856566237086288749, guid: 73185bfb28f4e534693378faf442da58, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483645
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

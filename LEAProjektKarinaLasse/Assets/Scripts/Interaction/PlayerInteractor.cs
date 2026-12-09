@@ -16,6 +16,21 @@ public class PlayerInteractor : MonoBehaviour
     private WorldInteractable current;
     private bool holding;
 
+    // Fester Puffer für den Blick-Raycast (RaycastAll legt jeden Frame ein neues Array an)
+    private readonly RaycastHit[] hits = new RaycastHit[32];
+
+    // Hinweistext nur neu zusammenbauen, wenn sich etwas ändert
+    // (vorher entstanden jeden Frame neue Strings, solange man auf etwas schaut)
+    private string cachedRaw;
+    private int cachedPercent = -2;
+    private string cachedText;
+
+    void OnEnable()
+    {
+        InputBindings.OnBindingsChanged += ClearPromptCache;
+        Loc.OnLanguageChanged += ClearPromptCache;
+    }
+
     void Update()
     {
         if (playerCamera == null)
@@ -29,7 +44,7 @@ public class PlayerInteractor : MonoBehaviour
 
         if (current.holdDuration <= 0f)
         {
-            ShowPrompt(current.GetPrompt());
+            ShowPrompt(current.GetPrompt(), -1f);
             if (InputBindings.GetDown(GameAction.Interact)) current.Interact(gameObject);
             return;
         }
@@ -40,7 +55,7 @@ public class PlayerInteractor : MonoBehaviour
             holding = true;
             current.holdProgress = Mathf.Clamp01(current.holdProgress + Time.deltaTime / current.holdDuration);
             current.OnHold(current.holdProgress);
-            ShowPrompt(current.GetPrompt() + "\n<size=80%>" + Bar(current.holdProgress) + "</size>");
+            ShowPrompt(current.GetPrompt(), current.holdProgress);
             if (current.holdProgress >= 1f)
             {
                 holding = false;
@@ -52,19 +67,19 @@ public class PlayerInteractor : MonoBehaviour
         else
         {
             if (holding) { holding = false; current.OnHoldReleased(); if (!current.keepHoldProgress) current.holdProgress = 0f; }
-            string extra = current.holdProgress > 0f ? "\n<size=80%>" + Bar(current.holdProgress) + "</size>" : "";
-            ShowPrompt(current.GetPrompt() + extra);
+            ShowPrompt(current.GetPrompt(), current.holdProgress > 0f ? current.holdProgress : -1f);
         }
     }
 
     private WorldInteractable FindTarget()
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-        var hits = Physics.RaycastAll(ray, reach, ~0, QueryTriggerInteraction.Collide);
+        int count = Physics.RaycastNonAlloc(ray, hits, reach, ~0, QueryTriggerInteraction.Collide);
         float best = float.MaxValue;
         WorldInteractable found = null;
-        foreach (var h in hits)
+        for (int i = 0; i < count; i++)
         {
+            var h = hits[i];
             if (h.collider.transform.IsChildOf(transform)) continue;
             var wi = h.collider.GetComponentInParent<WorldInteractable>();
             if (wi == null)
@@ -87,13 +102,24 @@ public class PlayerInteractor : MonoBehaviour
         if (current == null) HidePrompt();
     }
 
-    private void ShowPrompt(string s)
+    // progress < 0 = ohne Fortschrittsbalken
+    private void ShowPrompt(string raw, float progress)
     {
         if (promptText == null) return;
-        s = InputBindings.FormatPrompt(s);
-        if (promptText.text != s) promptText.text = s;
+        int percent = progress < 0f ? -1 : Mathf.RoundToInt(progress * 100f);
+        if (cachedText == null || percent != cachedPercent || !string.Equals(raw, cachedRaw))
+        {
+            cachedRaw = raw;
+            cachedPercent = percent;
+            string s = percent < 0 ? raw : raw + "\n<size=80%>" + Bar(progress) + "</size>";
+            cachedText = InputBindings.FormatPrompt(s);
+        }
+        if (promptText.text != cachedText) promptText.text = cachedText;
         if (!promptText.gameObject.activeSelf) promptText.gameObject.SetActive(true);
     }
+
+    // Tastenbelegung oder Sprache geändert -> Hinweistext neu bauen
+    private void ClearPromptCache() => cachedText = null;
 
     private void HidePrompt()
     {
@@ -108,6 +134,8 @@ public class PlayerInteractor : MonoBehaviour
 
     void OnDisable()
     {
+        InputBindings.OnBindingsChanged -= ClearPromptCache;
+        Loc.OnLanguageChanged -= ClearPromptCache;
         if (current != null && holding) current.OnHoldReleased();
         holding = false;
         current = null;
