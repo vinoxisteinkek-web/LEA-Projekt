@@ -430,6 +430,52 @@ MonoBehaviour:
   m_Name: AlphaInjection
   m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.Compositor.AlphaInjection
   active: 1
+--- !u!114 &-4905483377501906889
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 603231b2f76d2dd43852044707d06956, type: 3}
+  m_Name: FilmEffect
+  m_EditorClassIdentifier: Assembly-CSharp::FilmEffect
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  grain:
+    m_OverrideState: 1
+    m_Value: 0.6
+  grainSize:
+    m_OverrideState: 1
+    m_Value: 1.6
+  gateWeave:
+    m_OverrideState: 1
+    m_Value: 1
+  flicker:
+    m_OverrideState: 1
+    m_Value: 1
+  dust:
+    m_OverrideState: 1
+    m_Value: 1
+  scratches:
+    m_OverrideState: 1
+    m_Value: 1
+  warmth:
+    m_OverrideState: 1
+    m_Value: 1
+  blackLift:
+    m_OverrideState: 1
+    m_Value: 0.05
+  softness:
+    m_OverrideState: 1
+    m_Value: 0.5
+  frameRate:
+    m_OverrideState: 1
+    m_Value: 18
 --- !u!114 &-4782530168125638193
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -1045,6 +1091,9 @@ MonoBehaviour:
   - {fileID: -3913433284800034249}
   - {fileID: -448373608619313209}
   - {fileID: 5925411519750245548}
+  - {fileID: 9164756759934649656}
+  - {fileID: 5085878048488669043}
+  - {fileID: -4905483377501906889}
 --- !u!114 &448115243408767295
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -1716,6 +1765,46 @@ MonoBehaviour:
     m_Value:
       serializedVersion: 0
       m_Bits: 1
+--- !u!114 &5085878048488669043
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ccd69de87591b244997879c055945d9, type: 3}
+  m_Name: VHSEffect
+  m_EditorClassIdentifier: Assembly-CSharp::VHSEffect
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  wobble:
+    m_OverrideState: 1
+    m_Value: 1
+  colorBleed:
+    m_OverrideState: 1
+    m_Value: 1
+  noise:
+    m_OverrideState: 1
+    m_Value: 0.5
+  scanlines:
+    m_OverrideState: 1
+    m_Value: 0.4
+  trackingBand:
+    m_OverrideState: 1
+    m_Value: 1
+  bottomNoise:
+    m_OverrideState: 1
+    m_Value: 1
+  horizontalResolution:
+    m_OverrideState: 1
+    m_Value: 420
+  saturation:
+    m_OverrideState: 1
+    m_Value: 0.8
 --- !u!114 &5262993820907097476
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -2709,3 +2798,49 @@ MonoBehaviour:
   writeDepthAlphaThreshold:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &9164756759934649656
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4ac4da6affaab4eab1c840b9c26127, type: 3}
+  m_Name: StylizedLook
+  m_EditorClassIdentifier: Assembly-CSharp::StylizedLook
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  pixelHeight:
+    m_OverrideState: 1
+    m_Value: 0
+  colorSteps:
+    m_OverrideState: 1
+    m_Value: 0
+  dither:
+    m_OverrideState: 1
+    m_Value: 1
+  halation:
+    m_OverrideState: 1
+    m_Value: 0
+  halationThreshold:
+    m_OverrideState: 1
+    m_Value: 0.8
+  halationRadius:
+    m_OverrideState: 1
+    m_Value: 8
+  halationTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 0.25, b: 0.08, a: 1}
+  grain:
+    m_OverrideState: 1
+    m_Value: 0
+  grainSize:
+    m_OverrideState: 1
+    m_Value: 1.2
+  frameRate:
+    m_OverrideState: 1
+    m_Value: 24
