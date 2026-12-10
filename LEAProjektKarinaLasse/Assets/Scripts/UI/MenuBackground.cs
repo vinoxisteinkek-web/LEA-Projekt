@@ -58,10 +58,19 @@ public class MenuBackground : MonoBehaviour
         if (image == null || front == null || back == null) return;
         if (front.texture == image) return;
 
-        // hinteres Bild wird das neue vordere
-        RawImage old = front;
-        front = back;
-        back = old;
+        // Wichtig bei schnellem Wechsel (Ueberblendung noch nicht fertig):
+        // Das Bild, das gerade mehr zu sehen ist, bleibt VOLL deckend darunter.
+        // Vorher waren dann beide Ebenen halb durchsichtig und die
+        // Kamera-Hintergrundfarbe (blau) schien durch.
+        if (fade >= 0.5f)
+        {
+            // vorderes Bild ist das sichtbarere -> wird zum hinteren
+            RawImage old = front;
+            front = back;
+            back = old;
+        }
+        // sonst bleibt das hintere Bild hinten, das vordere wird neu belegt
+        SetAlpha(back, 1f);
 
         front.texture = image;
         front.transform.SetAsLastSibling();

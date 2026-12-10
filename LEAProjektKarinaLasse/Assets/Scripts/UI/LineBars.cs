@@ -121,7 +121,17 @@ public class LineBars : MonoBehaviour
         if (ci != ti - 1) container.SetSiblingIndex(ci < ti ? ti - 1 : ti);
         if (container.anchorMin != rt.anchorMin) container.anchorMin = rt.anchorMin;
         if (container.anchorMax != rt.anchorMax) container.anchorMax = rt.anchorMax;
-        if (container.pivot != rt.pivot) container.pivot = rt.pivot;
+        if (container.pivot != rt.pivot)
+        {
+            container.pivot = rt.pivot;
+            // Balken und "■ ..." haengen am Pivot des Textes. Aendert sich der Pivot
+            // (z. B. im Ending, wo der Text in die Bildmitte gesetzt wird), muessen
+            // sie neu verankert werden - sonst sitzen sie um die halbe Texthoehe versetzt.
+            foreach (var b in bars)
+                if (b != null) SetupRect(b.rectTransform, container.pivot, Vector2.zero);
+            if (indicator != null) SetupRect(indicator, container.pivot, Vector2.zero);
+            dirty = true;
+        }
         if (container.anchoredPosition != rt.anchoredPosition) container.anchoredPosition = rt.anchoredPosition;
         if (container.sizeDelta != rt.sizeDelta) container.sizeDelta = rt.sizeDelta;
         if (container.localScale != rt.localScale) container.localScale = rt.localScale;

@@ -7,6 +7,7 @@ ui.menu.settings;Einstellungen;Settings
 ui.menu.quit;Beenden;Quit
 ui.menu.back;Zurück;Back
 ui.menu.choose_story;Story wählen;Choose Story
+ui.menu.start;Starten;Start
 ui.menu.locked_hint;Beende Story 1, um sie freizuschalten;Finish Story 1 to unlock
 ui.pause.resume;Weiter;Resume
 # ===== Einstellungen =====;;

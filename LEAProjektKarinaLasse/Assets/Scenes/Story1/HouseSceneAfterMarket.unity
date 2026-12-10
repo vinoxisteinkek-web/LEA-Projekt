@@ -390,6 +390,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 4515311644896513928, guid: a973002fcd4c94440b0ef24a1dbe4b23, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7522315359503328154, guid: a973002fcd4c94440b0ef24a1dbe4b23, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -12061,7 +12065,7 @@ MonoBehaviour:
   lowestSubdivLevelOverride: 0
   highestSubdivLevelOverride: 7
   overridesSubdivLevels: 0
-  mightNeedRebaking: 0
+  mightNeedRebaking: 1
   cachedTransform:
     e00: 0
     e01: 0
@@ -12153,7 +12157,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: 2b73de5a472825142b8795d8ad6b9764, type: 3}
     - target: {fileID: 3180871136461219171, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: playerSpeed
-      value: 5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 5987634940977940028, guid: 1830a1f50f969064688a4cc8120ab670, type: 3}
       propertyPath: m_Constraints

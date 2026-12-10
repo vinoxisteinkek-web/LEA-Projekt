@@ -296,41 +296,28 @@ public class PickupItem : MonoBehaviour
         if (heldItem.name != "brooms")
             return false;
 
-        Ray ray = new Ray(
-            playerCamera.transform.position,
-            playerCamera.transform.forward
-        );
-
-        RaycastHit hit;
-
-        if (Physics.SphereCast(
-            ray,
-            0.25f,
-            out hit,
-            pickupRange,
-            ~0,
-            QueryTriggerInteraction.Collide))
+        // FindLookTarget ignoriert die eigenen Collider des Spielers.
+        // Vorher traf der SphereCast beim Blick senkrecht nach unten
+        // (direkt auf dem Dreckhaufen stehend) zuerst den Player-Collider.
+        if (FindLookTarget(c => c.CompareTag("Dirt"), out RaycastHit hit, pickupRange, 0.25f))
         {
-            if (hit.collider.CompareTag("Dirt"))
+            DirtPile dirtPile =
+                hit.collider.GetComponentInParent<DirtPile>();
+
+            if (dirtPile != null)
             {
-                DirtPile dirtPile =
-                    hit.collider.GetComponentInParent<DirtPile>();
+                dirtPile.Sweep();
 
-                if (dirtPile != null)
+                // Besen-Sound
+                if (sweepAudioSource != null &&
+                    broomSweepSound != null)
                 {
-                    dirtPile.Sweep();
-
-                    // Besen-Sound
-                    if (sweepAudioSource != null &&
-                        broomSweepSound != null)
-                    {
-                        sweepAudioSource.PlayOneShot(
-                            broomSweepSound
-                        );
-                    }
-
-                    return true;
+                    sweepAudioSource.PlayOneShot(
+                        broomSweepSound
+                    );
                 }
+
+                return true;
             }
         }
 
@@ -350,41 +337,27 @@ public class PickupItem : MonoBehaviour
         if (heldItem.name != "Mop")
             return false;
 
-        Ray ray = new Ray(
-            playerCamera.transform.position,
-            playerCamera.transform.forward
-        );
-
-        RaycastHit hit;
-
-        if (Physics.SphereCast(
-            ray,
-            0.25f,
-            out hit,
-            pickupRange,
-            ~0,
-            QueryTriggerInteraction.Collide))
+        // Wie beim Besen: eigene Player-Collider ignorieren,
+        // damit es auch direkt ueber der Pfuetze stehend klappt.
+        if (FindLookTarget(c => c.CompareTag("puddle"), out RaycastHit hit, pickupRange, 0.25f))
         {
-            if (hit.collider.CompareTag("puddle"))
+            Puddles puddle =
+                hit.collider.GetComponentInParent<Puddles>();
+
+            if (puddle != null)
             {
-                Puddles puddle =
-                    hit.collider.GetComponentInParent<Puddles>();
+                puddle.Sweep();
 
-                if (puddle != null)
+                // Mop-Sound
+                if (sweepAudioSource != null &&
+                    mopSweepSound != null)
                 {
-                    puddle.Sweep();
-
-                    // Mop-Sound
-                    if (sweepAudioSource != null &&
-                        mopSweepSound != null)
-                    {
-                        sweepAudioSource.PlayOneShot(
-                            mopSweepSound
-                        );
-                    }
-
-                    return true;
+                    sweepAudioSource.PlayOneShot(
+                        mopSweepSound
+                    );
                 }
+
+                return true;
             }
         }
 
@@ -454,16 +427,17 @@ public class PickupItem : MonoBehaviour
     // Treffer; nur ein fester Collider DIREKT in Blickrichtung,
     // der näher ist, verdeckt das Ziel.
     // ==================================================
-    private bool FindLookTarget(System.Func<Collider, bool> isTarget, out RaycastHit result)
+    private bool FindLookTarget(System.Func<Collider, bool> isTarget, out RaycastHit result, float range = -1f, float radius = 0.2f)
     {
         result = default;
+        float reach = range > 0f ? range : interactRange;
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         var pc = GetComponentInParent<PlayerController>();
         Transform self = pc != null ? pc.transform : transform.root;
 
         // Was blockiert die Sicht genau in der Mitte?
-        float blockDistance = interactRange;
-        foreach (var h in Physics.RaycastAll(ray, interactRange, ~0, QueryTriggerInteraction.Ignore))
+        float blockDistance = reach;
+        foreach (var h in Physics.RaycastAll(ray, reach, ~0, QueryTriggerInteraction.Ignore))
         {
             if (h.collider.transform.IsChildOf(self) || isTarget(h.collider)) continue;
             if (h.distance < blockDistance) blockDistance = h.distance;
@@ -472,7 +446,7 @@ public class PickupItem : MonoBehaviour
         // Ziele mit etwas Spielraum um das Fadenkreuz
         float best = float.MaxValue;
         bool found = false;
-        foreach (var h in Physics.SphereCastAll(ray, 0.2f, interactRange, ~0, QueryTriggerInteraction.Collide))
+        foreach (var h in Physics.SphereCastAll(ray, radius, reach, ~0, QueryTriggerInteraction.Collide))
         {
             if (h.collider.transform.IsChildOf(self) || !isTarget(h.collider)) continue;
             if (h.distance > blockDistance + 0.15f) continue;

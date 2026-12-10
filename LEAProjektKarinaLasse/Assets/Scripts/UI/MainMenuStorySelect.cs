@@ -12,7 +12,10 @@ using UnityEngine.UI;
 //  - alle freigeschalteten Storys sind spielbar (Button = Name),
 //  - genau ein ausgegrauter "?"-Button für die nächste Story,
 //  - alles danach bleibt unsichtbar.
-// Fährt man mit der Maus über eine Story, wechselt der Hintergrund.
+// Klick auf eine Story wählt sie aus: der Name leuchtet heller und der
+// Hintergrund wechselt. "Starten" (unten rechts) startet die gewählte Story,
+// ein Doppelklick auf die Story startet sie direkt.
+// Klick auf das "?" dunkelt den Hintergrund ab und zeigt den Hinweis (LockedHint).
 public class MainMenuStorySelect : MonoBehaviour
 {
     [Serializable]
@@ -32,6 +35,8 @@ public class MainMenuStorySelect : MonoBehaviour
     [SerializeField] private StoryEntry[] stories;
     [Tooltip("Plätze für die Story-Buttons (Reihenfolge = Story 1, 2, 3 ...)")]
     [SerializeField] private Button[] storySlots;
+    [Tooltip("Startet die ausgewählte Story (ausgegraut, solange keine gewählt ist)")]
+    [SerializeField] private Button startButton;
 
     [Header("Hintergrund")]
     [SerializeField] private MenuBackground background;
@@ -42,7 +47,16 @@ public class MainMenuStorySelect : MonoBehaviour
 
     [Header("Farben")]
     [SerializeField] private Color unlockedTextColor = new Color(0.577f, 0.169f, 0.169f, 1f);
+    [Tooltip("Name der ausgewählten Story")]
+    [SerializeField] private Color selectedTextColor = new Color(1f, 0.32f, 0.32f, 1f);
     [SerializeField] private Color lockedTextColor = new Color(0.3f, 0.3f, 0.3f, 1f);
+    [Tooltip("Text von \"Starten\", sobald eine Story gewählt ist")]
+    [SerializeField] private Color startTextColor = new Color(0.774f, 0.098f, 0.098f, 1f);
+
+    private const string LockedHintName = "LockedHint";
+
+    private int selectedStory;   // 0 = noch nichts ausgewählt
+    private bool starting;       // verhindert doppeltes Laden (z. B. Doppelklick + Starten)
 
     private void Start()
     {
@@ -63,6 +77,7 @@ public class MainMenuStorySelect : MonoBehaviour
         if (storySelectPanel != null)
             storySelectPanel.SetActive(true);
 
+        selectedStory = 0;
         RefreshSlots();
     }
 
@@ -72,9 +87,17 @@ public class MainMenuStorySelect : MonoBehaviour
             storySelectPanel.SetActive(false);
 
         SetMainMenuVisible(true);
+        selectedStory = 0;
 
         if (background != null)
             background.Show(mainBackground, 0f);
+    }
+
+    /// <summary>"Starten"-Button: startet die ausgewählte Story.</summary>
+    public void StartSelectedStory()
+    {
+        if (selectedStory > 0)
+            PlayStory(selectedStory);
     }
 
     public void QuitGame()
@@ -88,17 +111,56 @@ public class MainMenuStorySelect : MonoBehaviour
 
     public void PlayStory(int storyNumber)
     {
-        int i = storyNumber - 1;
-        if (stories == null || i < 0 || i >= stories.Length) return;
-        if (!StoryProgress.IsUnlocked(storyNumber)) return;
-        if (string.IsNullOrEmpty(stories[i].sceneName)) return;
+        if (starting || !IsPlayable(storyNumber)) return;
 
-        SceneLoader.Load(stories[i].sceneName);
+        starting = true;
+        SceneLoader.Load(stories[storyNumber - 1].sceneName);
     }
 
     // alte Button-Verknüpfungen funktionieren weiter
     public void PlayStory1() => PlayStory(1);
     public void PlayStory2() => PlayStory(2);
+
+    // ==================================================
+    // AUSWAHL
+    // ==================================================
+
+    private void SelectStory(int storyNumber)
+    {
+        if (!IsPlayable(storyNumber)) return;
+
+        selectedStory = storyNumber;
+        HideLockedHints();
+
+        Texture image = stories[storyNumber - 1].background;
+        if (background != null)
+            background.Show(image != null ? image : mainBackground, 0f);
+
+        RefreshSelectionVisuals();
+    }
+
+    private void ShowLocked(Button slot)
+    {
+        selectedStory = 0;
+        HideLockedHints();
+
+        Transform hint = slot.transform.Find(LockedHintName);
+        if (hint != null)
+            hint.gameObject.SetActive(true);
+
+        if (background != null)
+            background.Show(null, lockedDim); // gleiches Bild, nur dunkler
+
+        RefreshSelectionVisuals();
+    }
+
+    private bool IsPlayable(int storyNumber)
+    {
+        int i = storyNumber - 1;
+        return stories != null && i >= 0 && i < stories.Length
+            && StoryProgress.IsUnlocked(storyNumber)
+            && !string.IsNullOrEmpty(stories[i].sceneName);
+    }
 
     // ==================================================
     // STORY-PLÄTZE AUFBAUEN
@@ -135,6 +197,9 @@ public class MainMenuStorySelect : MonoBehaviour
                 slot.gameObject.SetActive(false);
             }
         }
+
+        HideLockedHints();
+        RefreshSelectionVisuals();
     }
 
     private void SetupSlot(Button slot, string label, bool playable, int storyNumber)
@@ -142,36 +207,87 @@ public class MainMenuStorySelect : MonoBehaviour
         slot.gameObject.SetActive(true);
         slot.interactable = playable;
 
-        var text = slot.GetComponentInChildren<TextMeshProUGUI>(true);
+        var text = LabelOf(slot);
         if (text != null)
-        {
             text.text = label;
-            text.color = playable ? unlockedTextColor : lockedTextColor;
-        }
 
+        // Klick (oder Enter) = auswählen
         slot.onClick.RemoveAllListeners();
         if (playable)
-            slot.onClick.AddListener(() => PlayStory(storyNumber));
+            slot.onClick.AddListener(() => SelectStory(storyNumber));
 
-        // Hover: Hintergrund wechseln (auch beim gesperrten Button)
+        // Doppelklick = direkt starten.
+        // Klick auf "?" = Hinweis + abdunkeln (kommt auch an, obwohl der Button gesperrt ist).
+        // Drüberfahren mit der Maus ändert den Hintergrund absichtlich nicht mehr.
         var trigger = slot.GetComponent<EventTrigger>();
         if (trigger == null) trigger = slot.gameObject.AddComponent<EventTrigger>();
         trigger.triggers.Clear();
 
-        var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-        enter.callback.AddListener(_ => OnHoverStory(storyNumber, playable));
-        trigger.triggers.Add(enter);
+        var click = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
+        if (playable)
+        {
+            click.callback.AddListener(data =>
+            {
+                if (data is PointerEventData p && p.button == PointerEventData.InputButton.Left && p.clickCount >= 2)
+                    PlayStory(storyNumber);
+            });
+        }
+        else
+        {
+            click.callback.AddListener(_ => ShowLocked(slot));
+        }
+        trigger.triggers.Add(click);
     }
 
-    private void OnHoverStory(int storyNumber, bool playable)
+    // Farben der Story-Namen und Zustand von "Starten" passend zur Auswahl
+    private void RefreshSelectionVisuals()
     {
-        if (background == null) return;
+        if (storySlots != null)
+        {
+            for (int i = 0; i < storySlots.Length; i++)
+            {
+                Button slot = storySlots[i];
+                if (slot == null || !slot.gameObject.activeSelf) continue;
 
-        int i = storyNumber - 1;
-        if (playable && stories != null && i < stories.Length && stories[i].background != null)
-            background.Show(stories[i].background, 0f);
-        else
-            background.Show(null, lockedDim); // gleiches Bild, nur dunkler
+                var text = LabelOf(slot);
+                if (text == null) continue;
+
+                if (!slot.interactable) text.color = lockedTextColor;
+                else text.color = (i + 1 == selectedStory) ? selectedTextColor : unlockedTextColor;
+            }
+        }
+
+        if (startButton != null)
+        {
+            bool canStart = selectedStory > 0 && IsPlayable(selectedStory);
+            startButton.interactable = canStart;
+
+            var startText = startButton.GetComponentInChildren<TMP_Text>(true);
+            if (startText != null)
+                startText.color = canStart ? startTextColor : lockedTextColor;
+        }
+    }
+
+    private void HideLockedHints()
+    {
+        if (storySlots == null) return;
+
+        foreach (Button slot in storySlots)
+        {
+            if (slot == null) continue;
+            Transform hint = slot.transform.Find(LockedHintName);
+            if (hint != null)
+                hint.gameObject.SetActive(false);
+        }
+    }
+
+    // Beschriftung eines Story-Buttons (nicht der LockedHint darunter)
+    private static TextMeshProUGUI LabelOf(Button slot)
+    {
+        foreach (var t in slot.GetComponentsInChildren<TextMeshProUGUI>(true))
+            if (t.gameObject.name != LockedHintName)
+                return t;
+        return null;
     }
 
     private void SetMainMenuVisible(bool visible)

@@ -145,7 +145,7 @@ public class PlayerController : MonoBehaviour
         // =================================
 
         // Drinnen (IndoorZone) geht sie nicht: beim Reingehen aus,
-        // beim Rausgehen wieder an, falls sie vorher an war.
+        // beim Rausgehen bleibt sie aus, bis man sie selbst wieder einschaltet.
         UpdateIndoorFlashlight();
 
         if (InputBindings.GetDown(GameAction.Flashlight))
@@ -164,7 +164,6 @@ public class PlayerController : MonoBehaviour
 
     // einmal pro Szene der Gedanke "Hier drin brauche ich keine Taschenlampe."
     private bool indoorThoughtShown;
-    private bool flashlightWasOnBeforeIndoor;
     private bool isIndoor;
     private Transform indoorProbe;
 
@@ -187,17 +186,11 @@ public class PlayerController : MonoBehaviour
         if (spotlight == null)
             return;
 
-        bool inside = isIndoor;
-        if (inside && spotlight.enabled)
+        // Drinnen geht sie aus. Beim Rausgehen bleibt sie aus -
+        // der Spieler schaltet sie selbst wieder ein.
+        if (isIndoor && spotlight.enabled)
         {
             spotlight.enabled = false;
-            flashlightWasOnBeforeIndoor = true;
-            if (flashlightSound != null) flashlightSound.Play();
-        }
-        else if (!inside && flashlightWasOnBeforeIndoor)
-        {
-            flashlightWasOnBeforeIndoor = false;
-            spotlight.enabled = true;
             if (flashlightSound != null) flashlightSound.Play();
         }
     }
