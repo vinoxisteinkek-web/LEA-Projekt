@@ -59,7 +59,7 @@ public class TowerPushSequence : MonoBehaviour
     public float holdBlackSeconds = 3f;
 
     [Header("Danach")]
-    public string menuScene = "MenueScene";
+    public string menuScene = SceneNames.Menu;
 
     [Header("Demo-Ende (Text auf Schwarz vor dem Menü)")]
     public bool showDemoEnd = true;

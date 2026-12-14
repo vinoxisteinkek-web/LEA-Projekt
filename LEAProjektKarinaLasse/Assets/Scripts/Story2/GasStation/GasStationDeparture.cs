@@ -60,7 +60,7 @@ public class GasStationDeparture : MonoBehaviour
     [LocKey] public string lineOvertake = "s2.gas.overtake";
     public float endDelay = 1.2f;
     public float fadeDuration = 1.6f;
-    public string nextScene = "WatchtowerScene";
+    public string nextScene = SceneNames.Watchtower;
 
     public bool Running { get; private set; }
 

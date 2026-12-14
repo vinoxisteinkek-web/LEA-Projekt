@@ -216,10 +216,10 @@ public class MapInspectItem : InspectItem
         var hr = (RectTransform)hintGo.transform;
         hr.anchorMin = new Vector2(0f, 0f); hr.anchorMax = new Vector2(1f, 0f);
         hr.pivot = new Vector2(0.5f, 0f);
-        hr.anchoredPosition = new Vector2(0f, 10f); hr.sizeDelta = new Vector2(0f, 36f);
+        hr.anchoredPosition = new Vector2(0f, 10f); hr.sizeDelta = new Vector2(0f, 90f); // Platz fuer drei Zeilen
         var tmp = hintGo.GetComponent<TextMeshProUGUI>();
         tmp.text = InputBindings.FormatPrompt(Loc.Get(hint));
-        tmp.fontSize = 22; tmp.alignment = TextAlignmentOptions.Center;
+        tmp.fontSize = 22; tmp.alignment = TextAlignmentOptions.Bottom; // Zeilen wachsen nach oben
         tmp.color = new Color(1f, 1f, 1f, 0.75f);
         tmp.raycastTarget = false;
 

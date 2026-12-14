@@ -1028,6 +1028,6 @@ public class StoryManagerStore : MonoBehaviour
 
 
         // Zurück zum Haus
-        SceneLoader.Load("HouseSceneAfterMarket");
+        SceneLoader.Load(SceneNames.HouseAfterMarket);
     }
 }

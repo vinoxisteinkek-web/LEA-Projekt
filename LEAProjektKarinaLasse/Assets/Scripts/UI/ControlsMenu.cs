@@ -2,15 +2,21 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // =====================================
 // CONTROLS-UEBERSICHT IM SETTINGS-MENUE
 // =====================================
 // Zeigt alle belegbaren Aktionen mit ihrer aktuellen Taste.
-// Klick auf eine Taste -> "Press a key..." -> naechste gedrueckte Taste
-// wird uebernommen. ESC bricht ab. Ist die Taste schon vergeben,
-// werden die beiden Belegungen getauscht.
+// Klick (oder Enter) auf eine Taste -> "Press a key..." -> naechste gedrueckte
+// Taste wird uebernommen. ESC bricht ab. Ist die Taste schon vergeben,
+// werden die beiden Belegungen getauscht. Fest belegte Tasten (1-9 fuer die
+// Antwortauswahl) werden abgelehnt, die Zeile zeigt dann "Fest belegt".
+// Waehrend auf eine Taste gewartet wird, ist die Menue-Navigation per
+// Tastatur aus, damit z. B. Enter oder eine Pfeiltaste nur belegt wird.
+
+/// <summary>Liste der belegbaren Aktionen im Settings-Menue mit Umbelegen per Tastendruck.</summary>
 public class ControlsMenu : MonoBehaviour
 {
     [Serializable]
@@ -32,9 +38,12 @@ public class ControlsMenu : MonoBehaviour
 
     private Row listeningRow;
     private int listenStartFrame;
+    private int restoreNavigationFrame = -1;
 
-    // Wahr, solange auf einen Tastendruck gewartet wird
-    // (andere Skripte koennen das abfragen, z.B. um ESC zu ignorieren)
+    /// <summary>
+    /// Wahr, solange auf einen Tastendruck gewartet wird
+    /// (andere Skripte koennen das abfragen, z. B. um ESC zu ignorieren).
+    /// </summary>
     public static bool IsRebinding { get; private set; }
 
     private void Awake()
@@ -65,6 +74,10 @@ public class ControlsMenu : MonoBehaviour
         InputBindings.OnBindingsChanged -= RefreshAll;
         Loc.OnLanguageChanged -= RefreshAll;
         StopListening();
+
+        // Menue zu: Navigation sofort wieder einschalten (Update laeuft jetzt nicht mehr)
+        SetUiNavigation(true);
+        restoreNavigationFrame = -1;
     }
 
     // ==================================================
@@ -78,6 +91,8 @@ public class ControlsMenu : MonoBehaviour
         listeningRow = row;
         listenStartFrame = Time.frameCount;
         IsRebinding = true;
+        restoreNavigationFrame = -1;
+        SetUiNavigation(false);
 
         if (row.keyText != null)
         {
@@ -95,10 +110,20 @@ public class ControlsMenu : MonoBehaviour
         listeningRow = null;
         IsRebinding = false;
         RefreshRow(row);
+
+        // Erst im naechsten Frame wieder einschalten: sonst loest das Enter,
+        // das gerade belegt wurde, im selben Frame noch einen Klick auf die Taste aus.
+        restoreNavigationFrame = Time.frameCount + 1;
     }
 
     private void Update()
     {
+        if (restoreNavigationFrame >= 0 && Time.frameCount >= restoreNavigationFrame)
+        {
+            restoreNavigationFrame = -1;
+            SetUiNavigation(true);
+        }
+
         if (listeningRow == null)
             return;
 
@@ -112,6 +137,24 @@ public class ControlsMenu : MonoBehaviour
             return;
         }
 
+        KeyCode key = PressedKey();
+        if (key == KeyCode.None)
+            return;
+
+        if (InputBindings.IsReserved(key))
+        {
+            ShowReserved(listeningRow);
+            return;
+        }
+
+        GameAction action = listeningRow.action;
+        StopListening();
+        InputBindings.SetKey(action, key); // loest RefreshAll aus
+    }
+
+    // Die in diesem Frame gedrueckte Taste (Controller-Tasten zaehlen nicht)
+    private static KeyCode PressedKey()
+    {
         foreach (KeyCode key in allKeys)
         {
             if (key == KeyCode.None || key == KeyCode.Escape)
@@ -122,14 +165,22 @@ public class ControlsMenu : MonoBehaviour
                 continue;
 
             if (Input.GetKeyDown(key))
-            {
-                GameAction action = listeningRow.action;
-                listeningRow = null;
-                IsRebinding = false;
-                InputBindings.SetKey(action, key); // loest RefreshAll aus
-                return;
-            }
+                return key;
         }
+        return KeyCode.None;
+    }
+
+    // Fest belegte Taste gedrueckt: Hinweis zeigen und weiter auf eine andere Taste warten
+    private void ShowReserved(Row row)
+    {
+        if (row.keyText != null)
+            row.keyText.text = Loc.Get("ui.settings.key_reserved");
+    }
+
+    private static void SetUiNavigation(bool on)
+    {
+        if (EventSystem.current != null)
+            EventSystem.current.sendNavigationEvents = on;
     }
 
     // ==================================================

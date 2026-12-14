@@ -4,7 +4,10 @@ using UnityEngine;
 /// <summary>
 /// Zentrale, szenenübergreifende Einstellungen.
 /// Werte liegen statisch im Speicher (bleiben beim Szenenwechsel erhalten)
-/// und werden zusätzlich in PlayerPrefs gespeichert (bleiben nach Spielneustart erhalten).
+/// und werden zusätzlich in PlayerPrefs abgelegt (bleiben nach Spielneustart erhalten).
+/// Auf die Festplatte geschrieben wird erst mit <see cref="Save"/>: beim Loslassen
+/// eines Sliders, beim Schließen des Menüs und automatisch beim Beenden des Spiels –
+/// nicht bei jeder einzelnen Slider-Bewegung.
 /// </summary>
 public static class GameSettings
 {
@@ -12,8 +15,13 @@ public static class GameSettings
     private const string VolumeKey = "Settings_MasterVolume";
     private const string MusicVolumeKey = "Settings_MusicVolume";
 
+    /// <summary>Standardwert der Mausempfindlichkeit (Slider 50–400).</summary>
     public const float DefaultSensitivity = 200f;
+
+    /// <summary>Standardwert der Gesamtlautstärke (0–1).</summary>
     public const float DefaultVolume = 1f;
+
+    /// <summary>Standardwert der Musiklautstärke (0–1).</summary>
     public const float DefaultMusicVolume = 0.3f;
 
     private static float sensitivity = DefaultSensitivity;
@@ -23,6 +31,7 @@ public static class GameSettings
     /// <summary>Wird ausgelöst, wenn sich eine Einstellung ändert.</summary>
     public static event Action OnSettingsChanged;
 
+    /// <summary>Mausempfindlichkeit. Ändern informiert alle CameraController.</summary>
     public static float Sensitivity
     {
         get => sensitivity;
@@ -30,11 +39,11 @@ public static class GameSettings
         {
             sensitivity = value;
             PlayerPrefs.SetFloat(SensitivityKey, value);
-            PlayerPrefs.Save();
             OnSettingsChanged?.Invoke();
         }
     }
 
+    /// <summary>Gesamtlautstärke 0–1 (AudioListener.volume).</summary>
     public static float Volume
     {
         get => volume;
@@ -43,12 +52,11 @@ public static class GameSettings
             volume = Mathf.Clamp01(value);
             AudioListener.volume = volume;
             PlayerPrefs.SetFloat(VolumeKey, volume);
-            PlayerPrefs.Save();
             OnSettingsChanged?.Invoke();
         }
     }
 
-    // Nur Musik (z. B. Titelmusik). Wird zusätzlich von Volume (Master) beeinflusst.
+    /// <summary>Nur Musik (z. B. Titelmusik), 0–1. Wird zusätzlich von Volume (Master) beeinflusst.</summary>
     public static float MusicVolume
     {
         get => musicVolume;
@@ -56,9 +64,14 @@ public static class GameSettings
         {
             musicVolume = Mathf.Clamp01(value);
             PlayerPrefs.SetFloat(MusicVolumeKey, musicVolume);
-            PlayerPrefs.Save();
             OnSettingsChanged?.Invoke();
         }
+    }
+
+    /// <summary>Schreibt die Einstellungen auf die Festplatte.</summary>
+    public static void Save()
+    {
+        PlayerPrefs.Save();
     }
 
     // Läuft automatisch einmal beim Spielstart, bevor die erste Szene geladen wird.
@@ -71,10 +84,12 @@ public static class GameSettings
         AudioListener.volume = volume;
     }
 
+    /// <summary>Setzt alle Einstellungen auf die Standardwerte zurück und speichert.</summary>
     public static void ResetToDefaults()
     {
         Sensitivity = DefaultSensitivity;
         Volume = DefaultVolume;
         MusicVolume = DefaultMusicVolume;
+        Save();
     }
 }

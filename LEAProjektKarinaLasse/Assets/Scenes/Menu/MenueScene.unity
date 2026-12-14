@@ -182,7 +182,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -641,7 +641,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -1263,7 +1263,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -1681,7 +1681,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -1791,6 +1791,7 @@ GameObject:
   - component: {fileID: 619723628}
   - component: {fileID: 619723632}
   - component: {fileID: 619723633}
+  - component: {fileID: 619723634}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1945,6 +1946,19 @@ MonoBehaviour:
   selectedTextColor: {r: 1, g: 0.32, b: 0.32, a: 1}
   lockedTextColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
   startTextColor: {r: 0.774, g: 0.098, b: 0.098, a: 1}
+--- !u!114 &619723634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619723627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5c628b824de88442b0edc74bad9d7bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuKeyboardNav
+  firstSelected: {fileID: 1068255150}
 --- !u!1 &638750290
 GameObject:
   m_ObjectHideFlags: 0
@@ -2825,7 +2839,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -3145,7 +3159,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -3261,6 +3275,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1224576499}
+  - component: {fileID: 1224576500}
   m_Layer: 0
   m_Name: StorySelectPanel
   m_TagString: Untagged
@@ -3296,6 +3311,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1224576500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1224576498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5c628b824de88442b0edc74bad9d7bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuKeyboardNav
+  firstSelected: {fileID: 123137863}
 --- !u!1 &1244052417
 GameObject:
   m_ObjectHideFlags: 0
@@ -3982,7 +4010,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -4394,7 +4422,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -4956,7 +4984,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -5156,7 +5184,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12
@@ -5348,7 +5376,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
-    m_SelectedColor: {r: 0.82, g: 0.82, b: 0.82, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.85}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.12

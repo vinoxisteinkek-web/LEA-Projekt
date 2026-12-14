@@ -14,7 +14,7 @@ public class CarTravel : WorldInteractable
 
     public Mode mode = Mode.LoadScene;
     [Tooltip("Nur bei LoadScene: Szene, die danach geladen wird")]
-    public string sceneName = "SupermarketScene";
+    public string sceneName = SceneNames.Supermarket;
     [Tooltip("Aus = man kann (noch) nicht einsteigen")]
     public bool usable = true;
     [Tooltip("Text, wenn man noch nicht einsteigen kann (leer = kein Hinweis)")]

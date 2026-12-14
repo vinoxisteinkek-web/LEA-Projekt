@@ -1,0 +1,17 @@
+
+# Claude Code Game Studios: nur lokal, nicht committen (eingetragen am 11.12.2026)
+/LEAProjektKarinaLasse/.claude/
+/LEAProjektKarinaLasse/CLAUDE.md
+/LEAProjektKarinaLasse/CLAUDE.local.md
+/LEAProjektKarinaLasse/project.yaml
+/LEAProjektKarinaLasse/project.local.yaml
+/LEAProjektKarinaLasse/.worktreeinclude
+/LEAProjektKarinaLasse/design/
+/LEAProjektKarinaLasse/docs/
+/LEAProjektKarinaLasse/production/
+/LEAProjektKarinaLasse/prototypes/
+/LEAProjektKarinaLasse/tools/
+/LEAProjektKarinaLasse/tests/
+/LEAProjektKarinaLasse/studio-tests/
+/LEAProjektKarinaLasse/.scratch/
+/LEAProjektKarinaLasse/ccgs-studio.zip

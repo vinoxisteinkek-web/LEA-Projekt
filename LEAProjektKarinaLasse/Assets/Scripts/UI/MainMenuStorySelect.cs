@@ -15,7 +15,8 @@ using UnityEngine.UI;
 // Klick auf eine Story wählt sie aus: der Name leuchtet heller und der
 // Hintergrund wechselt. "Starten" (unten rechts) startet die gewählte Story,
 // ein Doppelklick auf die Story startet sie direkt.
-// Klick auf das "?" dunkelt den Hintergrund ab und zeigt den Hinweis (LockedHint).
+// Klick (oder Enter) auf das "?" dunkelt den Hintergrund ab und zeigt den Hinweis (LockedHint).
+// Tastatur: MenuKeyboardNav auf dem Canvas und auf dem StorySelectPanel.
 public class MainMenuStorySelect : MonoBehaviour
 {
     [Serializable]
@@ -205,38 +206,37 @@ public class MainMenuStorySelect : MonoBehaviour
     private void SetupSlot(Button slot, string label, bool playable, int storyNumber)
     {
         slot.gameObject.SetActive(true);
-        slot.interactable = playable;
+        // Auch das "?" bleibt bedienbar, damit man es per Tastatur erreicht
+        // (Enter zeigt dann den Hinweis). Die Farbe kommt aus RefreshSelectionVisuals.
+        slot.interactable = true;
 
         var text = LabelOf(slot);
         if (text != null)
             text.text = label;
 
-        // Klick (oder Enter) = auswählen
+        // Klick (oder Enter) = auswählen, beim "?" den Hinweis zeigen
         slot.onClick.RemoveAllListeners();
         if (playable)
             slot.onClick.AddListener(() => SelectStory(storyNumber));
+        else
+            slot.onClick.AddListener(() => ShowLocked(slot));
 
         // Doppelklick = direkt starten.
-        // Klick auf "?" = Hinweis + abdunkeln (kommt auch an, obwohl der Button gesperrt ist).
         // Drüberfahren mit der Maus ändert den Hintergrund absichtlich nicht mehr.
         var trigger = slot.GetComponent<EventTrigger>();
         if (trigger == null) trigger = slot.gameObject.AddComponent<EventTrigger>();
         trigger.triggers.Clear();
 
-        var click = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
         if (playable)
         {
+            var click = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
             click.callback.AddListener(data =>
             {
                 if (data is PointerEventData p && p.button == PointerEventData.InputButton.Left && p.clickCount >= 2)
                     PlayStory(storyNumber);
             });
+            trigger.triggers.Add(click);
         }
-        else
-        {
-            click.callback.AddListener(_ => ShowLocked(slot));
-        }
-        trigger.triggers.Add(click);
     }
 
     // Farben der Story-Namen und Zustand von "Starten" passend zur Auswahl
@@ -252,7 +252,7 @@ public class MainMenuStorySelect : MonoBehaviour
                 var text = LabelOf(slot);
                 if (text == null) continue;
 
-                if (!slot.interactable) text.color = lockedTextColor;
+                if (!IsPlayable(i + 1)) text.color = lockedTextColor;
                 else text.color = (i + 1 == selectedStory) ? selectedTextColor : unlockedTextColor;
             }
         }

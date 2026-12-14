@@ -24,16 +24,16 @@ ui.settings.fixed_keys;Feste Tasten;Fixed Keys
 ui.settings.look_around;Umsehen;Look around
 ui.settings.pause;Pause / Einstellungen;Pause / Settings
 ui.settings.dialogue_choice;Antwort wählen;Dialogue choice
-ui.settings.skip_dialogue;Dialog überspringen;Skip dialogue
 ui.settings.movement_alt;Bewegen (alternativ);Movement (alt.)
 ui.settings.key_mouse;Maus;Mouse
-ui.settings.key_space_enter;Leertaste / Enter;Space / Enter
 ui.settings.key_arrows;Pfeiltasten;Arrow Keys
 ui.settings.reset_controls;Steuerung zurücksetzen;Reset Controls
 ui.settings.rebind_hint;Taste anklicken zum Ändern  -  Esc bricht ab;Click a key to change it  -  Esc cancels
 ui.settings.press_key;Taste drücken...;Press a key...
 ui.settings.close;Schließen;Close
 ui.settings.main_menu;Hauptmenü;Main Menu
+ui.settings.key_reserved;Fest belegt;Reserved
+ui.settings.percent;{0} %;{0}%
 # ===== Aktionen (Tastenbelegung) =====;;
 action.move_forward;Vorwärts;Move Forward
 action.move_backward;Rückwärts;Move Backward
@@ -62,6 +62,28 @@ key.arrow_up;Pfeil hoch;Arrow Up
 key.arrow_down;Pfeil runter;Arrow Down
 key.arrow_left;Pfeil links;Arrow Left
 key.arrow_right;Pfeil rechts;Arrow Right
+key.mouse6;Maus 6;Mouse 6
+key.mouse7;Maus 7;Mouse 7
+key.alt_gr;Alt Gr;Alt Gr
+key.windows;Windows;Windows
+key.menu;Menü;Menu
+key.numpad_enter;Enter (Ziffernblock);Enter (Numpad)
+key.tab;Tab;Tab
+key.backspace;Rücktaste;Backspace
+key.escape;Esc;Esc
+key.caps_lock;Feststelltaste;Caps Lock
+key.delete;Entf;Delete
+key.insert;Einfg;Insert
+key.home;Pos1;Home
+key.end;Ende;End
+key.page_up;Bild auf;Page Up
+key.page_down;Bild ab;Page Down
+key.print;Druck;Print Screen
+key.scroll_lock;Rollen;Scroll Lock
+key.pause_key;Pause;Pause
+key.num_lock;Num;Num Lock
+key.numpad;Num {0};Num {0}
+key.numpad_decimal;Num ,;Num .
 # ===== Aufgaben =====;;
 ui.tasks.header;Aufgaben;Tasks
 task.s1.stand_up;Vom Sofa aufstehen;Get up from the couch
@@ -125,8 +147,8 @@ prompt.closer_to_pump;Näher an die Zapfsäule fahren;Drive closer to the pump
 prompt.closer_to_red_car;Näher an das rote Auto fahren;Drive closer to the red car
 # ===== Hinweise =====;;
 hint.flashlight;Drücke {Flashlight} für die Taschenlampe;Press {Flashlight} for flashlight
-hint.car_controls;{0} / {1} - Gas / Bremse      {2} / {3} - Lenken      {4} - Handbremse      Maus - Umsehen;{0} / {1} - Accelerate / Brake      {2} / {3} - Steer      {4} - Handbrake      Mouse - Look around
-hint.map_controls;Mausrad - Zoom      Maus - Umsehen      [E] - Schließen;Mouse wheel - Zoom      Mouse - Look around      [E] - Close
+hint.car_controls;{0} / {1} - Gas / Bremse\n{2} / {3} - Lenken\n{4} - Handbremse\nMaus - Umsehen;{0} / {1} - Accelerate / Brake\n{2} / {3} - Steer\n{4} - Handbrake\nMouse - Look around
+hint.map_controls;Mausrad - Zoom\nMaus - Umsehen\n[E] - Schließen;Mouse wheel - Zoom\nMouse - Look around\n[E] - Close
 hint.no_flashlight_inside;Hier drin brauche ich keine Taschenlampe.;I don't need a flashlight in here.
 # ===== Handy (Story 2) =====;;
 ui.phone.reply;Antworten;Reply

@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: a249ebe4a56dfd34789b60876c652ce4, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 5633e9df4bbb3d746afd600484e7f451, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -819,8 +819,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 104498353611257531, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 104498353611257531, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 104498353611257531, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 104498353611257531, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 104498353611257531, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 104498353611257531, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 104552400885563454, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -881,6 +901,14 @@ PrefabInstance:
     - target: {fileID: 164320433782893295, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 164320433782893295, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 164320433782893295, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 187224415640459261, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -1431,8 +1459,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 745187469162614342, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 745187469162614342, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 745187469162614342, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 747019990276208369, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -2146,6 +2182,26 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1584052565287784055, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584052565287784055, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0.000000010314351
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584052565287784055, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0.00000016689954
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584052565287784055, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584052565287784055, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1598964985304609518, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 19
@@ -2343,8 +2399,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1851225592962748628, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1851225592962748628, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1851225592962748628, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1858120543021508261, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -2591,8 +2655,24 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2058840814830048198, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2058840814830048198, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2058840814830048198, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2058840814830048198, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2058840814830048198, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2059515836021338823, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -3394,6 +3474,18 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2964417912306586988, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2964417912306586988, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 6.28e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 2964417912306586988, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2965887641165573442, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
       value: 2
@@ -3507,8 +3599,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3060782661013951313, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060782661013951313, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060782661013951313, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3082019333613719015, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -3613,6 +3713,26 @@ PrefabInstance:
     - target: {fileID: 3200800527638705590, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200800527638705590, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200800527638705590, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200800527638705590, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200800527638705590, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200800527638705590, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3203659170169315451, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -3753,6 +3873,26 @@ PrefabInstance:
     - target: {fileID: 3348875816106228488, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3348875816106228488, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 6e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 3348875816106228488, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3348875816106228488, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3348875816106228488, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 3e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 3348875816106228488, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3366351429229972395, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -4363,8 +4503,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4035027386717447323, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4035027386717447323, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4035027386717447323, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4035027386717447323, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4035027386717447323, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4035027386717447323, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4037177886756272542, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -4526,6 +4686,22 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4293185783334100401, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4293185783334100401, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0.0078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 4293185783334100401, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0.0078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 4293185783334100401, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4295573920256327636, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
       value: 2
@@ -4679,8 +4855,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4447033736057263950, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4447033736057263950, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4447033736057263950, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4447033736057263950, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4447033736057263950, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4447033736057263950, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4449343744330268550, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -4703,8 +4899,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4458228975279802235, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4458228975279802235, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4458228975279802235, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4468762693584471009, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -4803,8 +5007,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4585164032210467760, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4585164032210467760, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4585164032210467760, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4585164032210467760, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4585164032210467760, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4585164032210467760, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4586518571397403907, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -4855,8 +5079,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4624123922371776261, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624123922371776261, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624123922371776261, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4637860403884638360, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -4885,6 +5117,22 @@ PrefabInstance:
     - target: {fileID: 4651596198798447462, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4651596198798447462, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 2.351183e+21
+      objectReference: {fileID: 0}
+    - target: {fileID: 4651596198798447462, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0.0078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 4651596198798447462, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0.0078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 4651596198798447462, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4652314253980150558, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -5699,8 +5947,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5595054938899383293, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5595054938899383293, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5595054938899383293, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5600333390447944185, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -5967,8 +6223,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5840634407977182088, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5840634407977182088, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5840634407977182088, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5840634407977182088, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5840634407977182088, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5840634407977182088, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5841406856449998449, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Lightmapping
@@ -5979,8 +6255,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5841406856449998449, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5841406856449998449, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5841406856449998449, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5841406856449998449, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5841406856449998449, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5841406856449998449, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5846846842045738363, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -6122,6 +6418,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5987505113724455597, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 2.351183e+21
+      objectReference: {fileID: 0}
+    - target: {fileID: 5987505113724455597, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5991987830488445006, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 17
@@ -6157,6 +6461,26 @@ PrefabInstance:
     - target: {fileID: 6018150893443465833, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018150893443465833, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018150893443465833, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0.0078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018150893443465833, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018150893443465833, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018150893443465833, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6019902505464534177, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ShadowUpdateMode
@@ -6482,6 +6806,26 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6354552564105817830, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354552564105817830, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0.0078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354552564105817830, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354552564105817830, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0.0078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354552564105817830, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6357691585174177339, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
       value: 2
@@ -6729,6 +7073,18 @@ PrefabInstance:
     - target: {fileID: 6648309598041974762, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648309598041974762, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648309598041974762, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 6.05e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648309598041974762, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6663599461770109426, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -7339,8 +7695,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7423146644038998997, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7423146644038998997, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7423146644038998997, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7423146644038998997, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7426511826151986549, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -7421,6 +7789,26 @@ PrefabInstance:
     - target: {fileID: 7493303249185926280, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7493303249185926280, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7493303249185926280, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7493303249185926280, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7493303249185926280, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7493303249185926280, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7502045820163999923, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -8043,8 +8431,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8201854445951954212, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
-      propertyPath: m_UseViewFrustumForShadowCasterCull
+      propertyPath: m_BoundingSphereOverride.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201854445951954212, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseBoundingSphereOverride
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201854445951954212, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
+      propertyPath: m_UseViewFrustumForShadowCasterCull
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8215360347291815561, guid: d6a0d044148e47d43b93e761ac695355, type: 3}
       propertyPath: m_ReceiveGI
@@ -9594,7 +9990,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 1.2489817e-38, y: 1.2397984e-38, z: 1.267349e-38, w: 1.2857164e-38}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -10668,7 +11064,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 1.2214312e-38, y: 1.2489815e-38, z: 1.2214313e-38, w: 1.2581656e-38}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -11535,7 +11931,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 1.2214312e-38, y: 1.2489815e-38, z: 1.2214313e-38, w: 1.2581656e-38}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -11775,7 +12171,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 5.51024e-40, y: 8.26522e-40, z: 6.42858e-40, w: 7.34698e-40}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -12065,25 +12461,25 @@ MonoBehaviour:
   lowestSubdivLevelOverride: 0
   highestSubdivLevelOverride: 7
   overridesSubdivLevels: 0
-  mightNeedRebaking: 1
+  mightNeedRebaking: 0
   cachedTransform:
-    e00: 0
+    e00: 1
     e01: 0
     e02: 0
-    e03: 0
+    e03: 3.2446494
     e10: 0
-    e11: 0
+    e11: 1
     e12: 0
-    e13: 0
+    e13: -3.0156918
     e20: 0
     e21: 0
-    e22: 0
-    e23: 0
+    e22: 1
+    e23: 16.939514
     e30: 0
     e31: 0
     e32: 0
-    e33: 0
-  cachedHashCode: 0
+    e33: 1
+  cachedHashCode: -1045418706
   fillEmptySpaces: 0
 --- !u!1 &1199882893
 GameObject:
@@ -12114,7 +12510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a83d2f7ae04ab6f4f99b0d85377be998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.ProbeVolumePerSceneData
-  serializedBakingSet: {fileID: 0}
+  serializedBakingSet: {fileID: 11400000, guid: aca7e82610b19124b93f98d28a0b353d, type: 2}
   sceneGUID: 63d76e4e114c23148a396d0d7911666e
   obsoleteAsset: {fileID: 0}
   obsoleteCellSharedDataAsset: {fileID: 0}
@@ -12542,7 +12938,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 1.010202e-39, y: 1.010204e-39, z: 9.18372e-40, w: 1.193878e-39}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0

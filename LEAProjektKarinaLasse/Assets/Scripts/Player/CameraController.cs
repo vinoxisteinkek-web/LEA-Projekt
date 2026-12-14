@@ -40,7 +40,7 @@ public class CameraController : MonoBehaviour
 
     void Start()
     {
-        if (SceneManager.GetActiveScene().name != "MenueScene")
+        if (SceneManager.GetActiveScene().name != SceneNames.Menu)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

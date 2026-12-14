@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
+/// <summary>Spielsprachen. Der Zahlenwert ist die Spalte in der Texttabelle (0 = Deutsch).</summary>
 public enum GameLanguage { German = 0, English = 1 }
 
 // =====================================================
@@ -17,6 +18,8 @@ public enum GameLanguage { German = 0, English = 1 }
 // Die gewaehlte Sprache wird in PlayerPrefs gespeichert. Beim allerersten
 // Start wird die Windows-Sprache genommen (Deutsch, sonst Englisch).
 // =====================================================
+
+/// <summary>Uebersetzte Texte aus Texts.csv und die aktuelle Spielsprache.</summary>
 public static class Loc
 {
     private const string PrefKey = "Settings_Language";
@@ -30,6 +33,7 @@ public static class Loc
     /// <summary>Wird ausgeloest, wenn die Sprache gewechselt wurde.</summary>
     public static event Action OnLanguageChanged;
 
+    /// <summary>Aktuelle Sprache. Setzen speichert die Wahl und loest <see cref="OnLanguageChanged"/> aus.</summary>
     public static GameLanguage Current
     {
         get { Init(); return current; }
@@ -44,6 +48,7 @@ public static class Loc
         }
     }
 
+    /// <summary>Anzahl der Sprachen im Enum <see cref="GameLanguage"/>.</summary>
     public static int LanguageCount => Enum.GetValues(typeof(GameLanguage)).Length;
 
     /// <summary>Name der Sprache, immer in ihrer eigenen Sprache.</summary>
@@ -82,6 +87,7 @@ public static class Loc
         catch (FormatException) { return s; }
     }
 
+    /// <summary>Wahr, wenn der Schluessel in der Tabelle steht.</summary>
     public static bool Has(string key)
     {
         if (string.IsNullOrEmpty(key)) return false;
@@ -98,7 +104,17 @@ public static class Loc
         return null;
     }
 
-    /// <summary>Alle Schlüssel der Tabelle (für Editor-Werkzeuge).</summary>
+    /// <summary>
+    /// Text fuer eine Anzeige in Grossbuchstaben. Aus "ß" wird "SS": ToUpper laesst
+    /// ß stehen, und die Stimmungsschrift zeichnet ß wie ein B ("SCHLIEBEN").
+    /// </summary>
+    public static string ToUpperDisplay(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return s;
+        return s.Replace("ß", "ss").ToUpperInvariant();
+    }
+
+    /// <summary>Alle Schluessel der Tabelle (fuer Editor-Werkzeuge).</summary>
     public static IEnumerable<string> AllKeys
     {
         get
@@ -146,60 +162,104 @@ public static class Loc
             Debug.LogError("[Loc] Uebersetzungstabelle nicht gefunden: Resources/" + TablePath + ".csv");
             return;
         }
-        Parse(asset.text, table);
+
+        var duplicates = new List<string>();
+        Parse(asset.text, table, duplicates);
+        if (duplicates.Count > 0)
+            Debug.LogWarning("[Loc] Doppelte Schluessel in Texts.csv (es gilt jeweils die letzte Zeile): " + string.Join(", ", duplicates));
     }
 
     // ---------- CSV ----------
-    public static void Parse(string text, Dictionary<string, string[]> into)
+
+    /// <summary>
+    /// Liest die Tabelle (Schluessel;Deutsch;Englisch) in <paramref name="into"/>.
+    /// Felder duerfen in "..." stehen (dann auch mit ; und Zeilenumbruch, "" = Anfuehrungszeichen),
+    /// # am Zeilenanfang ist ein Kommentar, \n im Text wird zum Zeilenumbruch.
+    /// Steht ein Schluessel mehrfach in der Tabelle, gilt die letzte Zeile.
+    /// </summary>
+    public static void Parse(string text, Dictionary<string, string[]> into) => Parse(text, into, null);
+
+    /// <summary>
+    /// Wie <see cref="Parse(string, Dictionary{string, string[]})"/>. Schluessel, die mehrfach
+    /// vorkommen, werden zusaetzlich in <paramref name="duplicates"/> gesammelt (falls nicht null).
+    /// </summary>
+    public static void Parse(string text, Dictionary<string, string[]> into, List<string> duplicates)
     {
         if (string.IsNullOrEmpty(text)) return;
         text = text.TrimStart('﻿');
         var fields = new List<string>();
-        int i = 0, n = text.Length;
+        int i = 0;
         bool firstRow = true;
-        while (i < n)
+        while (i < text.Length)
         {
-            fields.Clear();
-            // eine Zeile lesen (Felder koennen in "..." stehen)
-            while (true)
-            {
-                var sb = new StringBuilder();
-                if (i < n && text[i] == '"')
-                {
-                    i++;
-                    while (i < n)
-                    {
-                        if (text[i] == '"')
-                        {
-                            if (i + 1 < n && text[i + 1] == '"') { sb.Append('"'); i += 2; continue; }
-                            i++;
-                            break;
-                        }
-                        sb.Append(text[i++]);
-                    }
-                    while (i < n && text[i] != ';' && text[i] != '\n' && text[i] != '\r') i++;
-                }
-                else
-                {
-                    while (i < n && text[i] != ';' && text[i] != '\n' && text[i] != '\r') sb.Append(text[i++]);
-                }
-                fields.Add(sb.ToString());
-                if (i < n && text[i] == ';') { i++; continue; }
-                break;
-            }
-            // Zeilenende ueberspringen
-            if (i < n && text[i] == '\r') i++;
-            if (i < n && text[i] == '\n') i++;
+            ReadRow(text, ref i, fields);
 
-            if (fields.Count == 0) continue;
             string key = fields[0].Trim();
             if (key.Length == 0 || key.StartsWith("#")) continue;
-            if (firstRow) { firstRow = false; if (key.ToLowerInvariant() == "key" || key.ToLowerInvariant() == "schluessel" || key.ToLowerInvariant() == "schlüssel") continue; }
+            if (firstRow)
+            {
+                firstRow = false;
+                if (IsHeader(key)) continue;
+            }
 
+            if (duplicates != null && into.ContainsKey(key)) duplicates.Add(key);
             string de = fields.Count > 1 ? Unescape(fields[1]) : "";
             string en = fields.Count > 2 ? Unescape(fields[2]) : "";
             into[key] = new[] { de, en };
         }
+    }
+
+    // Liest eine Zeile ab Position i in fields (mindestens ein Feld)
+    // und setzt i hinter das Zeilenende.
+    private static void ReadRow(string text, ref int i, List<string> fields)
+    {
+        fields.Clear();
+        while (true)
+        {
+            fields.Add(ReadField(text, ref i));
+            if (i < text.Length && text[i] == ';') { i++; continue; }
+            break;
+        }
+
+        // Zeilenende ueberspringen
+        if (i < text.Length && text[i] == '\r') i++;
+        if (i < text.Length && text[i] == '\n') i++;
+    }
+
+    // Liest ein Feld bis zum naechsten ; oder Zeilenende. In "..." duerfen ; und
+    // Zeilenumbrueche stehen, "" ist ein Anfuehrungszeichen; was nach dem schliessenden
+    // Anfuehrungszeichen bis zum Feldende folgt, wird ignoriert.
+    private static string ReadField(string text, ref int i)
+    {
+        int n = text.Length;
+        var sb = new StringBuilder();
+        if (i < n && text[i] == '"')
+        {
+            i++;
+            while (i < n)
+            {
+                if (text[i] == '"')
+                {
+                    if (i + 1 < n && text[i + 1] == '"') { sb.Append('"'); i += 2; continue; }
+                    i++;
+                    break;
+                }
+                sb.Append(text[i++]);
+            }
+            while (i < n && text[i] != ';' && text[i] != '\n' && text[i] != '\r') i++;
+        }
+        else
+        {
+            while (i < n && text[i] != ';' && text[i] != '\n' && text[i] != '\r') sb.Append(text[i++]);
+        }
+        return sb.ToString();
+    }
+
+    // Erste Zeile darf eine Kopfzeile sein (Key / Schluessel / Schlüssel)
+    private static bool IsHeader(string key)
+    {
+        string k = key.ToLowerInvariant();
+        return k == "key" || k == "schluessel" || k == "schlüssel";
     }
 
     private static string Unescape(string s) => s.Replace("\\n", "\n");

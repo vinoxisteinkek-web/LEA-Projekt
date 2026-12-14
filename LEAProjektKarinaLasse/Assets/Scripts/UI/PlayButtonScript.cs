@@ -5,6 +5,6 @@ public class PlayButtonScript : MonoBehaviour
 {
     public void PlayGame()
     {
-        SceneLoader.Load("HouseScene");
+        SceneLoader.Load(SceneNames.House);
     }
 }

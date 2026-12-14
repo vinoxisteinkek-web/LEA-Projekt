@@ -93,7 +93,7 @@ public class Story2HouseIntro : MonoBehaviour
     [LocKey] public string taskCar = "task.s2.go_to_car";
 
     [Header("Danach")]
-    public string nextScene = "GasStationScene";
+    public string nextScene = SceneNames.GasStation;
     public float textSpeed = 0.03f;
     public float dialogueEndDelay = 0.8f;
     [Tooltip("Zusätzliche Lesezeit pro Buchstabe")]

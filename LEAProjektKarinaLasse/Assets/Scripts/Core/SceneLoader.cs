@@ -7,27 +7,48 @@ using UnityEngine.UI;
 // =====================================
 // SZENEN LADEN MIT LADEBILDSCHIRM
 // =====================================
-// Statt SceneManager.LoadScene("X") einfach SceneLoader.Load("X") aufrufen.
+// Statt SceneManager.LoadScene("X") einfach SceneLoader.Load(SceneNames.X) aufrufen.
 // Laedt die Szene im Hintergrund (asynchron), zeigt solange einen
 // schwarzen Bildschirm mit "Loading..." und blendet danach weich aus.
 // Der Ladebildschirm wird komplett per Code erzeugt – kein Prefab noetig.
+
+/// <summary>Laedt Szenen asynchron mit Ladebildschirm.</summary>
 public static class SceneLoader
 {
     private static bool isLoading;
 
-    // Wahr, solange eine Szene geladen wird (z.B. damit das Pausemenue nicht aufgeht)
+    /// <summary>Wahr, solange eine Szene geladen wird (z. B. damit das Pausemenue nicht aufgeht).</summary>
     public static bool IsLoading => isLoading;
 
+    /// <summary>
+    /// Laedt eine Szene mit Ladebildschirm. Namen am besten aus <see cref="SceneNames"/> nehmen.
+    /// Steht die Szene nicht in den Build Settings, wird ein Fehler geloggt und stattdessen
+    /// das Hauptmenue geladen, statt dass der Ladebildschirm stehen bleibt.
+    /// Waehrend eines Ladevorgangs werden weitere Aufrufe ignoriert.
+    /// </summary>
     public static void Load(string sceneName)
     {
         if (isLoading)
             return;
+
+        if (!CanLoad(sceneName))
+        {
+            Debug.LogError("[SceneLoader] Szene \"" + sceneName + "\" steht nicht in den Build Settings. Lade das Hauptmenue.");
+            if (sceneName == SceneNames.Menu || !CanLoad(SceneNames.Menu))
+                return;
+            sceneName = SceneNames.Menu;
+        }
 
         isLoading = true;
 
         GameObject go = new GameObject("SceneLoader");
         Object.DontDestroyOnLoad(go);
         go.AddComponent<SceneLoaderRunner>().Begin(sceneName);
+    }
+
+    private static bool CanLoad(string sceneName)
+    {
+        return !string.IsNullOrEmpty(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName);
     }
 
     internal static void Finished()
@@ -44,13 +65,18 @@ public static class SceneLoader
 }
 
 
+/// <summary>Fuehrt einen Ladevorgang aus: Ladebildschirm, asynchrones Laden, Ausblenden.</summary>
 public class SceneLoaderRunner : MonoBehaviour
 {
     private const float FadeOutDuration = 0.6f;
+    private const float DotInterval = 0.4f;
 
     private CanvasGroup group;
     private TextMeshProUGUI loadingText;
+    private float dotTimer;
+    private int dots;
 
+    /// <summary>Baut den Ladebildschirm auf und startet das Laden der Szene.</summary>
     public void Begin(string sceneName)
     {
         BuildUI();
@@ -103,21 +129,19 @@ public class SceneLoaderRunner : MonoBehaviour
         yield return null;
 
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
-
-        float dotTimer = 0f;
-        int dots = 0;
+        if (op == null)
+        {
+            // Sollte nach der Pruefung in SceneLoader.Load nicht vorkommen – trotzdem nie haengen bleiben
+            Debug.LogError("[SceneLoader] Laden von \"" + sceneName + "\" konnte nicht gestartet werden.");
+            Time.timeScale = 1f;
+            SceneLoader.Finished();
+            Destroy(gameObject);
+            yield break;
+        }
 
         while (!op.isDone)
         {
-            // Punkte animieren (unabhaengig von Time.timeScale, z.B. aus dem Pausemenue)
-            dotTimer += Time.unscaledDeltaTime;
-            if (dotTimer > 0.4f)
-            {
-                dotTimer = 0f;
-                dots = (dots + 1) % 4;
-                loadingText.text = Loc.Get("ui.loading") + new string('.', dots);
-            }
-
+            TickLoadingText();
             yield return null;
         }
 
@@ -129,6 +153,26 @@ public class SceneLoaderRunner : MonoBehaviour
         yield return null;
         yield return null;
 
+        yield return FadeOut();
+
+        SceneLoader.Finished();
+        Destroy(gameObject);
+    }
+
+    // Punkte hinter "Loading" animieren (unabhaengig von Time.timeScale, z. B. aus dem Pausemenue)
+    private void TickLoadingText()
+    {
+        dotTimer += Time.unscaledDeltaTime;
+        if (dotTimer <= DotInterval)
+            return;
+
+        dotTimer = 0f;
+        dots = (dots + 1) % 4;
+        loadingText.text = Loc.Get("ui.loading") + new string('.', dots);
+    }
+
+    private IEnumerator FadeOut()
+    {
         loadingText.gameObject.SetActive(false);
 
         float time = 0f;
@@ -138,8 +182,5 @@ public class SceneLoaderRunner : MonoBehaviour
             group.alpha = 1f - Mathf.Clamp01(time / FadeOutDuration);
             yield return null;
         }
-
-        SceneLoader.Finished();
-        Destroy(gameObject);
     }
 }
